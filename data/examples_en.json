@@ -1,0 +1,42 @@
+[
+  {
+    "Query type#1": "Entity property",
+    "NL template": "What is [entity]’s [property]?",
+    "GQL template": "MATCH (s:node{name:’[entity]’}) RETURN s.node.[property]"
+  },
+  {
+    "Query type#2": "Numerical sorting",
+    "NL template": "The [property2] of [node_tag] with the highest [property1]?",
+    "GQL template": "MATCH (s:node) WITH s.node.[property2] AS n1, s.node.[property1] AS n2 ORDER BY n2 DESC LIMIT 1 RETURN n1"
+  },
+  {
+    "Query type#3": "Relationship inference",
+    "NL template": "The [property] of node1 rel2 by [entity]?",
+    "GQL template": "MATCH (s1:node1)<-[:rel1]-(s2:node2) <-[:rel2]-(s3:node3{name: ’[entity]’}) RETURN s1.node1.[property]"
+  },
+  {
+    "Query type#4": "Yes/No question",
+    "NL template": "Is the [property] of the [entity1] rel by [entity2] greater than [mount]?",
+    "GQL template": "MATCH (s1:node1{name: ’[entity1]’}) <-[:rel]-(s2:node2{name: ’[entity2]’}) RETURN s1.node1.[property] >[mount]"
+  },
+  {
+    "Query type#5": "Relationship filtering",
+    "NL template": "The [property] of node2 that rel [entity1] and [entity2]?",
+    "GQL template": "MATCH (s1:node1{name: ’[entity1]’})<-[:rel] -(s2:node2)-[:rel]->(s3:node1{name: ’[entity2]’}) RETURN s2:node2.[property]"
+  },
+  {
+    "Query type#6": "Attribute comparison",
+    "NL template": "How much does the [property] of [entity1] differ from that of [entity2]?",
+    "GQL template": "MATCH (s1:node{name: ’[entity1]’}) WITH s1.node.[property] AS t1 MATCH (s2:node{name: ’[entity2]’}) WITH ABS(s2.node.[property] - t1) as abs_diff RETURN abs_diff"
+  },
+  {
+    "Query type#7": "Edge property",
+    "NL template": "The [property] of node2 that rel [entity] with [r_property] less than [m]?",
+    "GQL template": "MATCH (s1:node1{name: ’[entity]’})-[r:rel] ->(s2:node2) WHERE r.[r_property] <[m] RETURN s2.node2.[property]"
+  },
+  {
+    "Query type#8": "String filtering",
+    "NL template": "The [property] of the node rel by [entity] containing the [string]?",
+    "GQL template": "MATCH (s:node)<-[:rel]-(s2:node2{name: ’[entity]’}) WHERE s.node.[property] CONTAINS ’[string]’ RETURN s.node.[property]"
+  }
+]

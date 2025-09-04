@@ -1,0 +1,54 @@
+{
+  "schema_dic": {
+    "Nodes": {
+      "Drug": "{'tag': 'Drug', 'properties': [('name', 'string')]}",
+        "Food": "{'tag': 'Food', 'properties': [('name', 'string')]}",
+        "Check": "{'tag': 'Check', 'properties': [('name', 'string')]}",
+        "Department": "{'tag': 'Department', 'properties': [('name', 'string')]}",
+        "DrugProduct": "{'tag': 'DrugProduct', 'properties': [('name', 'string')]}",
+        "Symptom": "{'tag': 'Symptom', 'properties': [('name', 'string')]}",
+        "Cure": "{'tag': 'Cure', 'properties': [('name', 'string')]}",
+        "Disease": "{'tag': 'Disease', 'properties': [('name', 'string'), ('description', 'string'), ('cause', 'string'), ('prevent', 'string'), ('cure_lasttime', 'string'), ('cured_prob', 'string'), ('easy_get', 'string')]}"
+    },
+    "Relations": {
+      "superior_department_is": "{'edge': 'superior_department_is', 'start_tag':'Department','end_tag':'Department','properties': []}",
+        "belongs_to": "{'edge': 'belongs_to', 'start_tag':'Disease','end_tag':'Department','properties': []}",
+        "common_drug": "{'edge': 'common_drug', 'start_tag':'Disease','end_tag':'Drug','properties': []}",
+        "do_eat": "{'edge': 'do_eat', 'start_tag':'Disease','end_tag':'Food','properties': []}",
+        "product_of": "{'edge': 'product_of', 'start_tag':'DrugProduct','end_tag':'Drug','properties': []}",
+        "need_check": "{'edge': 'need_check', 'start_tag':'Disease','end_tag':'Check','properties': []}",
+        "no_eat": "{'edge': 'no_eat', 'start_tag':'Disease','end_tag':'Food','properties': []}",
+        "recommend_drug": "{'edge': 'recommend_drug', 'start_tag':'Disease','end_tag':'Drug','properties': []}",
+        "recommend_eat": "{'edge': 'recommend_eat', 'start_tag':'Disease','end_tag':'Food','properties': []}",
+        "has_symptom": "{'edge': 'has_symptom', 'start_tag':'Disease','end_tag':'Symptom','properties': []}",
+        "accompany_with": "{'edge': 'accompany_with', 'start_tag':'Disease','end_tag':'Disease','properties': []}",
+        "cure_way": "{'edge': 'cure_way', 'start_tag':'Disease','end_tag':'Cure','properties': []}"
+    }
+  },
+  "schema_dic_chinese": {
+    "Nodes": {
+      "Drug": "{'tag': 'Drug'#药品, 'properties': [('name', 'string')#药品名称]}",
+        "Food": "{'tag': 'Food'#食物, 'properties': [('name', 'string')#食物名称]}",
+        "Check": "{'tag': 'Check'#检查项目, 'properties': [('name', 'string')#检查项目名称]}",
+        "Department": "{'tag': 'Department'#科目, 'properties': [('name', 'string')#科目名称]}",
+        "DrugProduct": "{'tag': 'DrugProduct'#在售药品产品, 'properties': [('name', 'string')#在售药品产品名称]}",
+        "Symptom": "{'tag': 'Symptom'#疾病症状, 'properties': [('name', 'string')#疾病症状名称]}",
+        "Cure": "{'tag': 'Cure'#治疗方法, 'properties': [('name', 'string')#治疗⽅法名称]}",
+        "Disease": "{'tag': 'Disease'#疾病, 'properties': [('name', 'string')#疾病名称, ('description', 'string')#疾病简介, ('cause', 'string')#疾病病因, ('prevent', 'string')#预防措施, ('cure_lasttime', 'string')#治疗周期, ('cured_prob', 'string')#治愈概率, ('easy_get', 'string')#疾病易感人群]}"
+    },
+    "Relations": {
+      "superior_department_is": "{'edge': 'superior_department_is'#科目的上级科目, 'start_tag':'Department'#科目,'end_tag':'Department'#科目,'properties': []}",
+        "belongs_to": "{'edge': 'belongs_to'#疾病属于科目, 'start_tag':'Disease'#疾病,'end_tag':'Department'#科目,'properties': []}",
+        "common_drug": "{'edge': 'common_drug'#疾病常用药品, 'start_tag':'Disease'#疾病,'end_tag':'Drug'#药品,'properties': []}",
+        "do_eat": "{'edge': 'do_eat'#疾病宜吃食物, 'start_tag':'Disease'#疾病,'end_tag':'Food'#食物,'properties': []}",
+        "product_of": "{'edge': 'product_of'#药品在售药品, 'start_tag':'DrugProduct'#在售药品产品,'end_tag':'Drug'#药品,'properties': []}",
+        "need_check": "{'edge': 'need_check'#疾病所需检查, 'start_tag':'Disease'#疾病,'end_tag':'Check'#检查项目,'properties': []}",
+        "no_eat": "{'edge': 'no_eat'#疾病忌吃食物, 'start_tag':'Disease'#疾病,'end_tag':'Food'#食物,'properties': []}",
+        "recommend_drug": "{'edge': 'recommend_drug'#疾病推荐药品, 'start_tag':'Disease'#疾病,'end_tag':'Drug'#药品,'properties': []}",
+        "recommend_eat": "{'edge': 'recommend_eat'#疾病推荐食谱, 'start_tag':'Disease'#疾病,'end_tag':'Food'#食物,'properties': []}",
+        "has_symptom": "{'edge': 'has_symptom'#疾病症状, 'start_tag':'Disease'#疾病,'end_tag':'Symptom'#疾病症状,'properties': []}",
+        "accompany_with": "{'edge': 'accompany_with'#疾病并发疾病, 'start_tag':'Disease'#疾病,'end_tag':'Disease'#疾病,'properties': []}",
+        "cure_way": "{'edge': 'cure_way'#疾病治疗方法, 'start_tag':'Disease'#疾病,'end_tag':'Cure'#治疗方法,'properties': []}"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+[
+    [
+        "股票 stock",
+        "股票数据 stock_data",
+        "股票财务信息 stock_financial_information",
+        "新股 new_stock",
+        "董事长 chairman",
+        "股东 stockholder",
+        "行业 trade",
+        "行业数据 trade_data",
+        "资讯 information",
+        "公募基金 public_offering_fund",
+        "基金经理人 fund_manager",
+        "产业 industry"
+    ],
+    [
+        ["来自 originate_from","股票","新股"],
+        ["是董事长 is_chairman_of","董事长","股票"],
+        ["是股东 is_stockholder_of","股东","股票"],
+        ["属于 belong_to","股票","行业"],
+        ["持有 hold","公募基金","股票"],
+        ["管理 manage","基金经理人","公募基金"],
+        ["涉及 involve","股票","资讯"],
+        ["涉及 involve","公募基金","资讯"],
+        ["关联 associate","股票","产业"],
+        ["影响 affect","产业","产业"],
+        ["有股票历史数据 has_stock_data","股票","股票数据"],
+        ["有股票财务信息 has_stock_financial_information","股票","股票财务信息"],
+        ["有行业数据 has_trade_data","行业","行业数据"]
+    ]
+]

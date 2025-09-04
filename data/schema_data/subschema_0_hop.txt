@@ -1,0 +1,9 @@
+chairman
+fund_manager
+industry
+information
+new_stock
+public_offering_fund
+stock
+stockholder
+trade

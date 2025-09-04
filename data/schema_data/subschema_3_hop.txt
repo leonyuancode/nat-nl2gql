@@ -1,0 +1,13 @@
+stock associate industry affect industry affect industry
+chairman is_chairman_of stock belong_to trade has_trade_data trade_data
+chairman is_chairman_of stock associate industry affect industry
+stockholder is_stockholder_of stock belong_to trade has_trade_data trade_data
+stockholder is_stockholder_of stock associate industry affect industry
+public_offering_fund hold stock belong_to trade has_trade_data trade_data
+public_offering_fund hold stock associate industry affect industry
+fund_manager manage public_offering_fund hold stock originate_from new_stock
+fund_manager manage public_offering_fund hold stock belong_to trade
+fund_manager manage public_offering_fund hold stock involve_stock information
+fund_manager manage public_offering_fund hold stock associate industry
+fund_manager manage public_offering_fund hold stock has_stock_data stock_data
+fund_manager manage public_offering_fund hold stock has_stock_financial_information stock_financial_information

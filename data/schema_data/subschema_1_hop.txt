@@ -1,0 +1,13 @@
+stock originate_from new_stock
+chairman is_chairman_of stock
+stockholder is_stockholder_of stock
+stock belong_to trade
+public_offering_fund hold stock
+fund_manager manage public_offering_fund
+stock involve_stock information
+public_offering_fund involve_public_offering_fund information
+stock associate industry
+industry affect industry
+stock has_stock_data stock_data
+stock has_stock_financial_information stock_financial_information
+trade has_trade_data trade_data

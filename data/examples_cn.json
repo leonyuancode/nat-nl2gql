@@ -1,0 +1,50 @@
+[
+  {
+    "查询类型": "实体属性",
+    "NL 模板": "[s]的股票代码是什么?",
+    "GQL 模板": "MATCH (s:stock{name:'[s]'}) RETURN s.node.code",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "查询类型": "数值排序",
+    "NL 模板": "注册资本最高的股票的省份是哪个?",
+    "GQL 模板": "MATCH (s:stock) WITH s.stock.province AS n1, s.node.registered_capital AS n2 ORDER BY n2 DESC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "查询类型": "关系推断",
+    "NL 模板": "被基金经理[f]管理的股票名称？",
+    "GQL 模板": "MATCH (s:stock)<-[:hold]-(pof:public_offering_fund)<-[:manage]-(fm:fund_manager{name: '[f]'}) RETURN s.stock.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\", \"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\", \"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {\"hold\": \"{'edge': 'hold'#持有,'start_tag':'public_offering_fund'#基金,'end_tag':'stock'#股票, 'properties': ['position_ratio'#持仓比例,'position_amount'#持仓金额]}\", \"manage\": \"{'edge': 'manage'#管理,'start_tag':'fund_manager'#基金经理人,'end_tag':'public_offering_fund'#基金, 'properties': []}\"}}"
+  },
+  {
+    "查询类型": "是否问题",
+    "NL 模板": "[d],[t]的最低价是否大于[m]",
+    "GQL 模板": "MATCH (t:trade{name: '[t]'})-[:has_trade_data]->(td:trade_data{`date`: date('[d]')}) RETURN td.trade_data.minimum_price > [m]",
+    "SubSchema": "{\"Nodes\": {\"trade_data\": \"{'tag': 'trade_data'#行业数据, 'properties': [('date', 'date')#时间, ('opening_price', 'float')#开盘价, ('closing_price', 'float')#收盘价, ('maximum_price', 'float')#最高价, ('minimum_price', 'float')#最低价, ('range', 'float')#涨跌幅]}\", \"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {\"has_trade_data\": \"{'edge': 'has_trade_data'#有行业数据,'start_tag':'trade'#行业,'end_tag':'trade_data'#行业数据, 'properties': []}\"}}"
+  },
+  {
+    "查询类型": "关系过滤",
+    "NL 模板": "[i]产业上游的上游的产业",
+    "GQL 模板": "MATCH (i1:industry)-[:affect]->(i2:industry)-[:affect]->(i3:industry{name:'[i]'}) RETURN i1.industry.name",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {\"associate\": \"{'edge': 'associate'#关联, 'start_tag':'stock'#股票,'end_tag':'industry'#产业,'properties': []}\"}}"
+ },
+  {
+    "查询类型": "属性比较",
+    "NL 模板": "公募基金[p1]和[p2]的规模有何差异？",
+    "GQL 模板": "MATCH (p:public_offering_fund{name:'[p1]'}) WITH p.public_offering_fund.scale AS temp1 MATCH (p:public_offering_fund{name:'[p2]'})  WITH ABS(p.public_offering_fund.scale - temp1) as abs_diff RETURN abs_diff",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "查询类型": "关系属性",
+    "NL 模板": "[s]股票的持股比例是否大于[m]？",
+    "GQL 模板": "MATCH (h:stockholder)-[r:is_stockholder_of]->(s:stock{name:'[s]'}) WHERE r.shareholding_ratio > [m] RETURN CASE WHEN count(h) > 0 THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\", \"stockholder\": \"{'tag': 'stockholder'#股东, 'properties': [('name', 'string')#公司名称]}\"}, \"Relations\": {\"is_stockholder_of\": \"{'edge': 'is_stockholder_of'#是股东,'start_tag':'stockholder'#股东,'end_tag':'stock'#股票, 'properties': ['shareholding_ratio'#持股比例,'circulation_shareholding_ratio'#流通持股比例]}\"}}"
+  },
+  {
+    "查询类型": "字符串过滤",
+    "NL 模板": "与产业[i]关联且股票名称中包含[e]的股票的上市板块？",
+    "GQL 模板": "MATCH (t:industry{name:'[i]'})<-[:associate]-(s:stock) WHERE s.stock.name CONTAINS '[e]' RETURN s.stock.listed_sector",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\", \"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {\"associate\": \"{'edge': 'associate'#关联, 'start_tag':'stock'#股票,'end_tag':'industry'#产业,'properties': []}\"}}"
+  }
+]

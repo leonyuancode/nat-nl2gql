@@ -1,0 +1,24 @@
+{
+  "schema_dic_en": {
+    "Nodes": {
+      "ENTITY": "{'tag': 'ENTITY', 'properties': [('name', 'string')]}"
+    },
+    "Relations": {
+      "Ambiguity": "{'edge': 'Ambiguity','start_tag':'ENTITY','end_tag':'ENTITY', 'properties': ['name']}",
+      "Describe": "{'edge': 'Describe','start_tag':'ENTITY','end_tag':'ENTITY', 'properties': ['name']}",
+      "Relationship": "{'edge': 'Relationship','start_tag':'ENTITY','end_tag':'ENTITY', 'properties': ['name']}",
+      "Tag": "{'edge': 'Tag','start_tag':'ENTITY','end_tag':'ENTITY', 'properties': ['name']}"
+    }
+  },
+  "schema_dic_cn": {
+    "Nodes": {
+      "ENTITY": "{'tag': 'ENTITY'#实体, 'properties': [('name'#名称, 'string')]}"
+    },
+    "Relations": {
+      "Ambiguity": "{'edge': 'Ambiguity'#歧义关系,'start_tag':'ENTITY'#实体,'end_tag':'ENTITY'#实体, 'properties': ['name'#名称]}",
+      "Describe": "{'edge': 'Describe'#描述,'start_tag':'ENTITY'#实体,'end_tag':'ENTITY'#实体, 'properties': ['name'#名称]}",
+      "Relationship": "{'edge': 'Relationship'#类型,'start_tag':'ENTITY'#实体,'end_tag'#实体:'ENTITY', 'properties': ['name'#名称]}",
+      "Tag": "{'edge': 'Tag'#标签,'start_tag':'ENTITY'#实体,'end_tag':'ENTITY'#实体, 'properties': ['name'#名称]}"
+    }
+  }
+}

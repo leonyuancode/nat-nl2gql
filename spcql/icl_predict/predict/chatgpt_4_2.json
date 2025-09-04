@@ -1,0 +1,1157 @@
+[
+  {
+    "Qid": 1777,
+    "label": "match (:ENTITY{name:'Fred Johanson'})--(p) return  distinct p.name",
+    "predict": "Cypher: match (:ENTITY{name:'Fred Johanson'})-[:Describe]->(d) return d.name"
+  },
+  {
+    "Qid": 1778,
+    "label": "match (:ENTITY{name:'知识产权出版社'})<-[:Relationship{name:'出版社'}]-(h),(h)-[:Relationship{name:'定价'}]->(q) return distinct h.name,q.name limit 5",
+    "predict": "match (p:ENTITY{name:'知识产权出版社'})-[:Describe{name:'出版'}]->(m:ENTITY)-[:Relationship{name:'定价'}]->(d) return m.name, d.name limit 5"
+  },
+  {
+    "Qid": 1779,
+    "label": "match (:ENTITY{name:'古田会议纪念馆'})<-[:Relationship{name:'馆藏'}]- (h) return distinct h.name",
+    "predict": "match (:ENTITY{name:'古田会议纪念馆'})-[:Describe{name:'馆藏'}]->(p:ENTITY) return p.name"
+  },
+  {
+    "Qid": 1780,
+    "label": "match (n:ENTITY{name:'投靠女与出走男'})-[:Relationship{name:'主演'}]->(h) where h.name <> '大泉洋' and h.name <> '户田惠梨香' return distinct h.name limit 2",
+    "predict": "match (a:ENTITY{name:'投靠女'})-[:Relationship{name:'主演'}]->(b),        (c:ENTITY{name:'出走男'})-[:Relationship{name:'主演'}]->(d)  return b.name, d.name"
+  },
+  {
+    "Qid": 1781,
+    "label": "match (:ENTITY{name:'2014年中国90后作家排行榜'})-[:Relationship{name:'历届榜单'}]-> (n) return n.name order by n.name limit 3",
+    "predict": "match (:ENTITY{name:'2014年中国90后作家排行榜'})-[:Describe{name:'历届榜单'}]->(x) return x.name limit 3"
+  },
+  {
+    "Qid": 1782,
+    "label": "match(h:ENTITY{name:'4-苯亚甲基-2-苯基-5(4H)-恶唑酮'})-[:Relationship{name:'分子式'}]-> (x) return x.name",
+    "predict": "match (:ENTITY{name:'4-苯亚甲基-2-苯基-5(4H)-恶唑酮'})<-[:Relationship{name:'分子式'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1783,
+    "label": "match (:ENTITY{name:'《不存在的骑士》'})--(q) return  distinct q.name limit 1",
+    "predict": "Cypher:    match (:ENTITY{name:'不存在的骑士'})<-[:Relationship{name:'作家'}]- (a) return a.name limit 1"
+  },
+  {
+    "Qid": 1784,
+    "label": "match (:ENTITY{name:'1952年伦敦烟雾事件'})-[:Tag{name:'标签'}]-> (x) with x order by x.name return x.name limit 10",
+    "predict": "match (:ENTITY{name:'1952年伦敦烟雾事件'})-[:Tag{name:'标签'}]-> (p) with p order by p.name return p.name limit 10"
+  },
+  {
+    "Qid": 1785,
+    "label": "match (:ENTITY{name:'熔点、沸点等'})<-[:Relationship{name:'基本性质'}]- (p) return p.name",
+    "predict": "Cypher: match (:ENTITY)-[:Describe{name:'基本性质'}]->(p) where '熔点' in p.name or '沸点' in p.name return p.name"
+  },
+  {
+    "Qid": 1786,
+    "label": "match (:ENTITY{name:'有限责任公司（法人独资）'})<-[:Relationship{name:'公司类型'}]- (p) return p.name limit 10",
+    "predict": "match (c:ENTITY)-[:Relationship{name:'公司类型'}]->(:ENTITY{name:'有限责任公司（法人独资）'}) return c.name limit 10"
+  },
+  {
+    "Qid": 1787,
+    "label": "match (:ENTITY{name:'2012-09-23'})<-[:Relationship{name:'结束时间'}]- (q) return q.name",
+    "predict": "match (:ENTITY{name:'博览会'})-[:Describe{name:'结束日期'}]->(d) where d.name = '2012-09-23' return d"
+  },
+  {
+    "Qid": 1788,
+    "label": "match (m:ENTITY{name:'不会哭于你面前[网络小说]'})-[:Relationship{name:'中文名称'}]-> (p) with p order by p.name return distinct p.name",
+    "predict": "match (:ENTITY{name:'不会哭于你面前的'})<-[:Relationship{name:'中文名'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1789,
+    "label": "match (:ENTITY{name:'借此击败同盟国'})<-[:Relationship{name:'目标'}]- (h) return h.name",
+    "predict": "match (:ENTITY{name:'计划'})-[:Relationship{name:'目标'}]->(x) where x.name contains '击败同盟国' return x.name"
+  },
+  {
+    "Qid": 1790,
+    "label": "match (:ENTITY{name:'中国'})<-[:Relationship{name:'国籍'}]-(n)-[:Relationship{name:'职业'}]->(p) return p.name order by p.name limit 1",
+    "predict": "Cypher:   match (:ENTITY{name:'这位中国人'})-[:Relationship{name:'职业'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1791,
+    "label": "match (:ENTITY{name:'广州市知我工艺品有限公司'})--(m) with m order by m.name where m.name <> '2012年' return distinct m.name limit 3",
+    "predict": "MATCH (c:ENTITY{name:'广州市知我工艺品有限公司'})-[r:Describe]->(p:ENTITY) WHERE NOT (c)-[:Describe {name:'成立时间'}]->(:ENTITY{name:'2012'}) RETURN p.name LIMIT 3"
+  },
+  {
+    "Qid": 1792,
+    "label": "match (:ENTITY{name:'李承铉'})<-[:Relationship{name:'爸爸'}]-(m), (m)-[:Relationship{name:'妈妈'}]->(n) where n.name='戚薇' return distinct m.name",
+    "predict": "match (a:ENTITY{name:'戚薇'})-[:Relationship{name:'女儿'}]->(d:ENTITY)<-[:Relationship{name:'父母'}]-(b:ENTITY{name:'李承铉'}) return d.name"
+  },
+  {
+    "Qid": 1793,
+    "label": "match(:ENTITY{name:'2-氧代己酸乙酯'})-[:Relationship{name:'分子式'}]-> (x) return x.name",
+    "predict": "match (:ENTITY{name:'2-氧代己酸乙酯'})<-[:Describe{name:'分子式'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1794,
+    "label": "match (q:ENTITY{name:'舷号965'})<-[:Relationship{name:'编码'}]- (p) return p.name",
+    "predict": "match (:ENTITY{name:'舷号965'})<-[:Relationship{name:'型号'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1795,
+    "label": "match(:ENTITY{name:'1999年昆明世界园艺博览会'})-[:Relationship{name:'举办时间'}]-> (q) return q.name",
+    "predict": "match (:ENTITY{name:'1999年昆明世界园艺博览会'})-[:Describe{name:'举办时间'}]->(e) return e.name"
+  },
+  {
+    "Qid": 1796,
+    "label": "match (:ENTITY{name:'17购物团'})-[:Tag{name:'标签'}]-> (x) with x order by x.name return x.name limit 3",
+    "predict": "match (:ENTITY{name:'17购物团'})-[:Tag{name:'标签'}]-> (t) return t.name limit 3"
+  },
+  {
+    "Qid": 1797,
+    "label": "match (:ENTITY{name:'云狐时代'})<-[:Relationship{name:'隶属'}]- (m) return m.name",
+    "predict": "Cypher:    match (:ENTITY{name:'云狐时代'})-[:Relationship{name:'隶属于'}]->(c:ENTITY) return c.name"
+  },
+  {
+    "Qid": 1798,
+    "label": "match (:ENTITY{name:'1-甲基-2-吡咯乙酸甲酯'})--(h) with h order by h.name return h.name limit 10",
+    "predict": "match (:ENTITY{name:'1-甲基-2-吡咯乙酸甲酯'})-[:Describe]->(p) with p order by p.name return p.name limit 10"
+  },
+  {
+    "Qid": 1799,
+    "label": "match (:ENTITY{name:'《雪溪渔社图》'}) <-[:Relationship{name:'主要作品'}]-(n)? match (n) -[:Relationship{name:'所处时代'}]->(m) return n.name,m.name",
+    "predict": "match (:ENTITY{name:'雪溪渔社图'})-[:Describe{name:'朝代'}]->(d), (:ENTITY{name:'雪溪渔社图'})-[:Describe{name:'作者'}]->(a) return d.name, a.name"
+  },
+  {
+    "Qid": 1800,
+    "label": "match (:ENTITY{name:'20岁'})<-[:Relationship{name:'主人公年龄'}]- (h) return distinct h.name",
+    "predict": "match (:ENTITY{name:'东莞'})-[:Describe{name:'案件'}]->(e:ENTITY) where e.age = 20 return e.name"
+  },
+  {
+    "Qid": 1801,
+    "label": "match (:ENTITY{name:'刘成纪'})<-[:Relationship{name:'作者'}]-(h),(h)-[:Relationship{name:'出版社'}]->(q) return distinct h.name,q.name",
+    "predict": "match (a:ENTITY{name:'刘成纪'})-[:Relationship{name:'作者'}]->(b:ENTITY)  match (b)-[:Relationship{name:'出版社'}]->(c:ENTITY)  return b.name, c.name"
+  },
+  {
+    "Qid": 1802,
+    "label": "match (:ENTITY{name:'斯里兰卡南部铁路'})--(m) with m order by m.name where m.name <> '127公里' return distinct m.name limit 2",
+    "predict": "Cypher:   match (:ENTITY{name:'127公里的斯里兰卡南部铁路'})-[:Describe{name:'描述'}]-> (x) return x.name limit 2"
+  },
+  {
+    "Qid": 1803,
+    "label": "match (n:ENTITY{name:'甘肃能源化工职业学院'})-[:Relationship{name:'主要院系'}]->(h) where h.name <> '化学工程系' and h.name <> '能源工程系' return distinct h.name limit 4",
+    "predict": "Cypher:    match (:ENTITY{name:'甘肃能源化工职业学院'})-[:Describe{name:'院系'}]->(d:ENTITY)  where d.name <> '化学工程系' and d.name <> '能源工程系'  return d.name limit 4"
+  },
+  {
+    "Qid": 1804,
+    "label": "match (n:ENTITY{name:'奉天[沈阳市旧称]'})-[:Relationship{name:'别名'}]->(h) with h order by h.name where h.name <> '沈阳' return h.name",
+    "predict": "match (:ENTITY{name:'沈阳'})-[:Ambiguity{name:'别名'}]->(x) return x.name"
+  },
+  {
+    "Qid": 1805,
+    "label": "match (n:ENTITY{name:'黄楠色彩静物教学范例'})-[:Relationship*1..3]->(x) where x.name<>'黑龙江美术出版社' return distinct x.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'黑龙江美术出版社'})-[*..3]-(b:ENTITY{name:'黄楠色彩静物教学范例'})) return b.name"
+  },
+  {
+    "Qid": 1806,
+    "label": "match (:ENTITY{name:'陈智毅 罗良平'})<-[:Relationship{name:'作者'}]-(q)-[:Relationship{name:'外文名称'}]->(h) return distinct h.name limit 2",
+    "predict": "Cypher:   match (a:ENTITY{name:'陈智毅'})-[:Relationship{name:'外文名'}]->(x)   with x   match (b:ENTITY{name:'罗良平'})-[:Relationship{name:'外文名'}]->(y)   return x.name, y.name limit 2"
+  },
+  {
+    "Qid": 1807,
+    "label": "match p=shortestpath((a:ENTITY{name:'邻水县'})-[*..2]-(b:ENTITY{name:'奉新县'})) return p",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'邻水县'})-[*..2]-(b:ENTITY{name:'奉新县'})) return p limit 1"
+  },
+  {
+    "Qid": 1808,
+    "label": "match (n:ENTITY{name:'川岸佑辅'})-[*1..4]->(x) where x.name<>'人物' return distinct x.name limit 5",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'川岸佑辅'})-[*..4]-(b:ENTITY)) return collect(distinct b.name) limit 5"
+  },
+  {
+    "Qid": 1809,
+    "label": "match (:ENTITY{name:'张松平[解放军少将(1907—1966)]'})-[*1..3]-(p) return p.name limit 10",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'张松平少将'})-[*..3]-(b:ENTITY))  with b, length(p) as pathLength  where pathLength <= 3  return b.name limit 10"
+  },
+  {
+    "Qid": 1810,
+    "label": "match(:ENTITY{name:'1-氨基-2-萘酚-4-磺酸'})-[:Relationship{name:'等级'}]-> (x) return x.name",
+    "predict": "Cypher:   match (:ENTITY{name:'1-氨基-2-萘酚-4-磺酸'})<-[:Relationship{name:'要求'}]- (r) return r.name"
+  },
+  {
+    "Qid": 1811,
+    "label": "match path=(n)<-[:Relationship*3]-(p:ENTITY{name:'蜘蛛侠的究极仇敌'}) UNWIND relationships(path) AS rel RETURN distinct rel.name limit 7",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'蜘蛛侠'})-[*..3]-(b:ENTITY))-[:Describe]->(c)  with c order by c.name  return distinct c.name limit 7"
+  },
+  {
+    "Qid": 1812,
+    "label": "match (:ENTITY{name:'评选了全球十位最年轻的亿万富翁'})<-[:Relationship{name:'内容'}]- (q) return q.name",
+    "predict": "Cypher:   match (:ENTITY{name:'全球十位最年轻的亿万富翁'})-[:Describe{name:'公司'}]->(c) return c.name"
+  },
+  {
+    "Qid": 1813,
+    "label": "match (:ENTITY{name:'馄饨，鸡胸脯肉'})<-[:Relationship{name:'主要食材'}]- (x) return x.name",
+    "predict": "match (:ENTITY{name:'馄饨'})-[:Relationship{name:'主要食材'}]->(x)<-[:Relationship{name:'主要食材'}]-(y:ENTITY{name:'鸡胸脯肉'}) return x.name"
+  },
+  {
+    "Qid": 1814,
+    "label": "match (:ENTITY{name:'伊藤忠'})<-[:Relationship{name:'公司名称'}]-(p)-[:Relationship{name:'总部地点'}]->(n) return distinct n.name",
+    "predict": "match (:ENTITY{name:'伊藤忠'})-[:Describe{name:'总部'}]->(location) return location.name"
+  },
+  {
+    "Qid": 1815,
+    "label": "match (:ENTITY{name:'3A原则'})--(h) with h order by h.name where h.name <> '科学' return h.name limit 3",
+    "predict": "match (:ENTITY{name:'3A原则'})-[:Describe{name:'科学'}]->(x) return x.name limit 3"
+  },
+  {
+    "Qid": 1816,
+    "label": "match (x:ENTITY{name:'击毙8人，抓获1人'})<-[:Relationship{name:'结果'}]- (h) return h.name",
+    "predict": "match (:ENTITY{name:'恐怖袭击'})-[:Describe{name:'击毙'}]->(a)  match (:ENTITY{name:'恐怖袭击'})-[:Describe{name:'抓获'}]->(b)  where a.name = '8人' and b.name = '1人'  return a.name, b.name"
+  },
+  {
+    "Qid": 1817,
+    "label": "match (:ENTITY{name:'圣舍利'})--(x) return distinct x.name",
+    "predict": "Cypher: match (:ENTITY{name:'圣舍利'})<-[:Relationship{name:'又叫'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1818,
+    "label": "match (:ENTITY{name:'香菇，鸡'})<-[:Relationship{name:'材料'}]-(m) return distinct m.name limit 2",
+    "predict": "Cypher:   match (a:ENTITY{name:'香菇'})-[:Relationship{name:'搭配'}]->(b:ENTITY{name:'鸡肉'})-[:Relationship{name:'菜肴'}]->(c:ENTITY)  return c.name limit 2"
+  },
+  {
+    "Qid": 1819,
+    "label": "match (p:ENTITY{name:'9月22日'})<-[:Relationship{name:'出生日期'}]-(q),(q)-[:Relationship{name:'主要成就'}]->(n) return distinct n.name",
+    "predict": "Cypher:  match (a:ENTITY{name:'9月22日'})-[:Describe]->(b) return b.name"
+  },
+  {
+    "Qid": 1820,
+    "label": "match (:ENTITY{name:'汉族'})<-[:Relationship{name:'民族'}]-(n)-[:Relationship{name:'代表作品'}]->(x) return distinct x.name limit 10",
+    "predict": "match (:ENTITY{name:'汉族'})-[:Relationship{name:'作者'}]->(a)-[:Relationship{name:'代表作品'}]->(b)  return b.name limit 10"
+  },
+  {
+    "Qid": 1821,
+    "label": "match (:ENTITY{name:'仙侠异侠'})<-[:Relationship{name:'小说类型'}]- (x) return x.name limit 3",
+    "predict": "match (a:ENTITY)-[:Tag{name:'仙侠异侠'}]->(b) return b.name limit 3"
+  },
+  {
+    "Qid": 1822,
+    "label": "match (:ENTITY{name:'11456物流信息网'})--(q) with q order by q.name where q.name <> '互联网' return q.name limit 10",
+    "predict": "match (:ENTITY{name:'互联网中邮费11456物流信息网'})-[:Tag{name:'标签'}]-> (p) with p order by p.name return p.name limit 10"
+  },
+  {
+    "Qid": 1823,
+    "label": "match (:ENTITY{name:'中国建筑工业出版社'})<-[:Relationship{name:'出版社'}]-(h),(h)-[:Relationship{name:'出版时间'}]->(q) return distinct h.name,q.name limit 5",
+    "predict": "match (a:ENTITY{name:'中国建筑工业出版社'})-[:Describe]->(b:ENTITY)   return b.name, b.publish_time limit 5"
+  },
+  {
+    "Qid": 1824,
+    "label": "match (:ENTITY{name:'304不锈钢管标准'})--(q) with q order by q.name where q.name <> '304 stainless steel tube standard' return q.name",
+    "predict": "match (:ENTITY{name:'304不锈钢管标准'})-[:Describe]->(p) return p.name"
+  },
+  {
+    "Qid": 1825,
+    "label": "match (n:ENTITY{name:'《澳洲乱世情》'}) where n is not null return 1",
+    "predict": "Cypher: match (:ENTITY{name:'澳洲乱世情'}) return true"
+  },
+  {
+    "Qid": 1826,
+    "label": "match (n:ENTITY{name:'逗豆大作战2'})-[:Relationship*1..3]->(x) where x.name<>'休闲益智类' return distinct x.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'逗豆大作战2'})-[*..3]-(b:ENTITY{name:'游戏介绍'})) return count(p)"
+  },
+  {
+    "Qid": 1827,
+    "label": "match (:ENTITY{name:'汉族'})<-[:Relationship{name:'民族'}]-(h),(h)-[:Relationship{name:'职业'}]->(n) return n.name order by n.name limit 10",
+    "predict": "match (:ENTITY{name:'汉族人'})-[:Describe{name:'职业'}]-> (p) return p.name limit 10"
+  },
+  {
+    "Qid": 1828,
+    "label": "match (:ENTITY{name:'四味毒叔'})--(m) return m.name skip 1",
+    "predict": "match (:ENTITY{name:'四味毒叔'})-[:Describe]->(d) return d.name"
+  },
+  {
+    "Qid": 1829,
+    "label": "match (:ENTITY{name:'.Net桌面应用程序开发教程'})--(n) with n order by n.name where n.name <> '出版物' return n.name",
+    "predict": "match (p:ENTITY{name:'.Net桌面应用程序开发教程'})-[:Describe]->(d) return d.name"
+  },
+  {
+    "Qid": 1830,
+    "label": "match (:ENTITY{name:'博士'})<-[:Relationship{name:'学位'}]-(m), (m)-[:Relationship{name:'职业'}]->(n) where n.name='医生' return m.name limit 5",
+    "predict": "match (d:ENTITY)-[:Relationship{name:'博士学位'}]->(:ENTITY{name:'医生'}) return d.name limit 5"
+  },
+  {
+    "Qid": 1831,
+    "label": "match (:ENTITY{name:'95式自动步枪'})<-[:Relationship{name:'中文名称'}]-(x),(x)-[:Relationship{name:'国家'}]->(q) return distinct q.name",
+    "predict": "match (:ENTITY{name:'95式自动步枪'})-[:Relationship{name:'研制国家'}]->(country) return country.name"
+  },
+  {
+    "Qid": 1832,
+    "label": "match (:ENTITY{name:'智建电子'})<-[:Relationship{name:'简称'}]- (h) return h.name",
+    "predict": "Cypher:    match (:ENTITY{name:'智建电子'})<-[:Relationship{name:'全名'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1833,
+    "label": "match (:ENTITY{name:'杨凯琳，Robin Lundback'})<-[:Relationship{name:'歌曲原唱'}]- (x) return distinct x.name",
+    "predict": "match (:ENTITY{name:'杨凯琳'})-[:Relationship{name:'原唱'}]->(s)<-[:Relationship{name:'原唱'}]-(r:ENTITY{name:'Robin Lundback'}) return s.name"
+  },
+  {
+    "Qid": 1834,
+    "label": "match (:ENTITY{name:'秦大士'})<--(q)-[:Relationship{name:'字号'}]->(p) return p.name order by p.name limit 3",
+    "predict": "Cypher:   match (:ENTITY{name:'秦大士'})-[:Describe{name:'字号'}]->(p) return p.name limit 3"
+  },
+  {
+    "Qid": 1835,
+    "label": "match (:ENTITY{name:'党员'})<-[:Relationship{name:'政治面貌'}]-(x),(x)-[:Relationship{name:'职业'}]->(q) return q.name skip 1 limit 5",
+    "predict": "match (:ENTITY{name:'党员'})-[:Relationship{name:'职业'}]->(p) return p.name limit 5"
+  },
+  {
+    "Qid": 1836,
+    "label": "match (:ENTITY{name:'倾天魔录'})--(m) with m order by m.name return m.name",
+    "predict": "match (:ENTITY{name:'倾天魔录'}) return *"
+  },
+  {
+    "Qid": 1837,
+    "label": "match (n:ENTITY{name:'蓝色的脚印'})-[:Relationship{name:'出版社'}]->(:ENTITY)<-[:Relationship{name:'出版社'}]-(m:ENTITY),\n(r:ENTITY)<-[:Tag]-(m:ENTITY) \nreturn m.name, count(r) as c, collect(r.name) \nORDER BY c",
+    "predict": "match (b:ENTITY{name:'蓝色的脚印'})<-[:Relationship{name:'出版社'}]-(:ENTITY)-[:Relationship{name:'出版社'}]->(w:ENTITY)  with w  match (w)-[:Tag{name:'标签'}]->(t:ENTITY)  with w.name as work, collect(t.name) as tags  return work, tags  order by size(tags) asc"
+  },
+  {
+    "Qid": 1838,
+    "label": "match (x:ENTITY{name:'约248年'})<-[:Relationship{name:'公转周期'}]- (m) return m.name",
+    "predict": "Cypher:   match (:ENTITY{name:'行星'})-[:Relationship{name:'公转周期'}]->(p) where p.name='248年' return p.name"
+  },
+  {
+    "Qid": 1839,
+    "label": "match(:ENTITY{name:'2009全国体育舞蹈邀请赛'})-[:Relationship{name:'举办单位'}]-> (q) return q.name",
+    "predict": "match (:ENTITY{name:'2009全国体育舞蹈邀请赛'})<-[:Relationship{name:'举办单位'}]-(m) return m.name"
+  },
+  {
+    "Qid": 1840,
+    "label": "match (:ENTITY{name:'≥98.5％'})<-[:Relationship{name:'含量'}]- (n) return distinct n.name",
+    "predict": "match (:ENTITY)-[:Describe{name:'含量'}]->(m) where m.name >= '98.5%' return m.name"
+  },
+  {
+    "Qid": 1841,
+    "label": "match (:ENTITY{name:'安徽省'})<-[:Relationship{name:'发布单位'}]- (mn) -[:Relationship{name:'所属类别'}]->(n:ENTITY{name:'地方法规'}) return mn.name limit 5",
+    "predict": "match (:ENTITY{name:'安徽省'})-[:Describe{name:'发布'}]->(r:ENTITY{name:'地方法规'}) return r.name limit 5"
+  },
+  {
+    "Qid": 1842,
+    "label": "match (:ENTITY{name:'郝中茗'})-[:Relationship{name:'国籍'}]->(n) return n.name as name union all match (:ENTITY{name:'郝中茗'})-[:Relationship{name:'代表作品'}]->(m) return m.name as name",
+    "predict": "Cypher:    match (p:ENTITY{name:'郝中茗'})-[:Relationship{name:'国籍'}]->(n), (p)-[:Relationship{name:'代表作'}]->(r) return n.name, r.name"
+  },
+  {
+    "Qid": 1843,
+    "label": "match (:ENTITY{name:'美国'})<-[:Relationship{name:'产地'}]-(m), (m)-[:Relationship{name:'类别'}]->(n) where n.name='信用卡' return distinct m.name limit 1",
+    "predict": "match (:ENTITY{name:'美国'})-[:Relationship{name:'信用卡'}]->(c) return c.name"
+  },
+  {
+    "Qid": 1844,
+    "label": "match (:ENTITY{name:'中国人民解放军第1集团军'})<-[:Relationship{name:'中文名称'}]-(p)-[:Relationship{name:'现任军长'}]->(n) return distinct n.name",
+    "predict": "Cypher: match (:ENTITY{name:'中国人民解放军第1集团军'})-[:Describe{name:'军长'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1845,
+    "label": "match (:ENTITY{name:'《连城诀》里的人物，外号“仁义陆大刀”，由于他年纪最大，在江湖上人缘极好，被尊为“南四奇”之首。'})<-[:Describe{name:'描述'}]-(q)-[:Relationship{name:'别名'}]->(n) return distinct n.name limit 3",
+    "predict": "match (:ENTITY{name:'仁义陆大刀'})-[:Relationship{name:'别名'}]->(p) return p.name limit 3"
+  },
+  {
+    "Qid": 1846,
+    "label": "match (:ENTITY{name:'俞丹桦'})--(x) return x.name order by x.name",
+    "predict": "Cypher: `match (:ENTITY{name:'俞丹桦'}) return *`"
+  },
+  {
+    "Qid": 1847,
+    "label": "match (:ENTITY{name:'0—6岁启蒙训练实用百科'})-[:Tag{name:'标签'}]-> (q) with q order by q.name return q.name",
+    "predict": "match (:ENTITY{name:'0—6岁启蒙训练实用百科'})-[:Tag{name:'标签'}]->(t) return t.name"
+  },
+  {
+    "Qid": 1848,
+    "label": "match (:ENTITY{name:'吸血莱恩'})-[*1..3]->(p) where p.name <> '美国、德国' return distinct p.name limit 10 ",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'吸血莱恩'})-[*..3]-(b:ENTITY))  where not (a)-[:Relationship{name:'美国制片'}]->()  return b.name limit 10"
+  },
+  {
+    "Qid": 1849,
+    "label": "match (n:ENTITY{name:'想做自己'})-[*1..3]->(x) where x.name<>'2015' return distinct x.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'2015年发行的歌曲'})-[*..3]-(b:ENTITY{name:'想做自己'})) return p"
+  },
+  {
+    "Qid": 1850,
+    "label": "match (:ENTITY{name:'Great evil'})<-[:Relationship{name:'外文名称'}]- (p) return p.name",
+    "predict": "Cypher:   match (:ENTITY{name:'Great evil'})<-[:Relationship{name:'中文名称'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1851,
+    "label": "match (:ENTITY{name:'10490平米'})<-[:Relationship{name:'展会面积'}]- (q) return q.name",
+    "predict": "match (:ENTITY)-[:Describe{name:'展会'}]->(e:ENTITY) where e.area = 10490 return e.name"
+  },
+  {
+    "Qid": 1852,
+    "label": "match (:ENTITY{name:'文化人物'})<-[:Tag{name:'标签'}]-(h),(h)-[:Relationship{name:'职业'}]->(n) where n.name <> '书法家' return distinct n.name limit 10",
+    "predict": "Cypher:    match (:ENTITY{name:'书法家文化人物'})-[:Relationship{name:'职业'}]->(p) return p.name limit 10"
+  },
+  {
+    "Qid": 1853,
+    "label": "match (:ENTITY{name:'仙台东北帝国大学'})<-[:Relationship*]-(m), (m)-[:Relationship{name:'出生地'}]->(n) return m.name,n.name limit 2",
+    "predict": "Cypher:   match (a:ENTITY{name:'仙台东北帝国大学'})<-[:Relationship{name:'毕业于'}]-(x:ENTITY)-[:Relationship{name:'出生地'}]->(y:ENTITY) return distinct y.name limit 2"
+  },
+  {
+    "Qid": 1854,
+    "label": "match (:ENTITY{name:'五岭的别称'})<-[:Relationship{name:'释义'}]-(m) return distinct m.name",
+    "predict": "Cypher:   match (:ENTITY{name:'五岭'})-[:Relationship{name:'别称'}]->(x) return x.name"
+  },
+  {
+    "Qid": 1855,
+    "label": "match (:ENTITY{name:'120急救调度指挥系统'})-[:Tag{name:'标签'}]-> (p) with p order by p.name where p.name <> '科学' return p.name",
+    "predict": "match (:ENTITY{name:'科学的120急救调度指挥系统'})-[:Tag{name:'标签'}]-> (t) return t.name"
+  },
+  {
+    "Qid": 1856,
+    "label": "match (:ENTITY{name:'江西科技师范学院理工学院'})-[*1..2]->(p) where p.name <> '工科' return  p.name limit 20",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'江西科技师范学院理工学院'})-[*..2]-(b:ENTITY)) return collect(b.name) limit 20"
+  },
+  {
+    "Qid": 1857,
+    "label": "match (:ENTITY{name:'海口得胜沙步行街'})<-[:Relationship{name:'事件地点'}]- (h) return h.name",
+    "predict": "match (e:ENTITY{name:'得胜沙步行街'})<-[:Describe{name:'事件'}]-(x) return x.name"
+  },
+  {
+    "Qid": 1858,
+    "label": "match (:ENTITY{name:'韩博惟'})-[:Relationship{name:'主要成就'}]-> (x) return x.name skip 1",
+    "predict": "Cypher:   match (:ENTITY{name:'韩博惟'})-[:Describe{name:'主要成就'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1859,
+    "label": "match (:ENTITY{name:'中央戏剧学院'})<-[:Relationship{name:'毕业院校'}]-(x),(x)-[:Relationship{name:'代表作品'}]->(q) return distinct q.name limit 3",
+    "predict": "match (a:ENTITY)-[:Relationship{name:'毕业于'}]->(:ENTITY{name:'中央戏剧学院'}), (a)-[:Relationship{name:'代表作'}]->(b:ENTITY) return a.name, collect(b.name) limit 3"
+  },
+  {
+    "Qid": 1860,
+    "label": "match (:ENTITY{name:'酒店'})<-[*]-(m), (m)-[:Relationship{name:'地址'}]->(n) return m.name,n.name limit 6",
+    "predict": "Cypher:    match (h:ENTITY) where h.name contains '酒店' return h.name limit 6"
+  },
+  {
+    "Qid": 1861,
+    "label": "match (:ENTITY{name:'高温岩体电站'})-[:Relationship{name:'解释'}]->(n) return n.name as name union all match (:ENTITY{name:'高温岩体电站'})-[:Relationship{name:'温度'}]->(m) return m.name as name",
+    "predict": "match (:ENTITY{name:'高温岩体电站'})-[:Describe{name:'原理'}]->(p1), (:ENTITY{name:'高温岩体电站'})-[:Describe{name:'温度'}]->(p2)  return p1.name, p2.name"
+  },
+  {
+    "Qid": 1862,
+    "label": "match (:ENTITY{name:'凤凰谋'})-[*1..3]-(p) where p.name <> '新世界出版社' return p.name limit 6",
+    "predict": "Cypher:    match p=allshortestpaths((a:ENTITY{name:'凤凰谋'})-[*..3]-(b:ENTITY{name:'新世界出版社'})) return p limit 6"
+  },
+  {
+    "Qid": 1863,
+    "label": "match(:ENTITY{name:'燃料化工'})-[:Relationship{name:'原料'}]-> (n) return n.name",
+    "predict": "match (:ENTITY{name:'燃料化工'})-[:Relationship{name:'原料'}]->(r) return r.name"
+  },
+  {
+    "Qid": 1864,
+    "label": "match (:ENTITY{name:'Alan Shearman'})--(h) return h.name order by h.name",
+    "predict": "match (e:ENTITY{name:'Alan Shearman'})-[:Describe]->(m) return m.name"
+  },
+  {
+    "Qid": 1865,
+    "label": "match (:ENTITY{name:'六合区'})-[:Relationship{name:'著名景点'}]-> (m) return distinct m.name",
+    "predict": "match (:ENTITY{name:'六合区'})-[:Describe{name:'著名的旅游景点'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1866,
+    "label": "match (:ENTITY{name:'高标清同播'})<-[:Relationship*]-(m), (m)-[:Describe{name:'描述'}]->(n) return distinct m.name,n.name limit 3",
+    "predict": "match (:ENTITY{name:'高标清同播'})-[:Describe{name:'介绍'}]->(p) return p.name limit 3"
+  },
+  {
+    "Qid": 1867,
+    "label": "match (:ENTITY{name:'卢小璐，泰国演员，参演电影《幸福很囧》。'})<-[:Describe{name:'描述'}]-(x)-[:Relationship{name:'代表作品'}]->(n) return distinct n.name",
+    "predict": "Cypher:   match (:ENTITY{name:'卢小璐'})-[:Describe{name:'代表作品'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1868,
+    "label": "match (:ENTITY{name:'中国实验动物学报'})-[:Relationship{name:'出版周期'}]-> (x) with x order by x.name return x.name limit 1",
+    "predict": "Cypher:   match (:ENTITY{name:'中国实验动物学报'})-[:Describe{name:'出版周期'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1869,
+    "label": "match (:ENTITY{name:'林博君(1930.5-1989.1) 天津杨柳青人。'})<-[:Describe{name:'描述'}]-(m)-[:Relationship{name:'代表作品'}]->(p) return p.name order by p.name limit 3",
+    "predict": "match (:ENTITY{name:'林博君(1930.5-1989.1) 天津杨柳青人'})-[:Relationship{name:'代表作品'}]->(w) return w.name limit 3"
+  },
+  {
+    "Qid": 1870,
+    "label": "match (n:ENTITY{name:'送越人姚日章游淮'})-[:Relationship*1..3]->(x) where x.name<>'文学作品' return distinct x.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'送越人姚日章游淮'})-[*..3]-(b:ENTITY{name:'作品介绍'})) return p"
+  },
+  {
+    "Qid": 1871,
+    "label": "match (:ENTITY{name:'2015年10月19日'})<-[:Relationship{name:'发生时间'}]- (n) return distinct n.name",
+    "predict": "Cypher:    match (:ENTITY{name:'2015年10月19日'})-[:Relationship{name:'地震'}]->(e) return e.name"
+  },
+  {
+    "Qid": 1872,
+    "label": "match (:ENTITY{name:'香水'})<--(m), (m)-[:Relationship{name:'代言人'}]->(n) return m.name,n.name limit 4",
+    "predict": "match (p:ENTITY)-[:Relationship{name:'代言人'}]->(e:ENTITY) where p.name in ['品牌1', '品牌2', '品牌3', '品牌4'] return p.name, e.name"
+  },
+  {
+    "Qid": 1873,
+    "label": "match (:ENTITY{name:'Steelseries 西伯利亚V2狂热之橙'})<-[:Relationship{name:'中文名称'}]-(h)-[:Tag{name:'标签'}]->(p) return distinct p.name limit 1",
+    "predict": "Cypher:   match (:ENTITY{name:'Steelseries 西伯利亚V2狂热之橙'})-[:Tag{name:'标签'}]->(t) return t.name"
+  },
+  {
+    "Qid": 1874,
+    "label": "match (p:ENTITY{location:'长沙'}) return count(p)",
+    "predict": "Cypher:   match (c:ENTITY{name:'长沙'})-[:Relationship{name:'公司'}]->() return count(distinct c)"
+  },
+  {
+    "Qid": 1875,
+    "label": "match (:ENTITY{name:'J3 中华人民共和国成立二十五周年'})--(m) with m order by m.name return m.name limit 10",
+    "predict": "match (:ENTITY{name:'J3 中华人民共和国成立二十五周年'})-[:Describe{name:'描述'}]->(p) return p.name limit 10"
+  },
+  {
+    "Qid": 1876,
+    "label": "match path=(n)<-[:Relationship*2]-(p:ENTITY{name:'上海外高桥4路'}) UNWIND relationships(path) AS rel RETURN rel.name limit 5",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'上海外高桥4路'})-[*..2]-(b:ENTITY))  with distinct relationships(p) as rels  unwind rels as r  return distinct type(r) limit 5"
+  },
+  {
+    "Qid": 1877,
+    "label": "match (:ENTITY{name:'(R)-对甲苯磺酸-1-甘油酯'})--(x) with x order by x.name return x.name skip 1 limit 1",
+    "predict": "Cypher:   match (:ENTITY{name:'(R)-对甲苯磺酸-1-甘油酯'})-[:Describe{name:'方面'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1878,
+    "label": "match p=allshortestpaths((a:ENTITY{name:'航空运输'})-[*..2]-(b:ENTITY{name:'航空机炮'})) return count(p)",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'航空机炮'})-[*..2]-(b:ENTITY{name:'航空运输'})) return count(p)"
+  },
+  {
+    "Qid": 1879,
+    "label": "match (n:ENTITY{name:'刘以雷'})-[:Relationship{name:'代表作品'}]->(h) with h order by h.name where h.name <> '刘以雷文集' and h.name <> '中国农垦经济学' return h.name limit 1",
+    "predict": "match (:ENTITY{name:'刘以雷'})-[:Relationship{name:'代表作品'}]->(p)  where p.name <> '刘以雷文集' and p.name <> '中国农垦经济学'  return p.name limit 1"
+  },
+  {
+    "Qid": 1880,
+    "label": "match (n:ENTITY{name:'17Vee 琦基 U2000'})-[:Tag{name:'标签'}]-> (m) with m order by m.name return m.name limit 10",
+    "predict": "match (:ENTITY{name:'17Vee 琦基 U2000'})-[:Tag{name:'标签'}]-> (p) with p order by p.name return p.name limit 10"
+  },
+  {
+    "Qid": 1881,
+    "label": "match(:ENTITY{name:'吴京[中国内地男演员、导演]'})-[:Relationship{name:'代表作品'}]-> (n) return n.name order by n.name",
+    "predict": "Cypher:   match (:ENTITY{name:'吴京'})-[:Relationship{name:'代表作品'}]->(m) return m.name"
+  },
+  {
+    "Qid": 1882,
+    "label": "match (:ENTITY{name:'弹簧、减震器'})<-[:Relationship{name:'组成'}]-(p)-[:Relationship{name:'简称'}]->(n) return distinct n.name",
+    "predict": "Cypher: match (:ENTITY{name:'弹簧'})-[:Relationship{name:'组成'}]->(x)-[:Relationship{name:'组成'}]->(:ENTITY{name:'减震器'}) return x.name"
+  },
+  {
+    "Qid": 1883,
+    "label": "match (n:ENTITY{name:'美丽中国之清洁生产'})-[:Relationship*1..2]->(x) where x.name<>'32' return distinct x.name",
+    "predict": "Cypher:    match p=allshortestpaths((a:ENTITY{name:'32开本的美丽中国之清洁生产'})-[*..2]-(b:ENTITY))  where (:ENTITY{name:'作品介绍'}) in nodes(p)  return b.name"
+  },
+  {
+    "Qid": 1884,
+    "label": "match (:ENTITY{name:'约瑟夫·内穆尔·皮埃尔-路易'})<-[:Relationship{name:'中文名称'}]-(q),(q)-[:Relationship{name:'主要成就'}]->(p) return distinct p.name limit 2",
+    "predict": "Cypher:  match (:ENTITY{name:'约瑟夫·内穆尔·皮埃尔-路易'})-[:Describe{name:'主要成就'}]->(p) return p.name limit 2"
+  },
+  {
+    "Qid": 1885,
+    "label": "match (:ENTITY{name:'σb (MPa)≥490'})<-[:Relationship{name:'抗拉强度'}]- (n) return n.name",
+    "predict": "match (:ENTITY{name:'钢材'})-[:Relationship{name:'抗拉强度'}]->(s) where toFloat(s.name) >= 490 return s.name"
+  },
+  {
+    "Qid": 1886,
+    "label": "match (:ENTITY{name:'2014-6-17'})<-[:Relationship{name:'时间'}]- (x) return x.name",
+    "predict": "Cypher:   match (:ENTITY{name:'2014-6-17'})-[:Relationship{name:'事故'}]->(a) return a.name"
+  },
+  {
+    "Qid": 1887,
+    "label": "match (:ENTITY{name:'1912年10月8日'})<-[:Relationship{name:'出生日期'}]-(h)-[:Relationship{name:'主要成就'}]->(q) return distinct q.name limit 3",
+    "predict": "match (e:ENTITY{name:'1912年10月8日'})-[:Relationship{name:'主要成就'}]->(a) return a.name limit 3"
+  },
+  {
+    "Qid": 1888,
+    "label": "match (:ENTITY{name:'佐久间良子'})-[:Relationship{name:'代表作品'}]-> (x) return x.name skip 1",
+    "predict": "match (:ENTITY{name:'佐久间良子'})-[:Relationship{name:'代表作品'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1889,
+    "label": "match(:ENTITY{name:'吉林大安破获特大制贩毒案'})-[:Relationship{name:'时间'}]-> (n) return n.name",
+    "predict": "Cypher:   match (:ENTITY{name:'吉林大安破获特大制贩毒案'})-[:Describe{name:'发生时间'}]->(t) return t.name"
+  },
+  {
+    "Qid": 1890,
+    "label": "match (:ENTITY{name:'猪腰'})<-[:Relationship{name:'主要食材'}]-(m) , (m)-[:Relationship{name:'分类'}]->(n) where n.name='汤' return distinct m.name limit 2",
+    "predict": "match (a:ENTITY{name:'猪腰'})-[:Describe]->(s) return s.name limit 2"
+  },
+  {
+    "Qid": 1891,
+    "label": "match (:ENTITY{name:'詹姆斯·巴斯维'})<--(m)-[:Relationship{name:'职业'}]->(x) return distinct x.name limit 3",
+    "predict": "match (:ENTITY{name:'詹姆斯·巴思维'})-[:Relationship{name:'职业'}]->(p) return p.name limit 3"
+  },
+  {
+    "Qid": 1892,
+    "label": "match (:ENTITY{name:'玉石'})<-[:Relationship*]-(m),(m)-[:Describe{name:'描述'}]->(n) return distinct m.name,n.name limit 2",
+    "predict": "match (a:ENTITY)-[:Relationship{name:'玉石'}]->(b:ENTITY)  with a, b  limit 2  match (a)-[:Describe]->(b)  return a.name, b.name"
+  },
+  {
+    "Qid": 1893,
+    "label": "match (:ENTITY{name:'西北工业大学'})<-[:Relationship{name:'毕业院校'}]-(m)-[:Relationship{name:'主要成就'}]->(n) return distinct n.name limit 5",
+    "predict": "Cypher:   match (:ENTITY{name:'西北工业大学'})-[:Relationship{name:'毕业于'}]->(p:ENTITY)  match (p)-[:Relationship{name:'主要成就'}]->(achievement)  return achievement.name limit 5"
+  },
+  {
+    "Qid": 1894,
+    "label": "match (:ENTITY{name:'164cm'})<-[:Relationship{name:'身高'}]-(x),(x)-[:Relationship{name:'主要作品'}]->(h) return distinct h.name limit 1",
+    "predict": "Cypher:   match (:ENTITY{name:'身高164'})-[:Relationship{name:'作品'}]->(p) return p.name limit 1"
+  },
+  {
+    "Qid": 1895,
+    "label": "match (:ENTITY{name:'日照科技专修学校'})<-[:Relationship{name:'中文名称'}]-(p),(p)-[:Relationship{name:'主要院系'}]->(m) return distinct m.name",
+    "predict": "match (:ENTITY{name:'日照科技专修学校'})-[:Describe{name:'主要院系'}]->(d) return d.name"
+  },
+  {
+    "Qid": 1896,
+    "label": "match (:ENTITY{name:'私立研究型大学'})<-[:Relationship{name:'类别'}]-(p)-[:Relationship{name:'中文名称'}]->(n) return distinct n.name limit 5",
+    "predict": "MATCH (a:ENTITY)-[:Tag{name:'私立研究型大学'}]->(b) RETURN b.name LIMIT 5"
+  },
+  {
+    "Qid": 1897,
+    "label": "match (:ENTITY{name:'5艘'})<-[:Relationship{name:'扣押数量'}]- (m) return distinct m.name",
+    "predict": "match (:ENTITY{name:'5艘中国渔船'})<-[:Relationship{name:'导致'}]- (e) return e.name"
+  },
+  {
+    "Qid": 1898,
+    "label": "match(h:ENTITY{name:'0～3岁宝宝早教启蒙全拥有'})-[:Relationship{name:'套装数量'}]-> (p) return p.name",
+    "predict": "Cypher:   match (:ENTITY{name:'0～3岁宝宝早教启蒙全拥有这套书'})-[:Relationship{name:'套装数量'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1899,
+    "label": "match (:ENTITY{name:'2012中国足球协会杯'})--(h) with h order by h.name return h.name",
+    "predict": "Cypher: match (:ENTITY{name:'2012中国足球协会杯'})-[:Describe{name:'描述'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1900,
+    "label": "match path=(n)<-[:Relationship*2]-(p:ENTITY{name:'吴元重儿临床治验'}) UNWIND relationships(path) AS rel return distinct rel.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'吴元重儿临床治验'})-[*..2]-(b:ENTITY)) return relationships(p)"
+  },
+  {
+    "Qid": 1901,
+    "label": "match (:ENTITY{name:'汉'})<-[:Relationship{name:'民族'}]-(n)-[:Relationship{name:'职业'}]->(q) return distinct q.name limit 1",
+    "predict": "match (:ENTITY{name:'汉族人'})-[:Relationship{name:'职业'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1902,
+    "label": "match (:ENTITY{name:'选出新加坡立法议院的成员'})<-[:Relationship{name:'目标'}]- (n) return n.name",
+    "predict": "Cypher:   match (:ENTITY{name:'新加坡立法议院'})<-[:Relationship{name:'竞选'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1903,
+    "label": "match (:ENTITY{name:'已完结'})<-[:Relationship{name:'连载状态'}]- (x) return x.name limit 3",
+    "predict": "match (n:ENTITY)-[:Tag{name:'小说'}]->(p) where p.name = '完结' return n.name limit 3"
+  },
+  {
+    "Qid": 1904,
+    "label": "match (:ENTITY{name:'叔侄'})--(h) return  distinct h.name limit 1",
+    "predict": "match (:ENTITY{name:'叔侄关系'})-[:Relationship{name:'历史故事'}]->(s) return s.name limit 1"
+  },
+  {
+    "Qid": 1905,
+    "label": "match (:ENTITY{name:'滚刀肉'})--(x) return distinct x.name",
+    "predict": "Cypher: match (:ENTITY{name:'滚刀肉'})<-[:Relationship{name:'学名'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1906,
+    "label": "match (:ENTITY{name:'广东'})<-[:Relationship{name:'分布区域'}]-(m), (m)-[:Relationship{name:'科'}]->(n) where n.name='茜草科' return distinct m.name limit 1",
+    "predict": "Cypher:   match (p:ENTITY{name:'茜草科植物'})-[:Describe{name:'分布'}]->(:ENTITY{name:'广东'}) return p.name limit 1"
+  },
+  {
+    "Qid": 1907,
+    "label": "match(:ENTITY{name:'3-甲基-4-硝基苄醇'})-[:Relationship{name:'化学式'}]-> (m) return m.name",
+    "predict": "Cypher:   match (:ENTITY{name:'3-甲基-4-硝基苄醇'})<-[:Relationship{name:'化学式'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1908,
+    "label": "match (:ENTITY{name:'宝贝科'})<-[:Relationship{name:'科'}]-(m), (m)-[:Tag{name:'标签'}]->(n) where n.name='植物' return distinct m.name limit 5",
+    "predict": "match (:ENTITY{name:'宝贝科'})-[:Relationship{name:'植物'}]->(p) return p.name limit 5"
+  },
+  {
+    "Qid": 1909,
+    "label": "match path=(n)<-[:Relationship*4]-(p:ENTITY{name:'800返利网'}) UNWIND relationships(path) AS rel RETURN rel.name limit 5",
+    "predict": "Cypher:    match p=allshortestpaths((a:ENTITY{name:'800返利网'})-[*..4]-(b:ENTITY))  return distinct type(r), count(p) limit 5"
+  },
+  {
+    "Qid": 1910,
+    "label": "match (:ENTITY{name:'Twinkle shi/Twinkle See'})<-[:Relationship{name:'外文名称'}]-(x)-[:Relationship{name:'主要成就'}]->(h) where h.name <> '腾讯评为最上镜模特儿' return distinct h.name limit 1",
+    "predict": "match (:ENTITY{name:'Twinkle shi/Twinkle See'})-[:Relationship{name:'成就'}]->(a) return a.name limit 1"
+  },
+  {
+    "Qid": 1911,
+    "label": "match (:ENTITY{name:'飞行射击'})<-[:Relationship{name:'内容主题'}]-(m),(m)-[:Relationship{name:'游戏平台'}]->(n) return distinct n.name limit 3",
+    "predict": "match (:ENTITY{name:'飞行射击'})-[:Tag{name:'标签'}]->(p:ENTITY) return p.name limit 3"
+  },
+  {
+    "Qid": 1912,
+    "label": "match (:ENTITY{name:'100%彻底掌握After Effects CS5'})--(n) with n order by n.name return n.name limit 3",
+    "predict": "match (:ENTITY{name:'100%彻底掌握After Effects CS5'})-[:Describe{name:'描述'}]->(d) return collect(d.name) limit 3"
+  },
+  {
+    "Qid": 1913,
+    "label": "match path=(n)<-[:Relationship*3]-(p:ENTITY{name:'暗灰鹃'}) UNWIND relationships(path) AS rel RETURN rel.name limit 5",
+    "predict": "match (:ENTITY{name:'暗灰鹃'})-[r*..3]-(b:ENTITY) return distinct type(r) limit 5"
+  },
+  {
+    "Qid": 1914,
+    "label": "match (:ENTITY{name:'广州中医药大学'})-[:Relationship{name:'学校地址'}]->(n) return n.name",
+    "predict": "match (:ENTITY{name:'广州中医药大学'})-[:Describe{name:'位置'}]->(l) return l.name"
+  },
+  {
+    "Qid": 1915,
+    "label": "match (m:ENTITY{name:'广东省东莞市虎门镇村头村'})<-[:Relationship{name:'出生地'}]-(n),(n)-[:Relationship{name:'别名'}]->(q) return distinct q.name limit 3",
+    "predict": "match (:ENTITY{name:'广东省东莞市虎门镇村头村'})<-[:Relationship{name:'出生地'}]- (p)-[:Ambiguity{name:'别名'}]->(a)  return a.name  limit 3"
+  },
+  {
+    "Qid": 1916,
+    "label": "match (:ENTITY{name:'海防第二舰队'})<-[:Relationship{name:'机构'}]- (p) return p.name",
+    "predict": "match (:ENTITY{name:'海防第二舰队'})<-[:Relationship{name:'成立时间'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1917,
+    "label": "match (n:ENTITY{name:'三竿健斗'})-[*1..3]->(x) where x.name<>'180cm' return distinct x.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'三竿健斗'})-[*..3]-(b:ENTITY{name:'身高180cm'})) return b.name"
+  },
+  {
+    "Qid": 1918,
+    "label": "match (:ENTITY{name:'英国'})<-[:Relationship{name:'上映地区'}]- (mn) -[:Relationship{name:'画面颜色'}]->(n:ENTITY{name:'彩色'}) return mn.name limit 5",
+    "predict": "match (m:ENTITY)-[:Tag{name:'英国彩色电影'}]->() return m.name limit 5"
+  },
+  {
+    "Qid": 1919,
+    "label": "match (h:ENTITY{name:'云南普洱'})<-[:Relationship{name:'出生地'}]-(x)-[:Relationship{name:'代表作品'}]->(q) return distinct x.name",
+    "predict": "match (a:ENTITY{name:'云南普洱'})<-[:Relationship{name:'出生地'}]-(b:ENTITY)-[:Describe{name:'代表作品'}]->(c:ENTITY) return b.name, collect(c.name) as representative_works"
+  },
+  {
+    "Qid": 1920,
+    "label": "match (:ENTITY{name:'解莉楠'})-[*1..3]->(p) where p.name <> '参编教材2部' return  p.name limit 10",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'解莉楣'})-[*..3]-(b:ENTITY)) return b.name limit 10"
+  },
+  {
+    "Qid": 1921,
+    "label": "match (:ENTITY{name:'云丽文'})-[*1..3]-(p) where p.name <> '内蒙古自治区' return distinct p.name limit 6",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'云丽文'})-[*..3]-(b:ENTITY{name:'内蒙古自治区'})) return count(p)"
+  },
+  {
+    "Qid": 1922,
+    "label": "match (:ENTITY{name:'粤菜'})<-[:Relationship*]-(m), (m)-[:Relationship{name:'主要食材'}]->(n) return distinct m.name,n.name limit 10",
+    "predict": "match (a:ENTITY{name:'粤菜'})-[:Describe{name:'主要食材'}]->(p) return p.name limit 10"
+  },
+  {
+    "Qid": 1923,
+    "label": "match (n:ENTITY{name:'赠碧玉'})-[:Relationship*1..3]->(x) where x.name<>'唐代' return distinct x.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'唐代'})-[*..3]-(b:ENTITY{name:'赠碧玉'})) return collect(b.name)"
+  },
+  {
+    "Qid": 1924,
+    "label": "match (n:ENTITY{name:'C13H13NO'})<-[:Relationship{name:'化学式'}]- (m) return m.name",
+    "predict": "Cypher:    match (:ENTITY{name:'C13H13NO'})<-[:Relationship{name:'化学式'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1925,
+    "label": "match (n:ENTITY{name:'中野雅臣'})-[*]->(x) where x.name<>'教体育人物' return distinct x.name limit 5",
+    "predict": "Cypher:   match (a:ENTITY{name:'野雅臣'})-[:Describe]->(b) return b.name limit 5"
+  },
+  {
+    "Qid": 1926,
+    "label": "match (n)<-[:Tag*2{name:'标签'}]-(p:ENTITY{name:'猪血羔'}) return distinct n.name",
+    "predict": "match (:ENTITY{name:'猪血羔'})-[:Tag{name:'标签'}*..2]->(p) return p.name"
+  },
+  {
+    "Qid": 1927,
+    "label": "match (n:ENTITY{name:'踩碳'})-[:Tag{name:'标签'}]->(h) where h.name <> '电影' and h.name <> '电影作品' return distinct h.name limit 2",
+    "predict": "Cypher:    match (:ENTITY{name:'踩碳'})-[:Tag{name:'标签'}]-> (t)  with t  where t.name <> '电影' and t.name <> '电影作品'  return t.name limit 2"
+  },
+  {
+    "Qid": 1928,
+    "label": "match (:ENTITY{name:'100位设计师精致家居设计'})-[:Tag{name:'标签'}]-> (n) with n order by n.name where n.name <> '出版物' return n.name",
+    "predict": "match (:ENTITY{name:'设计师精致家居设计'})-[:Tag{name:'出版物'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1929,
+    "label": "match (:ENTITY{name:'漳州龙海三宝寺'})--(p) return p.name order by p.name limit 1",
+    "predict": "match (a:ENTITY{name:'漳州龙海三宝寺'})-[:Describe{name:'描述'}]->(b) return b.name limit 1"
+  },
+  {
+    "Qid": 1930,
+    "label": "match (:ENTITY{name:'否'})<-[:Relationship{name:'是否出版'}]- (n) return distinct  n.name limit 5",
+    "predict": "match (n:ENTITY)-[:Relationship{name:'尚未出版'}]->(x) return x.name limit 5"
+  },
+  {
+    "Qid": 1931,
+    "label": "match(:ENTITY{name:'2012墨西哥国际五金工具展览会'})-[:Relationship{name:'展会地点'}]-> (q) return q.name",
+    "predict": "match (:ENTITY{name:'2012墨西哥国际五金工具展览会'})-[:Describe{name:'展会地点'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1932,
+    "label": "match(:ENTITY{name:'2011第七届中国郑州糖酒食品交易会'})-[:Relationship{name:'展馆名称'}]-> (h) return h.name",
+    "predict": "match (:ENTITY{name:'2011第七届中国郑州糖酒食品交易会'})-[:Describe{name:'展馆名称'}]->(x) return x.name"
+  },
+  {
+    "Qid": 1933,
+    "label": "match (:ENTITY{name:'固始县重点院校'})<-[:Relationship{name:'学校属性'}]- (n) return n.name order by n.name",
+    "predict": "Cypher: match (:ENTITY{name:'固始县重点院校'})<-[:Describe{name:'学校'}]- (s) return s.name"
+  },
+  {
+    "Qid": 1934,
+    "label": "match (:ENTITY{name:'过载保护插座'})<--(m),(m)-[:Relationship{name:'过载阀值'}]->(q) return distinct q.name",
+    "predict": "match (:ENTITY{name:'过载保护插座'})-[:Relationship{name:'过载阈值'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1935,
+    "label": "match (n:ENTITY{name:'博阿达·佩德罗'})-[*1..2]->(x) where x.name<>'委内瑞拉' return distinct x.name",
+    "predict": "Cypher:    match p=allshortestpaths((a:ENTITY{name:'委内瑞拉人博阿达·佩德罗'})-[*..2]-(b:ENTITY)) return b.name"
+  },
+  {
+    "Qid": 1936,
+    "label": "match (:ENTITY{name:'热力学'})<-[:Relationship{name:'相关领域'}]-(m), (m)-[:Relationship{name:'表示字母'}]->(n) where n.name='G' return distinct m.name",
+    "predict": "Cypher: match (:ENTITY{name:'热力学'})-[:Describe{name:'字母G'}]->(x) return x.name"
+  },
+  {
+    "Qid": 1937,
+    "label": "match (:ENTITY{name:'2015年11月17–20日'})<-[:Relationship{name:'展会日期'}]- (h) return h.name",
+    "predict": "Cypher:    match (:ENTITY{name:'2015年11月17–20日'})-[:Describe{name:'展会'}]->(e) return e.name"
+  },
+  {
+    "Qid": 1938,
+    "label": "match (n)-[:Tag*3{name:'标签'}]->(p:ENTITY{name:'诗词'}) RETURN distinct n.name",
+    "predict": "match (:ENTITY{name:'诗词'})-[:Tag{name:'标签'}*3]->(a:ENTITY) return a.name"
+  },
+  {
+    "Qid": 1939,
+    "label": "match path=(n)<-[:Relationship*2]-(p:ENTITY{name:'雪木'}) UNWIND relationships(path) AS rel RETURN rel.name",
+    "predict": "Cypher:    match p=allshortestpaths((a:ENTITY{name:'雪木'})-[*..2]-(b:ENTITY))-[:Relationship]->() return distinct type(r)"
+  },
+  {
+    "Qid": 1940,
+    "label": "match (:ENTITY{name:'1984年工商税制改革'})--(p) with p order by p.name return p.name",
+    "predict": "match (:ENTITY{name:'1984年工商税制改革'})-[:Describe{name:'定义'}]->(d) return d.name"
+  },
+  {
+    "Qid": 1941,
+    "label": "match (n:ENTITY{name:'默无声息'})-[*1..4]->(x) where x.name<>'默无声息' return distinct x.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'默无声息'})-[*..4]-(b:ENTITY))-[:Describe]->(d) return d.name"
+  },
+  {
+    "Qid": 1942,
+    "label": "match (:ENTITY{name:'日本朝日电视台'})<-[:Relationship{name:'在线播放平台'}]-(h),(h)-[:Relationship{name:'类型'}]->(q) return distinct h.name,q.name",
+    "predict": "match (:ENTITY{name:'日本朝日电视台'})-[:Describe{name:'播放'}]->(f:ENTITY)-[:Tag{name:'类型'}]->(t) return t.name"
+  },
+  {
+    "Qid": 1943,
+    "label": "match (:ENTITY{name:'phplib'})-[:Describe{name:'描述'}]->(m) return distinct m.name",
+    "predict": "match (:ENTITY{name:'phplib'})<-[:Relationship{name:'含义'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1944,
+    "label": "match (:ENTITY{name:'1490(mm)'})<-[:Relationship{name:'前轮距'}]- (p) return p.name",
+    "predict": "match (:ENTITY{name:'1490车型'})-[:Describe{name:'前轮距'}]->(m:ENTITY{name:'mm'}) return m.name"
+  },
+  {
+    "Qid": 1945,
+    "label": "match (:ENTITY{name:'哈拉夫文化'})-[:Relationship{name:'年代'}]->(m) return distinct m.name",
+    "predict": "Cypher: match (:ENTITY{name:'哈拉夫文化'})-[:Describe{name:'年代'}]->(x) return x.name"
+  },
+  {
+    "Qid": 1946,
+    "label": "match (:ENTITY{name:'1.4广西全兴高速车辆追尾事故'})-[:Tag{name:'标签'}]-> (h) with h order by h.name return h.name limit 10",
+    "predict": "match (:ENTITY{name:'1.4广西全兴高速车辆追尾事故'})-[:Tag{name:'标签'}]-> (p)  with p order by p.name  return p.name limit 10"
+  },
+  {
+    "Qid": 1947,
+    "label": "match (:ENTITY{name:'32支（小组赛）'})<-[:Relationship{name:'参赛球队'}]- (m) return m.name",
+    "predict": "match (:ENTITY{name:'比赛'})-[:Relationship{name:'参赛球队数量'}]->(t) where t.name = '32' return t.name"
+  },
+  {
+    "Qid": 1948,
+    "label": "match (:ENTITY{name:'OA'})<-[:Relationship{name:'缩写'}]- (x) return distinct x.name",
+    "predict": "match (:ENTITY{name:'OA'})<-[:Relationship{name:'缩写'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1949,
+    "label": "match (n:ENTITY{name:'青年文摘时光绘：背叛情歌'})-[:Relationship*1..2]->(x) where x.name<>'中国青年出版社' return distinct x.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'青年文摘时光绘：背叛情歌'})-[*..2]-(b:ENTITY{name:'中国青年出版社'})) return count(p)"
+  },
+  {
+    "Qid": 1950,
+    "label": "match (:ENTITY{name:'七年最美的时刻遇见你'})--(n) with n order by n.name where n.name <> '小说作品' return n.name",
+    "predict": "Cypher:   match (:ENTITY{name:'七年最美的时刻遇见你'})-[:Describe{name:'描述'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1951,
+    "label": "match (:ENTITY{name:'王殿卿'})<-[:Relationship{name:'作者'}]-(h),(h)-[:Relationship{name:'出版时间'}]->(q) return distinct h.name,q.name",
+    "predict": "match (a:ENTITY{name:'王殿卿'})-[:Relationship{name:'书籍'}]->(b:ENTITY) return b.name, b.publish_date"
+  },
+  {
+    "Qid": 1952,
+    "label": "match (n:ENTITY{name:'走向成功丛书：奇迹可以创造'})-[:Relationship*1..3]->(x) where x.name<>'安徽师范大学出版社' return distinct x.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'安徽师范大学出版社'})-[*..3]-(b:ENTITY{name:'走向成功丛书：奇迹可以创造'})) return count(p)"
+  },
+  {
+    "Qid": 1953,
+    "label": "match path=(n)<-[:Relationship*3]-(p:ENTITY{name:'老子留书'}) UNWIND relationships(path) AS rel return distinct rel.name limit 1",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'老子留书'})-[*..3]-(b:ENTITY)) return count(p)"
+  },
+  {
+    "Qid": 1954,
+    "label": "match path=(n)<-[:Relationship*3]-(p:ENTITY{name:'吴三桂的发迹史'}) UNWIND relationships(path) AS rel return distinct rel.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'吴三桂'})-[*..3]-(b:ENTITY))  with distinct type(r) as relationType  return relationType"
+  },
+  {
+    "Qid": 1955,
+    "label": "match (:ENTITY{name:'三岔，多岔，平面、立体交叉等'})<-[:Relationship{name:'分类'}]- (m) return m.name",
+    "predict": "Cypher: match (:ENTITY{name:'三岔'})-[:Relationship{name:'统称'}]->(r) return r.name"
+  },
+  {
+    "Qid": 1956,
+    "label": "match (:ENTITY{name:'3死6伤'})<--(n) return n.name",
+    "predict": "match (:ENTITY)-[:Relationship{name:'造成'}]->(:ENTITY{name:'3死6伤'}) return p.name"
+  },
+  {
+    "Qid": 1957,
+    "label": "match (:ENTITY{name:'荷兰'})<-[:Relationship{name:'国籍'}]- (m) return m.name limit 4",
+    "predict": "Cypher:   match (p:ENTITY)-[:Tag{name:'荷兰籍'}]->() return p.name limit 4"
+  },
+  {
+    "Qid": 1958,
+    "label": "match (:ENTITY{name:'149公里'})<-[:Relationship{name:'路线长度'}]- (x) return distinct x.name",
+    "predict": "match (:ENTITY{name:'道路'})-[:Relationship{name:'路线长度'}]->(r) where r.name = '149公里' return r"
+  },
+  {
+    "Qid": 1959,
+    "label": "match (:ENTITY{name:'中国科学技术大学'})<-[:Relationship*]-(m), (m)-[:Relationship{name:'主要成就'}]->(n) return distinct m.name,n.name limit 3",
+    "predict": "match (a:ENTITY{name:'中国科学技术大学'})-[:Relationship{name:'毕业'}]->(alumni:ENTITY) match (alumni)-[:Relationship{name:'主要成就'}]->(achievement:ENTITY) return alumni.name, collect(achievement.name) limit 3"
+  },
+  {
+    "Qid": 1960,
+    "label": "match (:ENTITY{name:'1951年6月14日'})<-[:Relationship{name:'出生日期'}]-(h)-[:Relationship{name:'代表作品'}]->(x) return distinct h.name,x.name",
+    "predict": "Cypher:    match (p:ENTITY)-[:Describe]->(w:ENTITY)  where p.name = '1951年6月14日'  return p.name, collect(w.name) as representativeWorks"
+  },
+  {
+    "Qid": 1961,
+    "label": "match (:ENTITY{name:'车站'})<--(m), (m)-[:Relationship{name:'站台数目'}]->(n) return m.name,n.name limit 6",
+    "predict": "match (a:ENTITY)-[:Describe]->(b:ENTITY) where b.name contains '车站' return b.name, a.name limit 6"
+  },
+  {
+    "Qid": 1962,
+    "label": "match(:ENTITY{name:'1996年文莱皇家特别演唱会'})-[:Relationship{name:'歌手'}]-> (m) return m.name",
+    "predict": "Cypher:   match (:ENTITY{name:'1996年文莱皇家特别演唱会'})-[:Describe{name:'歌手'}]->(s) return s.name"
+  },
+  {
+    "Qid": 1963,
+    "label": "match (:ENTITY{name:'140 ℃'})<-[:Relationship{name:'沸点'}]- (m) return m.name",
+    "predict": "Cypher:   match (:ENTITY)-[:Describe{name:'沸点'}]->(p:ENTITY) where p.name = '140 ℃' return p.name"
+  },
+  {
+    "Qid": 1964,
+    "label": "match (:ENTITY{name:'娱乐人物'})--(q) return  distinct q.name limit 5",
+    "predict": "Cypher:    match (p:ENTITY)-[:Describe]->(:ENTITY) return p.name limit 5"
+  },
+  {
+    "Qid": 1965,
+    "label": "match (n:ENTITY{name:'口袋矿工2'})-[*1..5]->(x) where x.name<>'游戏' return distinct x.name limit 5",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'口袋矿工2'})-[*..5]-(b:ENTITY))  where (a)-[:Describe]->(b)  return distinct b.name limit 5"
+  },
+  {
+    "Qid": 1966,
+    "label": "match (:ENTITY{name:'Yuan Dujuan'})<-[:Relationship{name:'外文名称'}]-(x),(x)-[:Relationship{name:'职业'}]->(n) return distinct n.name limit 1",
+    "predict": "Cypher: match (:ENTITY{name:'Yuan Dujuan'})-[:Relationship{name:'职业'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1967,
+    "label": "match (n:ENTITY{name:'幼儿早教机'})-[*]->(x) where x.name<>'艺术作品' return distinct x.name limit 5",
+    "predict": "match (:ENTITY{name:'幼儿早教机'})-[:Describe{name:'描述'}]-> (info) return info.name limit 5"
+  },
+  {
+    "Qid": 1968,
+    "label": "match (:ENTITY{name:'《气液反应理论与实践》'})<-[:Relationship{name:'代表作品'}]- (m) return  distinct m.name",
+    "predict": "match (:ENTITY{name:'气液反应理论与实践'})<-[:Describe{name:'代表作品'}]- (p) return p.name"
+  },
+  {
+    "Qid": 1969,
+    "label": "match (:ENTITY{name:'玻璃钢坐便器'})-[*1..3]-(p) where p.name <> '玻璃钢' return distinct p.name limit 6",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'玻璃钢坐便器'})-[*..3]-(b:ENTITY))  with nodes(p) as n  unwind n as node  return node.name limit 6"
+  },
+  {
+    "Qid": 1970,
+    "label": "match (:ENTITY{name:'2015草蜢广州演唱会'})-[:Relationship{name:'代表作品'}]-> (m) return  distinct m.name",
+    "predict": "match (:ENTITY{name:'2015草蜢广州演唱会'})-[:Relationship{name:'代表作品'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1971,
+    "label": "match (n:ENTITY{name:'Mohamd Tamer Haj'})-[*1..4]->(x) where x.name<>'足球' return distinct x.name limit 5",
+    "predict": "match p=(a:ENTITY{name:'Mohamd Tamer Haj'})-[*..4]->(b:ENTITY)    -[:Describe]->(d)  return distinct d.name limit 5"
+  },
+  {
+    "Qid": 1972,
+    "label": "match (:ENTITY{name:'城南倡和诗卷'})-[:Relationship{name:'创作年代'}]->(n) return n.name as name union all match (:ENTITY{name:'城南倡和诗卷'})-[:Relationship{name:'作者'}]->(m) return m.name as name",
+    "predict": "Cypher:   match (:ENTITY{name:'城南倡和诗卷'})-[:Describe{name:'创作于'}]->(d), (:ENTITY{name:'城南倡和诗卷'})-[:Relationship{name:'作者'}]->(a)   return d.name, a.name"
+  },
+  {
+    "Qid": 1973,
+    "label": "match(x:ENTITY{name:'2011中国·丽水国际摄影文化节'})-[:Relationship{name:'颁奖典礼'}]-> (p) return p.name",
+    "predict": "match (:ENTITY{name:'2011中国·丽水国际摄影文化节'})-[:Describe{name:'颁奖典礼'}]->(p) return p.name"
+  },
+  {
+    "Qid": 1974,
+    "label": "match (:ENTITY{name:'2007年9月9日'})<-[:Relationship{name:'首届时间'}]- (p) return p.name",
+    "predict": "match (:ENTITY{name:'2007年9月9日'})-[:Describe{name:'年会'}]->(x) return x.name"
+  },
+  {
+    "Qid": 1975,
+    "label": "match (q:ENTITY{name:'教育学院'})<-[:Relationship{name:'主要院系'}]- (h) return h.name order by h.name",
+    "predict": "Cypher:    match (:ENTITY{name:'教育学院'})-[:Relationship{name:'主要院系'}]->(s) return s.name"
+  },
+  {
+    "Qid": 1976,
+    "label": "match (:ENTITY{name:'方志权'})<-[:Relationship{name:'作者'}]-(x),(x)-[:Relationship{name:'定价'}]->(q) return distinct q.name",
+    "predict": "match (:ENTITY{name:'方志权'})-[:Describe{name:'书'}]->(b)  match (b)-[:Relationship{name:'定价'}]->(c)  return c.name"
+  },
+  {
+    "Qid": 1977,
+    "label": "match (:ENTITY{name:'长序榆'})-[:Relationship{name:'保护级别'}]->(n) return n.name as name union all match (:ENTITY{name:'长序榆'})-[:Relationship{name:'分布区域'}]->(m) return m.name as name",
+    "predict": "match (a:ENTITY{name:'长序榆'})-[:Describe]->(b:ENTITY)  where b.name contains '保护植物'  return b.name"
+  },
+  {
+    "Qid": 1978,
+    "label": "match (:ENTITY{name:'.NET企业级应用程序开发教程'})-[:Tag{name:'标签'}]-> (p) with p order by p.name where p.name <> '出版物' return p.name",
+    "predict": "Cypher:   match (:ENTITY{name:'.NET企业级应用程序开发教程'})-[:Tag{name:'标签'}]-> (p) return p.name"
+  },
+  {
+    "Qid": 1979,
+    "label": "match (n:ENTITY{name:'又偶作寄夷白老'})-[:Relationship*1..2]->(x) where x.name<>'吴则礼' return distinct x.name",
+    "predict": "match p=(:ENTITY{name:'吴则礼'})-[:Relationship*..2]->(b:ENTITY) return b.name"
+  },
+  {
+    "Qid": 1980,
+    "label": "match(:ENTITY{name:'钟舒漫'})-[:Relationship{name:'男友'}]-> (n) return n.name",
+    "predict": "Cypher:   match (:ENTITY{name:'钟舒漫'})-[:Relationship{name:'男友'}]->(b) return b.name"
+  },
+  {
+    "Qid": 1981,
+    "label": "match (:ENTITY{name:'155毫米'})<-[:Relationship{name:'口径'}]- (q) return q.name limit 10",
+    "predict": "Cypher:    match (:ENTITY{name:'155毫米'})-[:Relationship{name:'口径'}]->(w) return w.name limit 10"
+  },
+  {
+    "Qid": 1982,
+    "label": "match (:ENTITY{name:'密歇根大学，MIT'})<-[:Relationship{name:'毕业院校'}]-(m), (m)-[:Relationship{name:'职业'}]->(n) where n.name='数学家' return m.name",
+    "predict": "match (m:ENTITY)-[:Relationship{name:'毕业于'}]->(:ENTITY{name:'密歇根大学'})-[:Relationship{name:'职业'}]->(m) where m.name contains '数学家' return m.name"
+  },
+  {
+    "Qid": 1983,
+    "label": "match (:ENTITY{name:'1949'})<-[:Relationship{name:'逝世日期'}]-(q)-[:Relationship{name:'职业'}]->(n) where n.name <> '小说家' return distinct n.name limit 5",
+    "predict": "match (a:ENTITY{name:'1949年'})-[:Relationship{name:'逝世'}]->(p)  where p.name <> '小说家'  return p.name limit 5"
+  },
+  {
+    "Qid": 1984,
+    "label": "match path=(n)<-[:Relationship*5]-(p:ENTITY{name:'有你一生美丽'}) UNWIND relationships(path) AS rel RETURN distinct rel.name limit 3",
+    "predict": "match p=(:ENTITY{name:'有你一生美丽'})-[r:Ambiguity|Describe|Relationship*..5]-()  with distinct type(r) as relationType  return relationType  limit 3"
+  },
+  {
+    "Qid": 1985,
+    "label": "match (:ENTITY{name:'10-30分钟'})<-[:Relationship{name:'时间'}]- (x) return distinct  x.name limit 5",
+    "predict": "match (:ENTITY)-[:Describe{name:'烹饪时间'}]->(f:ENTITY)  where f.name >= '10分钟' and f.name <= '30分钟'  return f.name limit 5"
+  },
+  {
+    "Qid": 1986,
+    "label": "match(:ENTITY{name:'0-1原理'})-[:Relationship{name:'提出'}]-> (h) return h.name",
+    "predict": "Cypher:   match (:ENTITY{name:'0-1原理'})<-[:Relationship{name:'提出者'}]- (m) return m.name"
+  },
+  {
+    "Qid": 1987,
+    "label": "match (n:ENTITY{name:'西江月·木犀'})-[:Relationship*1..2]->(x) where x.name<>'《辛弃疾词集》' return distinct x.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'辛弃疾词集'})-[*..2]-(b:ENTITY{name:'西江月·木犀'})) return p"
+  },
+  {
+    "Qid": 1988,
+    "label": "match (n:ENTITY{name:'上海迷纱丽健康管理咨询有限公司'})-[:Tag{name:'标签'}]->(h) where h.name <> '品牌' and h.name <> '公司' return distinct h.name limit 3",
+    "predict": "match (:ENTITY{name:'上海迷纱丽健康管理咨询有限公司'})-[:Tag{name:'标签'}]->(x) with x order by x.name where x.name <> '品牌' and x.name <> '公司' return x.name limit 3"
+  },
+  {
+    "Qid": 1989,
+    "label": "match (n:ENTITY{name:'河渎神·女诫效花间体'})-[:Relationship*1..2]->(x) where x.name<>'宋代' return distinct x.name",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'河渎神·女诫效花间体'})-[*..2]-(b:ENTITY{name:'宋代'})) return count(p)"
+  },
+  {
+    "Qid": 1990,
+    "label": "match (:ENTITY{name:'550千米'})<-[:Relationship{name:'最大行程'}]- (h) return distinct h.name",
+    "predict": "Cypher:    match (:ENTITY{name:'最大行程'})<-[:Relationship{name:'行程'}]- (w:ENTITY{name:'武器'}) where w.name contains '550千米' return w.name"
+  },
+  {
+    "Qid": 1991,
+    "label": "match (:ENTITY{name:'香港机场核心计划'})-[:Relationship{name:'时间'}]->(n) return n.name as name union all match (:ENTITY{name:'香港机场核心计划'})-[:Relationship{name:'地点'}]->(m) return m.name as name",
+    "predict": "match (:ENTITY{name:'香港机场核心计划'})-[:Describe{name:'成立'}]->(x) return x.name"
+  },
+  {
+    "Qid": 1992,
+    "label": "match (x:ENTITY{name:'1996年7月10日'})<-[:Relationship{name:'出生日期'}]-(n),(n)-[:Relationship{name:'主要作品'}]->(q) return q.name order by q.name limit 10",
+    "predict": "Cypher:  match (p:ENTITY)-[:Relationship{name:'主要作品'}]->(w) where p.name = '出生在1996年7月10日' return w.name limit 10"
+  },
+  {
+    "Qid": 1993,
+    "label": "match (:ENTITY{name:'墨冲村'})-[*1..2]-(p) where p.name <> '都匀市' return distinct p.name limit 6",
+    "predict": "Cypher:   match p=(:ENTITY{name:'墨冲村'})-[*..2]-(b) return b.name limit 6"
+  },
+  {
+    "Qid": 1994,
+    "label": "match (:ENTITY{name:'2016年11月8日—11日'})<-[:Relationship{name:'展会时间'}]- (m) return m.name",
+    "predict": "Cypher:   match (:ENTITY{name:'2016年11月8日—11日'})-[:Describe{name:'展出'}]->(a) return a.name"
+  },
+  {
+    "Qid": 1995,
+    "label": "match (:ENTITY{name:'机电工程学院'})--(m) return m.name order by m.name",
+    "predict": "match (:ENTITY{name:'机电工程学院'})<-[:Describe{name:'设立'}]-(s:ENTITY) return s.name"
+  },
+  {
+    "Qid": 1996,
+    "label": "match (:ENTITY{name:'Aditya Roy Kapoor'})-[:Relationship{name:'代表作品'}]-> (h) return h.name order by h.name limit 3",
+    "predict": "match (:ENTITY{name:'Aditya Roy Kapoor'})-[:Relationship{name:'代表作品'}]->(p)  with p order by p.name  return p.name limit 3"
+  },
+  {
+    "Qid": 1997,
+    "label": "match (:ENTITY{name:'教育机构'})<-[:Relationship{name:'性质'}]-(m), (m)-[:Relationship{name:'位置'}]->(n) where n.name='东乡县大富岗工业园区' return m.name limit 2",
+    "predict": "match (:ENTITY{name:'东乡县大富岗工业园区'})-[:Describe{name:'学校'}]->(s) return s.name limit 1"
+  },
+  {
+    "Qid": 1998,
+    "label": "match (:ENTITY{name:'食品饮品'})<-[:Relationship{name:'所属行业'}]- (m) return distinct  m.name",
+    "predict": "match (:ENTITY{name:'食品饮品行业'})-[:Tag{name:'展会'}]->(e:ENTITY) return e.name"
+  },
+  {
+    "Qid": 1999,
+    "label": "match (:ENTITY{name:'文学'})<-[:Relationship{name:'类别'}]-(x),(x)-[:Relationship{name:'书名'}]->(q) return distinct q.name limit 2",
+    "predict": "Cypher:   match (a:ENTITY)-[:Tag{name:'文学'}]->(b:ENTITY) return b.name limit 2"
+  },
+  {
+    "Qid": 2000,
+    "label": "match (:ENTITY{name:'TOCT 4543-71'})<-[:Relationship{name:'标准'}]- (m) return m.name",
+    "predict": "Cypher:    match (:ENTITY{name:'TOCT 4543-71'})<-[:Relationship{name:'材料标准'}]- (m) return m.name"
+  },
+  {
+    "Qid": 2001,
+    "label": "match (:ENTITY{name:'职工体育学院'})<-[:Relationship{name:'简称'}]-(p)-[:Relationship{name:'知名校友'}]->(n) return distinct n.name limit 3",
+    "predict": "match (:ENTITY{name:'职工体育学院'})-[:Relationship{name:'校友'}]->(a:ENTITY)  return a.name limit 3"
+  },
+  {
+    "Qid": 2002,
+    "label": "match path=(n)<-[:Relationship*4]-(p:ENTITY{name:'绚濑亚里沙'}) UNWIND relationships(path) AS rel RETURN distinct rel.name",
+    "predict": "match (a:ENTITY{name:'绚濑亚里沙'})-[r*..4]-(b:ENTITY) return distinct type(r)"
+  },
+  {
+    "Qid": 2003,
+    "label": "match path=(n)<-[:Relationship*3]-(p:ENTITY{name:'夺命病毒'}) UNWIND relationships(path) AS rel RETURN rel.name limit 5",
+    "predict": "Cypher:    match p=allshortestpaths((a:ENTITY{name:'夺命病毒'})-[*..3]-(b:ENTITY)) return distinct type(r) limit 5"
+  },
+  {
+    "Qid": 2004,
+    "label": "match (:ENTITY{name:'(2CD)2011伤心胶囊'})--(q) with q order by q.name return q.name",
+    "predict": "match (:ENTITY{name:'2011伤心胶囊'})-[:Tag{name:'标签'}]->(p) return p.name"
+  },
+  {
+    "Qid": 2005,
+    "label": "match (n:ENTITY{name:'自控力和自控术'})-->(h) with h order by h.name where h.name <> '宿奕铭' and h.name <> '心理学' return h.name limit 4",
+    "predict": "match (:ENTITY{name:'自控力'})-[:Describe{name:'书籍'}]->(p)  with p  order by p.name  return p.name limit 4"
+  },
+  {
+    "Qid": 2006,
+    "label": "match (:ENTITY{name:'拉加·贝尔'})-[:Relationship*1..3]-(p) return distinct p.name limit 10",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'拉加·贝尔'})-[*..3]-(b:ENTITY)) return collect(p)[0..10]"
+  },
+  {
+    "Qid": 2007,
+    "label": "match (:ENTITY{name:'卢植[东汉末年名臣]'})-[*1..2]-(p) where p.name <> '东汉' return p.name limit 10",
+    "predict": "match p=allshortestpaths((a:ENTITY{name:'卢植'})-[*..2]-(b:ENTITY)) return b.name limit 10"
+  }
+]

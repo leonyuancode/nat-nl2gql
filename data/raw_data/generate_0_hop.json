@@ -1,0 +1,1340 @@
+[
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "任职日期为[d]的董事长姓名是什么？",
+    "GQL": "MATCH (c:chairman{appointment_date: '[d]'}) RETURN c.chairman.name",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "任职时间最早的董事长姓名是什么？",
+    "GQL": "MATCH (c:chairman) WITH c.chairman.name AS n1, c.chairman.appointment_date AS n2 ORDER BY n2 ASC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和‘是否’或‘有没有’相关",
+    "Query": "[c]是否在[d]之后离职？",
+    "GQL": "MATCH (c:chairman{name: '[c]'}) RETURN c.chairman.departure_date > '[d]'",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes的属性比较相关",
+    "Query": "董事长[c1]和[c2]的任职日期相差多少？",
+    "GQL": "MATCH (c1:chairman{name:'[c1]'}) WITH c1.chairman.appointment_date AS date1 MATCH (c2:chairman{name:'[c2]'}) WITH c2.chairman.appointment_date AS date2 RETURN ABS(date1 - date2) AS date_diff",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性相关",
+    "Query": "董事长[c]的性别是什么？",
+    "GQL": "MATCH (c:chairman{name:'[c]'}) RETURN c.chairman.sex",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes日期属性相关",
+    "Query": "董事长[c]的任职日期是什么时候？",
+    "GQL": "MATCH (c:chairman{name:'[c]'}) RETURN c.chairman.appointment_date",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes的属性比较相关",
+    "Query": "董事长[c]是否已离职？",
+    "GQL": "MATCH (c:chairman{name:'[c]'}) RETURN CASE WHEN c.chairman.departure_date IS NOT NULL THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "名字中包含[e]的董事长的性别是什么？",
+    "GQL": "MATCH (c:chairman) WHERE c.chairman.name CONTAINS '[e]' RETURN c.chairman.sex",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes相关",
+    "Query": "基金经理人的性别是什么？",
+    "GQL": "MATCH (f:fund_manager{name:'[f]'}) RETURN f.fund_manager.sex",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "学历最高的基金经理人的姓名是什么？",
+    "GQL": "MATCH (f:fund_manager) RETURN f.fund_manager.name ORDER BY f.fund_manager.degree DESC LIMIT 1",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes属性相关",
+    "Query": "基金经理[f]的性别是什么？",
+    "GQL": "MATCH (fm:fund_manager{name:'[f]'}) RETURN fm.fund_manager.sex",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes属性相关",
+    "Query": "基金经理[f]的学历是什么？",
+    "GQL": "MATCH (fm:fund_manager{name:'[f]'}) RETURN fm.fund_manager.degree",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes相关",
+    "Query": "基金经理人的名字和学历是什么？",
+    "GQL": "MATCH (f:fund_manager) RETURN f.fund_manager.name, f.fund_manager.degree",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[i]的规模是多少？",
+    "GQL": "MATCH (i:industry{name:'[i]'}) RETURN i.industry.scale",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "规模最大的产业是什么？",
+    "GQL": "MATCH (i:industry) WITH i.industry.name AS n, i.industry.scale AS s ORDER BY s DESC LIMIT 1 RETURN n",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "规模最大的产业名称是什么？",
+    "GQL": "MATCH (i:industry) WITH i.industry.name AS n1, i.node.scale AS n2 ORDER BY n2 DESC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "名称包含[e]的资讯的id是什么？",
+    "GQL": "MATCH (i:information) WHERE i.information.name CONTAINS '[e]' RETURN i.information.id",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes相关",
+    "Query": "资讯[id]的名称是什么？",
+    "GQL": "MATCH (i:information{id:'[id]'}) RETURN i.information.name",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "所有资讯按名称排序后的前[e]条记录是什么？",
+    "GQL": "MATCH (i:information) RETURN i.information.name ORDER BY i.information.name LIMIT [e]",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes属性比较相关",
+    "Query": "id为[id1]和[id2]的资讯名称是否相同？",
+    "GQL": "MATCH (i1:information{id:'[id1]'}), (i2:information{id:'[id2]'}) RETURN i1.information.name == i2.information.name",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[e]的资讯id是什么？",
+    "GQL": "MATCH (i:information{name:'[e]'}) RETURN i.information.id",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes属性相关",
+    "Query": "[e]资讯的id是什么?",
+    "GQL": "MATCH (i:information{name:'[e]'}) RETURN i.information.id",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes以及相关的属性相关",
+    "Query": "新股发行代码为[s]的发行数量是多少？",
+    "GQL": "MATCH (ns:new_stock{code:'[s]'}) RETURN ns.new_stock.amount",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes字符串属性过滤相关",
+    "Query": "网上发行日期为[d]的新股发行代码？",
+    "GQL": "MATCH (ns:new_stock{online_release_date:'[d]'}) RETURN ns.new_stock.code",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性相关",
+    "Query": "发行数量最多的新股的发行代码是什么？",
+    "GQL": "MATCH (ns:new_stock) WITH ns.new_stock.amount AS n1, ns.new_stock.code AS n2 ORDER BY n1 DESC LIMIT 1 RETURN n2",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "新股的发行代码是什么？",
+    "GQL": "MATCH (n:new_stock) RETURN n.new_stock.code",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "发行数量最多的新股的发行代码是什么？",
+    "GQL": "MATCH (n:new_stock) WITH n.new_stock.code AS code, n.new_stock.amount AS amount ORDER BY amount DESC LIMIT 1 RETURN code",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "发行代码包含[e]的新股的发行数量是多少？",
+    "GQL": "MATCH (n:new_stock) WHERE n.new_stock.code CONTAINS '[e]' RETURN n.new_stock.amount",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes，Relations的属性比较相关",
+    "Query": "公募基金[p1]和[p2]的规模有何差异？",
+    "GQL": "MATCH (p:public_offering_fund{name:'[p1]'}) WITH p.public_offering_fund.scale AS temp1 MATCH (p:public_offering_fund{name:'[p2]'}) WITH ABS(p.public_offering_fund.scale - temp1) AS abs_diff RETURN abs_diff",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes，Relations的属性比较相关",
+    "Query": "销售状态为[e]的公募基金的管理费是多少？",
+    "GQL": "MATCH (p:public_offering_fund{sales_status:'[e]'}) RETURN p.public_offering_fund.management_fee",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes，Relations的属性比较相关",
+    "Query": "公募基金[p1]和[p2]的规模有何差异？",
+    "GQL": "MATCH (p:public_offering_fund{name:'[p1]'}) WITH p.public_offering_fund.scale AS temp1 MATCH (p:public_offering_fund{name:'[p2]'})  WITH ABS(p.public_offering_fund.scale - temp1) as abs_diff RETURN abs_diff",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[s]的股票名称拼音是什么？",
+    "GQL": "MATCH (s:stock{name:'[s]'}) RETURN s.stock.chinese_spelling",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "成立日期最早的股票名称是什么？",
+    "GQL": "MATCH (s:stock) WITH s.stock.name AS n1, s.stock.establishment_date AS n2 ORDER BY n2 ASC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "股票名称中包含[e]的股票的上市板块是什么？",
+    "GQL": "MATCH (s:stock) WHERE s.stock.name CONTAINS '[e]' RETURN s.stock.listed_sector",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[s]的股票代码是什么?",
+    "GQL": "MATCH (s:stock{name:'[s]'}) RETURN s.stock.code",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "注册资本最高的股票的省份是哪个?",
+    "GQL": "MATCH (s:stock) WITH s.province AS n1, s.registered_capital AS n2 ORDER BY n2 DESC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[s]的股票代码是什么?",
+    "GQL": "MATCH (s:stock{name:'[s]'}) RETURN s.stock.code",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "注册资本最高的股票的省份是哪个?",
+    "GQL": "MATCH (s:stock) WITH s.stock.province AS n1, s.stock.registered_capital AS n2 ORDER BY n2 DESC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "公司名称包含[e]的股东有哪些？",
+    "GQL": "MATCH (h:stockholder) WHERE h.stockholder.name CONTAINS '[e]' RETURN h.stockholder.name",
+    "SubSchema": "{\"Nodes\": {\"stockholder\": \"{'tag': 'stockholder'#股东, 'properties': [('name', 'string')#公司名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[h]的公司名称是什么?",
+    "GQL": "MATCH (h:stockholder{name:'[h]'}) RETURN h.stockholder.name",
+    "SubSchema": "{\"Nodes\": {\"stockholder\": \"{'tag': 'stockholder'#股东, 'properties': [('name', 'string')#公司名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[h]的公司名称是什么？",
+    "GQL": "MATCH (h:stockholder{name:'[h]'}) RETURN h.stockholder.name",
+    "SubSchema": "{\"Nodes\": {\"stockholder\": \"{'tag': 'stockholder'#股东, 'properties': [('name', 'string')#公司名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes的属性相关",
+    "Query": "[t]的行业代码是什么？",
+    "GQL": "MATCH (t:trade{name:'[t]'}) RETURN t.trade.code",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes字符串属性过滤相关",
+    "Query": "行业名称中包含[e]的行业代码是什么？",
+    "GQL": "MATCH (t:trade) WHERE t.trade.name CONTAINS '[e]' RETURN t.trade.code",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "行业名称按字母顺序排列后的第一个行业是什么？",
+    "GQL": "MATCH (t:trade) WITH t.trade.name AS n ORDER BY n ASC LIMIT 1 RETURN n",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[t]的行业代码是什么？",
+    "GQL": "MATCH (t:trade{name:'[t]'}) RETURN t.trade.code",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "按行业代码排序的第一个行业名称是什么？",
+    "GQL": "MATCH (t:trade) WITH t.trade.name AS n1, t.trade.code AS n2 ORDER BY n2 ASC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "所有性别为[e]的董事长的名字是什么?",
+    "GQL": "MATCH (c:chairman{sex: '[e]'}) RETURN c.chairman.name",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和日期属性相关",
+    "Query": "[c]董事长的任职日期是什么?",
+    "GQL": "MATCH (c:chairman{name: '[c]'}) RETURN c.chairman.appointment_date",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和'是否'或'有没有'相关",
+    "Query": "董事长[c]有没有离职日期?",
+    "GQL": "MATCH (c:chairman{name: '[c]'}) RETURN CASE WHEN c.chairman.departure_date IS NOT NULL THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "学历为[e]的基金经理人名称是什么？",
+    "GQL": "MATCH (f:fund_manager{degree:'[e]'}) RETURN f.fund_manager.name",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "哪位基金经理人学历最高？",
+    "GQL": "MATCH (f:fund_manager) WITH f ORDER BY f.fund_manager.degree LIMIT 1 RETURN f.fund_manager.name",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和‘是否’或‘有没有’相关",
+    "Query": "有没有姓名为[e]的基金经理人？",
+    "GQL": "MATCH (f:fund_manager{name:'[e]'}) RETURN CASE WHEN count(f) > 0 THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes中字符串属性比较相关",
+    "Query": "基金经理[f]的学历是什么？",
+    "GQL": "MATCH (f:fund_manager{name:'[f]'}) RETURN f.fund_manager.degree",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "学历为[e]的基金经理名字是什么？",
+    "GQL": "MATCH (fm:fund_manager{degree: '[e]'}) RETURN fm.fund_manager.name",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关  ",
+    "Query": "[i]的产业规模是多少？  ",
+    "GQL": "MATCH (i:industry{name:'[i]'}) RETURN i.industry.scale  ",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关  ",
+    "Query": "[i]的产业名称是什么？  ",
+    "GQL": "MATCH (i:industry{name:'[i]'}) RETURN i.industry.name  ",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关  ",
+    "Query": "规模最大的产业的名称是什么？  ",
+    "GQL": "MATCH (i:industry) WITH i.industry.name AS name, i.industry.scale AS scale ORDER BY scale DESC LIMIT 1 RETURN name",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes以及相关的属性相关",
+    "Query": "[i]的规模是多少？",
+    "GQL": "MATCH (i:industry{name:'[i]'}) RETURN i.industry.scale ",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "名称中包含[e]的产业有哪些？",
+    "GQL": "MATCH (i:industry) WHERE i.industry.name CONTAINS '[e]' RETURN i.industry.name",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "产业按规模排序后的前[e]条记录是什么？",
+    "GQL": "MATCH (i:industry) RETURN i.industry.name ORDER BY i.industry.scale DESC LIMIT [e]",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes属性的字符串模糊匹配相关",
+    "Query": "名称包含[e]的资讯的ID是什么？",
+    "GQL": "MATCH (i:information) WHERE i.information.name CONTAINS '[e]' RETURN i.information.id",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "ID为[e]的资讯名称是什么？",
+    "GQL": "MATCH (i:information{id:'[e]'}) RETURN i.information.name",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "新股[ns]的发行代码是什么？",
+    "GQL": "MATCH (ns:new_stock{name:'[ns]'}) RETURN ns.new_stock.code",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "发行代码为[e]的新股的发行数量是多少？",
+    "GQL": "MATCH (ns:new_stock{code:'[e]'}) RETURN ns.new_stock.amount",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "发行数量最多的新股的发行代码是什么？",
+    "GQL": "MATCH (ns:new_stock) WITH ns.new_stock.code AS n1, ns.new_stock.amount AS n2 ORDER BY n2 DESC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "最新规模最大的公募基金的基金代码是什么？",
+    "GQL": "MATCH (p:public_offering_fund) WITH p.public_offering_fund.code AS code, p.public_offering_fund.scale AS scale ORDER BY scale DESC LIMIT 1 RETURN code",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "公募基金[p]的基金代码是什么？",
+    "GQL": "MATCH (p:public_offering_fund{name:'[p]'}) RETURN p.public_offering_fund.code",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes，Relations的属性比较相关",
+    "Query": "公募基金[p1]和[p2]的管理费有何差异？",
+    "GQL": "MATCH (p:public_offering_fund{name:'[p1]'}) WITH p.public_offering_fund.management_fee AS temp1 MATCH (p:public_offering_fund{name:'[p2]'})  WITH ABS(p.public_offering_fund.management_fee - temp1) as abs_diff RETURN abs_diff",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和‘是否’或‘有没有’相关",
+    "Query": "是否有管理费大于[m]的公募基金？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.management_fee > [m] RETURN CASE WHEN count(p) > 0 THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[p]的销售状态是什么？",
+    "GQL": "MATCH (p:public_offering_fund{name:'[p]'}) RETURN p.public_offering_fund.sales_status",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和‘是否’或‘有没有’相关",
+    "Query": "[p]的销售状态是否为[e]？",
+    "GQL": "MATCH (p:public_offering_fund{name: '[p]'}) RETURN p.public_offering_fund.sales_status == '[e]'",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "名称中包含[e]的公募基金有哪些？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.name CONTAINS '[e]' RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes，Relations的属性比较相关",
+    "Query": "净值大于[m]的公募基金有哪些？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.net_worth > [m] RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及其相关的属性相关",
+    "Query": "公募基金的基金代码是什么？",
+    "GQL": "MATCH (p:public_offering_fund) RETURN p.public_offering_fund.code",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes，Relations以及其关系推理相关",
+    "Query": "公募基金[p]的管理费是多少？",
+    "GQL": "MATCH (p:public_offering_fund{name: '[p]'}) RETURN p.public_offering_fund.management_fee",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "认购开始时间最早的公募基金名称是什么？",
+    "GQL": "MATCH (p:public_offering_fund) WITH p.public_offering_fund.name AS name1, p.public_offering_fund.subscription_start_time AS time1 ORDER BY time1 ASC LIMIT 1 RETURN name1",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "股票按注册资本排序后的前[e]条记录是什么？",
+    "GQL": "MATCH (s:stock) RETURN s.stock.name ORDER BY s.stock.registered_capital DESC LIMIT [e]",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "股票名称是[s]的股票代码是什么？",
+    "GQL": "MATCH (s:stock{name:'[s]'}) RETURN s.stock.code",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes属性比较相关",
+    "Query": "股票注册资本大于[m]的股票名称有哪些?",
+    "GQL": "MATCH (s:stock) WHERE s.stock.registered_capital > [m] RETURN s.stock.name",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes相关的范围约束相关",
+    "Query": "注册资本在[m1]和[m2]之间的股票有哪些？",
+    "GQL": "MATCH (s:stock) WHERE s.stock.registered_capital >= [m1] AND s.stock.registered_capital <= [m2] RETURN s.stock.name",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性相关",
+    "Query": "名称为[e]的股票代码是什么？",
+    "GQL": "MATCH (s:stock{name: '[e]'}) RETURN s.stock.code",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "股票代码为[s]的股票注册资本是多少？",
+    "GQL": "MATCH (s:stock{code: '[s]'}) RETURN s.stock.registered_capital",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的时间属性相关",
+    "Query": "所在省份为[p]的股票成立日期是什么？",
+    "GQL": "MATCH (s:stock{province: '[p]'}) RETURN s.stock.establishment_date",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes相关",
+    "Query": "股东[h]的公司名称是什么？",
+    "GQL": "MATCH (h:stockholder{name: '[h]'}) RETURN h.stockholder.name",
+    "SubSchema": "{\"Nodes\": {\"stockholder\": \"{'tag': 'stockholder'#股东, 'properties': [('name', 'string')#公司名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[h]的公司名称是什么?",
+    "GQL": "MATCH (h:stockholder{name:'[h]'}) RETURN h.stockholder.name",
+    "SubSchema": "{\"Nodes\": {\"stockholder\": \"{'tag': 'stockholder'#股东, 'properties': [('name', 'string')#公司名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[t]行业的行业代码是什么?",
+    "GQL": "MATCH (t:trade{name:'[t]'}) RETURN t.trade.code",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes相关",
+    "Query": "行业代码为[e]的行业名称是什么？",
+    "GQL": "MATCH (t:trade{code: '[e]'}) RETURN t.trade.name",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "行业名称中包含[e]的行业代码是什么？",
+    "GQL": "MATCH (t:trade) WHERE t.trade.name CONTAINS '[e]' RETURN t.trade.code",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "按行业代码从小到大排列，前三个行业的名称是什么？",
+    "GQL": "MATCH (t:trade) RETURN t.trade.name ORDER BY t.trade.code ASC LIMIT 3",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[t]的行业代码是什么？",
+    "GQL": "MATCH (t:trade{name:'[t]'}) RETURN t.trade.code",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes字符串属性过滤相关",
+    "Query": "[c]的性别是什么？",
+    "GQL": "MATCH (c:chairman{name:'[c]'}) RETURN c.chairman.sex",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "董事长[c]的性别是什么？",
+    "GQL": "MATCH (c:chairman{name: '[c]'}) RETURN c.chairman.sex",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "任职日期最早的董事长是谁？",
+    "GQL": "MATCH (c:chairman) RETURN c.chairman.name ORDER BY c.chairman.appointment_date ASC LIMIT 1",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和‘是否’或‘有没有’相关",
+    "Query": "董事长[c]是否有离职日期？",
+    "GQL": "MATCH (c:chairman{name: '[c]'}) RETURN CASE WHEN c.chairman.departure_date IS NOT NULL THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "董事长[c]的任职日期和离职日期分别是什么？",
+    "GQL": "MATCH (c:chairman{name: '[c]'}) RETURN c.chairman.appointment_date, c.chairman.departure_date",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes字符串属性过滤相关",
+    "Query": "[c]董事长的性别是什么？",
+    "GQL": "MATCH (c:chairman{name:'[c]'}) RETURN c.sex",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "任职日期最早的董事长的姓名是什么？",
+    "GQL": "MATCH (c:chairman) WITH c.name AS n, c.appointment_date AS a ORDER BY a ASC LIMIT 1 RETURN n",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和‘是否’或‘有没有’相关",
+    "Query": "基金经理[f]是否存在？",
+    "GQL": "MATCH (f:fund_manager{name: '[f]'}) RETURN CASE WHEN count(f) > 0 THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "基金经理人中学历最高的是谁？",
+    "GQL": "MATCH (f:fund_manager) RETURN f.fund_manager.name ORDER BY f.fund_manager.degree DESC LIMIT 1",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "姓名为[f]的基金经理有哪些学历？",
+    "GQL": "MATCH (f:fund_manager{name: '[f]'}) RETURN f.fund_manager.degree",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "基金经理[f]的性别是什么？",
+    "GQL": "MATCH (f:fund_manager{name: '[f]'}) RETURN f.fund_manager.sex",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "姓名为[e]的基金经理人性别是什么？",
+    "GQL": "MATCH (f:fund_manager{name:'[e]'}) RETURN f.fund_manager.sex",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "学历为[e]的基金经理人中名字排序最早的是谁？",
+    "GQL": "MATCH (f:fund_manager{degree:'[e]'}) WITH f ORDER BY f.fund_manager.name ASC LIMIT 1 RETURN f.fund_manager.name",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和‘是否’或‘有没有’相关",
+    "Query": "是否有名字为[e]的基金经理人？",
+    "GQL": "MATCH (f:fund_manager{name:'[e]'}) RETURN CASE WHEN count(f) > 0 THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "名字为[f]的基金经理人的性别和学历是什么？",
+    "GQL": "MATCH (fm:fund_manager{name:'[f]'}) RETURN fm.fund_manager.sex, fm.fund_manager.degree",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "名称中包含[e]的产业有哪些？",
+    "GQL": "MATCH (i:industry) WHERE i.industry.name CONTAINS '[e]' RETURN i.industry.name",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes字符串属性过滤相关",
+    "Query": "名称中包含[e]的产业有哪些？",
+    "GQL": "MATCH (i:industry) WHERE i.industry.name CONTAINS '[e]' RETURN i.industry.name",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "规模最大的产业名称是什么？",
+    "GQL": "MATCH (i:industry) WITH i.name AS n1, i.scale AS n2 ORDER BY n2 DESC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes属性过滤相关",
+    "Query": "名称包含[e]的产业有哪些？",
+    "GQL": "MATCH (i:industry) WHERE i.industry.name CONTAINS '[e]' RETURN i.industry.name",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "产业规模最大的产业是什么？",
+    "GQL": "MATCH (i:industry) RETURN i.industry.name ORDER BY i.industry.scale DESC LIMIT 1",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes相关的属性比较相关",
+    "Query": "产业规模大于[m]的产业有哪些？",
+    "GQL": "MATCH (i:industry) WHERE i.industry.scale > [m] RETURN i.industry.name",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes以及相关的属性相关",
+    "Query": "产业名称为[e]的规模是多少？",
+    "GQL": "MATCH (i:industry{name:'[e]'}) RETURN i.industry.scale",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "资讯名称为[e]的资讯ID是什么？",
+    "GQL": "MATCH (i:information{name:'[e]'}) RETURN i.information.id",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "名称中包含[e]的资讯的ID是什么？",
+    "GQL": "MATCH (i:information) WHERE i.information.name CONTAINS '[e]' RETURN i.information.id",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "名称包含[e]的资讯有哪些？",
+    "GQL": "MATCH (i:information) WHERE i.information.name CONTAINS '[e]' RETURN i.information.name",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "发行代码为[c]的新股发行数量是多少？",
+    "GQL": "MATCH (ns:new_stock{code:'[c]'}) RETURN ns.new_stock.amount",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "网上发行日期为[d]的新股中，发行数量最多的新股代码是什么？",
+    "GQL": "MATCH (ns:new_stock{online_release_date:'[d]'}) WITH ns.new_stock.code as code, ns.new_stock.amount AS amount ORDER BY amount DESC LIMIT 1 RETURN code",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关  ",
+    "Query": "新股的发行代码是[c]吗？  ",
+    "GQL": "MATCH (n:new_stock{code:'[c]'}) RETURN CASE WHEN count(n) > 0 THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes的属性比较相关",
+    "Query": "管理费最低的公募基金是什么？",
+    "GQL": "MATCH (p:public_offering_fund) WITH p.public_offering_fund.name AS n1, p.public_offering_fund.management_fee AS n2 ORDER BY n2 ASC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "名字包含[e]的公募基金有哪些？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.name CONTAINS '[e]' RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes字符串属性过滤相关",
+    "Query": "名称包含[e]的公募基金有哪些？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.name CONTAINS '[e]' RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "认购开始时间在[d]后的管理费最低的公募基金是什么？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.subscription_start_time > datetime('[d]') RETURN p.public_offering_fund.name ORDER BY p.public_offering_fund.management_fee ASC LIMIT 1",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes，Relations以及其关系推理相关",
+    "Query": "[p]公募基金的最新规模是多少？",
+    "GQL": "MATCH (p:public_offering_fund{name:'[p]'}) RETURN p.public_offering_fund.scale",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes以及相关的属性相关",
+    "Query": "基金代码为[c]的公募基金的净值是多少？",
+    "GQL": "MATCH (p:public_offering_fund{code:'[c]'}) RETURN p.public_offering_fund.net_worth",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性相关",
+    "Query": "公募基金[p]的最新规模是多少？",
+    "GQL": "MATCH (p:public_offering_fund{name: '[p]'}) RETURN p.public_offering_fund.scale",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "股票[s]的上市板块是什么？",
+    "GQL": "MATCH (s:stock{name: '[s]'}) RETURN s.stock.listed_sector",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "注册资本最高的股票的名称是什么？",
+    "GQL": "MATCH (s:stock) RETURN s.stock.name ORDER BY s.stock.registered_capital DESC LIMIT 1",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "股票名称拼音是[e]的股票代码是什么？",
+    "GQL": "MATCH (s:stock{chinese_spelling: '[e]'}) RETURN s.stock.code",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关  ",
+    "Query": "股票[s]的股票代码是什么？  ",
+    "GQL": "MATCH (s:stock{name: '[s]'}) RETURN s.stock.code  ",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关  ",
+    "Query": "股票名称是[e]的股票注册资本是多少？  ",
+    "GQL": "MATCH (s:stock{name: '[e]'}) RETURN s.stock.registered_capital  ",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关  ",
+    "Query": "注册资本最高的股票名称是什么？  ",
+    "GQL": "MATCH (s:stock) WITH s.name AS n1, s.registered_capital AS rc ORDER BY rc DESC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes字符串属性过滤相关",
+    "Query": "股票名称中包含[e]的股票代码是什么？",
+    "GQL": "MATCH (s:stock) WHERE s.stock.name CONTAINS '[e]' RETURN s.stock.code",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "注册资本最高的股票名称是什么？",
+    "GQL": "MATCH (s:stock) WITH s.stock.name AS name, s.stock.registered_capital AS registered_capital ORDER BY registered_capital DESC LIMIT 1 RETURN name",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes日期属性相关",
+    "Query": "成立日期在[d]之后的股票名称是什么？",
+    "GQL": "MATCH (s:stock) WHERE s.stock.establishment_date > date('[d]') RETURN s.stock.name",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "股东[h]的公司名称是什么？",
+    "GQL": "MATCH (h:stockholder{name: '[h]'}) RETURN h.stockholder.name",
+    "SubSchema": "{\"Nodes\": {\"stockholder\": \"{'tag': 'stockholder'#股东, 'properties': [('name', 'string')#公司名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和‘是否’或‘有没有’相关",
+    "Query": "行业[t]是否存在？",
+    "GQL": "MATCH (t:trade{code:'[t]'}) RETURN CASE WHEN count(t) > 0 THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "行业名称中包含[e]的行业代码是什么？",
+    "GQL": "MATCH (t:trade) WHERE t.trade.name CONTAINS '[e]' RETURN t.trade.code",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "行业[t]的名称是什么？",
+    "GQL": "MATCH (t:trade{code: '[t]'}) RETURN t.trade.name",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes，Relations的属性比较相关",
+    "Query": "行业[t1]和行业[t2]的名称是否相同？",
+    "GQL": "MATCH (t1:trade{code: '[t1]'}), (t2:trade{code: '[t2]'}) RETURN t1.trade.name == t2.trade.name",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes，Relations以及其关系的筛选相关",
+    "Query": "行业代码为[t]的行业名称是什么？",
+    "GQL": "MATCH (t:trade{code: '[t]'}) RETURN t.trade.name",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes，Relations以及其关系推理相关",
+    "Query": "行业[t]的代码是什么？",
+    "GQL": "MATCH (t:trade{name: '[t]'}) RETURN t.trade.code",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "行业代码按字母顺序排列后，第一个行业的名称是什么？",
+    "GQL": "MATCH (t:trade) WITH t.trade.name AS n1, t.trade.code AS n2 ORDER BY n2 ASC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "行业名称按字母顺序排列后的第一个行业是什么？",
+    "GQL": "MATCH (t:trade) WITH t.trade.name AS n ORDER BY n ASC LIMIT 1 RETURN n",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "行业代码[e]的行业名称是什么？",
+    "GQL": "MATCH (t:trade{code: '[e]'}) RETURN t.trade.name",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes字符串属性过滤相关",
+    "Query": "[c]的任职日期是什么时候？",
+    "GQL": "MATCH (c:chairman{name:'[c]'}) RETURN c.chairman.appointment_date",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "[c]董事长姓名是什么？",
+    "GQL": "MATCH (c:chairman) RETURN c.chairman.name",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "任职日期在[d]之前的董事长有哪些？",
+    "GQL": "MATCH (c:chairman) WHERE c.chairman.appointment_date < '[d]' RETURN c.chairman.name",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes属性的值有关",
+    "Query": "性别为[e]的董事长有哪些？",
+    "GQL": "MATCH (c:chairman) WHERE c.chairman.sex == '[e]' RETURN c.chairman.name",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes日期属性相关",
+    "Query": "离职日期在[d]之后的董事长有哪些？",
+    "GQL": "MATCH (c:chairman) WHERE c.chairman.departure_date > '[d]' RETURN c.chairman.name",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes属性为空相关",
+    "Query": "离职日期为空的董事长有哪些？",
+    "GQL": "MATCH (c:chairman) WHERE c.chairman.departure_date IS NULL RETURN c.chairman.name",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes属性过滤相关",
+    "Query": "姓名为[c]的董事长的性别是什么？",
+    "GQL": "MATCH (c:chairman{name: '[c]'}) RETURN c.chairman.sex",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes属性过滤相关",
+    "Query": "基金经理中学历为[e]的人有哪些？",
+    "GQL": "MATCH (f:fund_manager) WHERE f.fund_manager.degree == '[e]' RETURN f.fund_manager.name",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "基金经理人[f]的性别是什么？",
+    "GQL": "MATCH (f:fund_manager{name: '[f]'}) RETURN f.fund_manager.sex",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "学历为[e]的基金经理人有哪些？",
+    "GQL": "MATCH (f:fund_manager) WHERE f.fund_manager.degree == '[e]' RETURN f.fund_manager.name",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes字符串属性过滤相关",
+    "Query": "基金经理人[f]的性别是什么？",
+    "GQL": "MATCH (f:fund_manager{name: '[f]'}) RETURN f.fund_manager.sex",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "产业名称中包含[e]的产业规模是多少？",
+    "GQL": "MATCH (i:industry) WHERE i.industry.name CONTAINS '[e]' RETURN i.industry.scale",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "规模最大的产业名称是什么？",
+    "GQL": "MATCH (i:industry) RETURN i.industry.name ORDER BY i.industry.scale DESC LIMIT 1",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "名称中包含[e]的产业有哪些？",
+    "GQL": "MATCH (i:industry) WHERE i.industry.name CONTAINS '[e]' RETURN i.industry.name",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "规模大于[m]的产业有哪些？",
+    "GQL": "MATCH (i:industry) WHERE i.scale > [m] RETURN i.name",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes，Relations以及其关系推理相关",
+    "Query": "资讯[e]的ID是什么？",
+    "GQL": "MATCH (i:information{name:'[e]'}) RETURN i.information.id",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "资讯[i]的名称是什么?",
+    "GQL": "MATCH (i:information{id: '[i]'}) RETURN i.information.name",
+    "SubSchema": "{\"Nodes\": {\"information\": \"{'tag': 'information'#资讯, 'properties': [('id', 'string')#id, ('name', 'string')#名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性比较相关",
+    "Query": "新股发行数量大于[m]的发行代码有哪些？",
+    "GQL": "MATCH (ns:new_stock) WHERE ns.new_stock.amount > [m] RETURN ns.new_stock.code",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes属性字符串相关",
+    "Query": "新股发行代码为[e]的网上发行日期是什么时候？",
+    "GQL": "MATCH (ns:new_stock{code: '[e]'}) RETURN ns.new_stock.online_release_date",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes以及其属性相关",
+    "Query": "新股发行代码为[s]的发行数量是多少？",
+    "GQL": "MATCH (n:new_stock{code: '[s]'}) RETURN n.new_stock.amount",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "发行数量最多的新股的网上发行日期是什么时候？",
+    "GQL": "MATCH (n:new_stock) RETURN n.new_stock.online_release_date ORDER BY n.new_stock.amount DESC LIMIT 1",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes字符串属性过滤相关",
+    "Query": "网上发行日期为[d]的新股发行代码是什么？",
+    "GQL": "MATCH (n:new_stock{online_release_date: '[d]'}) RETURN n.new_stock.code",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和‘是否’或‘有没有’相关",
+    "Query": "是否有发行数量为[m]的新股？",
+    "GQL": "MATCH (n:new_stock{amount: [m]}) RETURN CASE WHEN count(n) > 0 THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "认购结束时间按时间顺序排列，最早结束认购的基金名称是什么？",
+    "GQL": "MATCH (p:public_offering_fund) WITH p.public_offering_fund.name AS n1, p.public_offering_fund.subscription_end_time AS n2 ORDER BY n2 ASC LIMIT 1 RETURN n1",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "代码为[e]的公募基金的最新规模是多少？",
+    "GQL": "MATCH (p:public_offering_fund{code:'[e]'}) RETURN p.public_offering_fund.scale",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes，Relations以及其关系的筛选相关",
+    "Query": "销售状态为[e]的公募基金有哪些？",
+    "GQL": "MATCH (p:public_offering_fund{sales_status:'[e]'}) RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes，Relations的属性比较相关",
+    "Query": "管理费高于[m]的公募基金有哪些？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.management_fee > [m] RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes，Relations以及其关系推理相关",
+    "Query": "净值大于[m]的公募基金有哪些？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.net_worth > [m] RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "基金名称包含[e]的公募基金有哪些？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.name CONTAINS '[e]' RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和‘是否’或‘有没有’相关",
+    "Query": "是否有管理费为[m]的公募基金？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.management_fee == [m] RETURN CASE WHEN count(p) > 0 THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和‘是否’或‘有没有’相关",
+    "Query": "是否有管理费大于[m]的公募基金？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.management_fee > [m] RETURN CASE WHEN count(p) > 0 THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关  ",
+    "Query": "销售状态为[e]的公募基金有哪些？  ",
+    "GQL": "MATCH (p:public_offering_fund {sales_status: '[e]'}) RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关  ",
+    "Query": "管理费最低的公募基金是什么？  ",
+    "GQL": "MATCH (p:public_offering_fund) RETURN p.public_offering_fund.name ORDER BY p.management_fee ASC LIMIT 1",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关  ",
+    "Query": "最新规模大于[m]的公募基金有哪些？  ",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.scale > [m] RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes，Relations的属性比较相关  ",
+    "Query": "认购结束时间早于[d]的公募基金有哪些？  ",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.subscription_end_time < datetime('[d]') RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "股票[s]的注册资本是多少？",
+    "GQL": "MATCH (s:stock{name:'[s]'}) RETURN s.stock.registered_capital",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "股票[s]的上市板块是什么？",
+    "GQL": "MATCH (s:stock{name:'[s]'}) RETURN s.stock.listed_sector",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes相关",
+    "Query": "股票[s]的股票代码是什么？",
+    "GQL": "MATCH (s:stock{name:'[s]'}) RETURN s.stock.code",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "股票名称是[e]的股票代码是什么？",
+    "GQL": "MATCH (s:stock) WHERE s.stock.name == '[e]' RETURN s.stock.code",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性相关",
+    "Query": "股票代码为[s]的股票注册资本是多少？",
+    "GQL": "MATCH (s:stock{code:'[s]'}) RETURN s.stock.registered_capital",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes日期属性相关",
+    "Query": "股票名称是[e]的股票成立日期是什么时候？",
+    "GQL": "MATCH (s:stock{name:'[e]'}) RETURN s.stock.establishment_date",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性匹配相关",
+    "Query": "上市板块为[e]的所有股票名称有哪些？",
+    "GQL": "MATCH (s:stock) WHERE s.stock.listed_sector == '[e]' RETURN s.stock.name",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性匹配相关",
+    "Query": "省份为[e]的股票代码有哪些？",
+    "GQL": "MATCH (s:stock) WHERE s.stock.province == '[e]' RETURN s.stock.code",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "股东名字为[h]的公司名称是什么？",
+    "GQL": "MATCH (h:stockholder{name:'[h]'}) RETURN h.stockholder.name",
+    "SubSchema": "{\"Nodes\": {\"stockholder\": \"{'tag': 'stockholder'#股东, 'properties': [('name', 'string')#公司名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes的属性相关",
+    "Query": "股东名称为[h]的股东是什么？",
+    "GQL": "MATCH (h:stockholder{name:'[h]'}) RETURN h",
+    "SubSchema": "{\"Nodes\": {\"stockholder\": \"{'tag': 'stockholder'#股东, 'properties': [('name', 'string')#公司名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "行业代码是[i]的行业名称是什么？",
+    "GQL": "MATCH (t:trade{code:'[i]'}) RETURN t.trade.name",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "行业名称为[e]的行业代码是什么？",
+    "GQL": "MATCH (t:trade{name: '[e]'}) RETURN t.trade.code",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "任职日期为[d]的董事长姓名是什么？",
+    "GQL": "MATCH (c:chairman) WHERE c.chairman.appointment_date == '[d]' RETURN c.chairman.name",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "任职日期最早的董事长姓名是什么？",
+    "GQL": "MATCH (c:chairman) RETURN c.chairman.name ORDER BY c.chairman.appointment_date ASC LIMIT 1",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes属性值相关",
+    "Query": "离职日期为[d]的董事长姓名是什么？",
+    "GQL": "MATCH (c:chairman) WHERE c.chairman.departure_date == '[d]' RETURN c.chairman.name",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes的属性相关",
+    "Query": "董事长[c]的性别是什么？",
+    "GQL": "MATCH (c:chairman{name: '[c]'}) RETURN c.chairman.sex",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "任职日期为[d]的董事长的姓名是什么？",
+    "GQL": "MATCH (c:chairman{appointment_date: '[d]'}) RETURN c.chairman.name",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes日期属性筛选相关",
+    "Query": "任职日期在[d1]和[d2]之间的董事长有谁？",
+    "GQL": "MATCH (c:chairman) WHERE c.chairman.appointment_date >= '[d1]' AND c.chairman.appointment_date <= '[d2]' RETURN c.chairman.name",
+    "SubSchema": "{\"Nodes\": {\"chairman\": \"{'tag': 'chairman'#董事长, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('appointment_date', 'string')#任职日期, ('departure_date', 'string')#离职日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "基金经理[f]的性别和学历分别是什么？",
+    "GQL": "MATCH (f:fund_manager{name: '[f]'}) RETURN f.fund_manager.sex, f.fund_manager.degree",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "基金经理[f]的性别是什么？",
+    "GQL": "MATCH (f:fund_manager{name:'[f]'}) RETURN f.fund_manager.sex",
+    "SubSchema": "{\"Nodes\": {\"fund_manager\": \"{'tag': 'fund_manager'#基金经理人, 'properties': [('name', 'string')#姓名, ('sex', 'string')#性别, ('degree', 'string')#学历]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes的属性相关",
+    "Query": "产业[i]的规模是多少？",
+    "GQL": "MATCH (i:industry{name:'[i]'}) RETURN i.industry.scale",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "规模最大的产业是什么？",
+    "GQL": "MATCH (i:industry) WITH i.name AS n, i.scale AS s ORDER BY s DESC LIMIT 1 RETURN n",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "名字包含[e]的产业有哪些？",
+    "GQL": "MATCH (i:industry) WHERE i.industry.name CONTAINS '[e]' RETURN i.industry.name",
+    "SubSchema": "{\"Nodes\": {\"industry\": \"{'tag': 'industry'#产业, 'properties': [('name', 'string')#名称, ('scale', 'float')#规模]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "发行代码为[e]的新股的网上发行日期是什么？",
+    "GQL": "MATCH (ns:new_stock{code:'[e]'}) RETURN ns.new_stock.online_release_date",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "新股[n]的发行数量是多少？",
+    "GQL": "MATCH (n:new_stock{code:'[n]'}) RETURN n.new_stock.amount",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性排序相关",
+    "Query": "发行数量最多的新股是哪一只？",
+    "GQL": "MATCH (n:new_stock) RETURN n.new_stock.code ORDER BY n.new_stock.amount DESC LIMIT 1",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Relations里的properties相关",
+    "Query": "新股[n]的网上发行日期是什么时候？",
+    "GQL": "MATCH (n:new_stock{code:'[n]'}) RETURN n.new_stock.online_release_date",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和‘是否’或‘有没有’相关",
+    "Query": "是否有发行数量大于[m]的新股？",
+    "GQL": "MATCH (n:new_stock) WHERE n.new_stock.amount > [m] RETURN CASE WHEN count(n) > 0 THEN True ELSE False END",
+    "SubSchema": "{\"Nodes\": {\"new_stock\": \"{'tag': 'new_stock'#新股, 'properties': [('code', 'string')#发行代码, ('amount', 'int64')#发行数量, ('online_release_date', 'string')#网上发行日期]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "销售状态为[e]的公募基金名称是什么？",
+    "GQL": "MATCH (p:public_offering_fund{sales_status: '[e]'}) RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "按管理费从高到低排序，前[m]个公募基金的名称是什么？",
+    "GQL": "MATCH (p:public_offering_fund) RETURN p.public_offering_fund.name ORDER BY p.public_offering_fund.management_fee DESC LIMIT [m]",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes日期属性过滤相关",
+    "Query": "认购开始时间在[d]之前的公募基金有哪些？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.subscription_start_time < datetime('[d]') RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes属性的字符串比较相关",
+    "Query": "公募基金[p]的销售状态是什么？",
+    "GQL": "MATCH (p:public_offering_fund{name:'[p]'}) RETURN p.public_offering_fund.sales_status",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes数值属性过滤相关",
+    "Query": "规模大于[m]的公募基金有哪些？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.scale > [m] RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes日期属性过滤相关",
+    "Query": "公募基金认购开始时间在[d]之后的有哪些？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.subscription_start_time > datetime('[d]') RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes属性的多条件比较相关",
+    "Query": "管理费大于[m1]且规模小于[m2]的公募基金有哪些？",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.management_fee > [m1] AND p.public_offering_fund.scale < [m2] RETURN p.public_offering_fund.name",
+    "SubSchema": "{\"Nodes\": {\"public_offering_fund\": \"{'tag': 'public_offering_fund'#公募基金, 'properties': [('code', 'string')#基金代码, ('name', 'string')#基金名称, ('sales_status', 'string')#销售状态, ('management_fee', 'float')#管理费, ('scale', 'float')#最新规模, ('subscription_start_time', 'datetime')#认购开始时间, ('subscription_end_time', 'datetime')#认购结束时间, ('net_worth', 'float')#净值]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes以及相关的属性相关",
+    "Query": "[s]的股票代码是什么?",
+    "GQL": "MATCH (s:stock{name:'[s]'}) RETURN s.stock.code",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes及其属性相关",
+    "Query": "股票[s]的注册资本是多少？",
+    "GQL": "MATCH (s:stock{name:'[s]'}) RETURN s.stock.registered_capital",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes日期属性相关",
+    "Query": "股票[s]的成立日期是什么时候？",
+    "GQL": "MATCH (s:stock{name:'[s]'}) RETURN s.stock.establishment_date",
+    "SubSchema": "{\"Nodes\": {\"stock\": \"{'tag': 'stock'#股票, 'properties': [('code', 'string')#股票代码, ('name', 'string')#股票名称, ('chinese_spelling', 'string')#股票名称拼音, ('registered_capital', 'float')#注册资本, ('listed_sector', 'string')#上市板块, ('establishment_date', 'date')#成立日期, ('province', 'string')#省份]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都和Nodes字符串属性过滤相关",
+    "Query": "名称中包含[e]的股东有哪些？",
+    "GQL": "MATCH (h:stockholder) WHERE h.stockholder.name CONTAINS '[e]' RETURN h.stockholder.name",
+    "SubSchema": "{\"Nodes\": {\"stockholder\": \"{'tag': 'stockholder'#股东, 'properties': [('name', 'string')#公司名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes属性过滤相关",
+    "Query": "公司名称为[h]的股东有哪些？",
+    "GQL": "MATCH (h:stockholder{name:'[h]'}) RETURN h.stockholder.name",
+    "SubSchema": "{\"Nodes\": {\"stockholder\": \"{'tag': 'stockholder'#股东, 'properties': [('name', 'string')#公司名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性排序相关",
+    "Query": "行业名称按字母顺序排列后的第一个行业是什么？",
+    "GQL": "MATCH (t:trade) WITH t.trade.name AS n ORDER BY n ASC LIMIT 1 RETURN n",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes数值属性相关",
+    "Query": "行业代码为[e]的行业名称是什么？",
+    "GQL": "MATCH (t:trade{code: '[e]'}) RETURN t.name",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes字符串属性过滤相关",
+    "Query": "名称中包含[e]的行业有哪些？",
+    "GQL": "MATCH (t:trade) WHERE t.name CONTAINS '[e]' RETURN t.name",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  },
+  {
+    "Type": "生成的question和nGQL都是和Nodes属性筛选相关",
+    "Query": "行业名称是[t]的行业代码是多少？",
+    "GQL": "MATCH (t:trade{name: '[t]'}) RETURN t.code",
+    "SubSchema": "{\"Nodes\": {\"trade\": \"{'tag': 'trade'#行业, 'properties': [('code', 'string')#行业代码, ('name', 'string')#行业名称]}\"}, \"Relations\": {}}"
+  }
+]

@@ -1,0 +1,462 @@
+[
+  {
+    "Qid": "2",
+    "GQL": "MATCH (fm:fund_manager{name:'黄淑珍'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data) WITH td,td.trade_data.`date` AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN t.trade.name",
+    "Error": "SemanticError: Alias used but not defined: `t'"
+  },
+  {
+    "Qid": "5",
+    "GQL": "MATCH (fm:fund_manager{name:'王宁'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:associate]->(i:industry)-[:affect]->(i2:industry)-[:affect]->(i3:industry) RETURN i3.industry.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "9",
+    "GQL": "MATCH (s:stock)-[:associate]->(i:industry)-[:affect]->(i_down:industry) WHERE s.stock.registered_capital > 100000 RETURN i_down.industry.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "11",
+    "GQL": "MATCH (ns:new_stock{name: '*ST紫晶'}) RETURN ns.new_stock.online_release_date",
+    "Error": "{}"
+  },
+  {
+    "Qid": "29",
+    "GQL": "MATCH (s:stock{name: '品茗科技'}) WHERE s.stock.zhangtinglianban > 5 RETURN s.stock.establishment_date == date('2023-11-21') 但是根据给定的Schema，我们只能查询股票的属性，无法直接查询涨停连板天数。所以正确的查询语句应该是：MATCH (s:stock{name: '品茗科技'}) RETURN s.stock.zhangtinglianban > 5",
+    "Error": "SyntaxError: syntax error near `但是'"
+  },
+  {
+    "Qid": "36",
+    "GQL": "MATCH (f:fund_manager{name:'叶晨'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.volume > 50000 RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "42",
+    "GQL": "MATCH (i:information)<-[:involve_stock]-(s:stock)-[:has_stock_data]->(sd:stock_data{`date`:date('2023-11-20')})-[:raising_limit]-(r:trade) WHERE s.stock.name CONTAINS '制药' RETURN s.stock.name",
+    "Error": "SemanticError: `raising_limit': Unknown edge type"
+  },
+  {
+    "Qid": "44",
+    "GQL": "MATCH (fm:fund_manager{name:'党洁'})-[:manage]->(pof:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data) RETURN t.trade.code",
+    "Error": "{}"
+  },
+  {
+    "Qid": "51",
+    "GQL": "MATCH (s:stock{name:'合肥百货'}) WHERE s.stock.kdj.isRedThreeSoldiers == true AND s.stock.kdj.date == date('2023-11-02') RETURN count(*) > 0 注意：这个查询假设了KDJ指标和红三兵指标是存储在节点属性中的，但根据给定的Schema，这些信息并未被存储。所以，这个查询可能需要根据实际的图数据库结构进行调整。",
+    "Error": "SyntaxError: syntax error near `date'"
+  },
+  {
+    "Qid": "62",
+    "GQL": "MATCH (h:stockholder{name:'王小红'})-[:is_stockholder_of]->(s:stock)-[:originate_from]->(n:new_stock) RETURN n.new_stock.online_release_date",
+    "Error": "{}"
+  },
+  {
+    "Qid": "89",
+    "GQL": "MATCH (p:public_offering_fund{name:'中邮定期开放C'})-[:hold]->(s:stock)-[:belong_to]->(t:trade{name:'食品和饮料'}) RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "105",
+    "GQL": "MATCH (i:industry{name:'工业'})-[:影响]->(other:industry) RETURN count(*) > 0",
+    "Error": "SemanticError: `影响': Unknown edge type"
+  },
+  {
+    "Qid": "117",
+    "GQL": "MATCH (h:stockholder{name:'袁刚'})-[:is_stockholder_of]->(s:stock)-[:associate]->(i1:industry{name:'金属和矿业'})-[:affect]->(i2:industry) RETURN i2.industry.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "137",
+    "GQL": "MATCH (i:industry)-[:has_company]->(c:company{name:'新动力'}) RETURN i.industry.name",
+    "Error": "SemanticError: `company': Unknown tag"
+  },
+  {
+    "Qid": "143",
+    "GQL": "MATCH (h:stockholder{name:'戚玲'})-[:is_stockholder_of]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "170",
+    "GQL": "MATCH (c:chairman{name:'陈建平'})-[:is_chairman_of]->(s:stock) WITH s.stock.open AS open_price WHERE open_price.date == date('2023-12-01') RETURN open_price.value",
+    "Error": "SyntaxError: syntax error near `date'"
+  },
+  {
+    "Qid": "196",
+    "GQL": "MATCH (f:fund_manager{name: '林国怀'})-[:manage]->(p:public_offering_fund{name: '汇添富安心中国债券C'})-[:hold]->(s:stock)-[:belong_to]->(t:trade) WITH t, s.stock.registered_capital AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN t.trade.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "198",
+    "GQL": "MATCH (c:chairman{name: '项梅'})-[:is_chairman_of]->(s:stock) WITH s, s.stock.finance.net_profit AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "199",
+    "GQL": "MATCH (s:stock{name: '特变电工'})-[:has_stock_financial_information]->(sfi:stock_financial_information) WHERE sfi.stock_financial_information.year == date().year AND sfi.stock_financial_information.quarter == 4 RETURN sfi.stock_financial_information.inventory_turnover",
+    "Error": "{}"
+  },
+  {
+    "Qid": "201",
+    "GQL": "MATCH (p:public_offering_fund{name:'工银添福债券B'})-[:hold]->(s:stock{name:'股票名字'})-[:originate_from]->(n:new_stock) RETURN s.stock.name, n.new_stock.code",
+    "Error": "{}"
+  },
+  {
+    "Qid": "202",
+    "GQL": "MATCH (c:chairman{name:'马玲玲'})-[:is_chairman_of]->(s:stock)-[:associate]->(i1:industry)-[:affect]->(i2:industry) RETURN i2.industry.scale",
+    "Error": "{}"
+  },
+  {
+    "Qid": "215",
+    "GQL": "MATCH (i2:industry{name: '汽车'})<-[:affect]-(i1:industry)<-[:affect]-(i0:industry)<-[:associate]-(s:stock)<-[:belong_to]-(t:trade) RETURN t.trade.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "233",
+    "GQL": "MATCH (h:stockholder{name: '罗雷'})-[:is_stockholder_of]->(s:stock)-[:associate]->(i:industry{name: '原材料'})-[:affect]->(i2:industry) RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "252",
+    "GQL": "MATCH (t:trade{name:'航空'})<-[:belong_to]-(s:stock) RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "253",
+    "GQL": "MATCH (s:stock) WHERE (s.stock.name == '康欣新材' OR s.stock.name == '神州数码') AND s.stock.price_date == date('2023-11-24') RETURN s.stock.high_price, s.stock.close_price, s.stock.low_price",
+    "Error": "{}"
+  },
+  {
+    "Qid": "258",
+    "GQL": "MATCH (i:information{name: '广聚能源'}) RETURN i.information.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "263",
+    "GQL": "MATCH (s:stock{name:'中国通号'}) WITH s.stock, date('2023-11-12') AS query_date MATCH (s)-[r:TRADE]->(d:trade_detail) WHERE d.trade_detail.date <= query_date | d.trade_detail.date AS sort_v RETURN sort_v IN [[query_date -1, query_date -1, query_date],[query_date -2, query_date -2, query_date -1],[query_date -3, query_date -3, query_date -2]]",
+    "Error": "SyntaxError: syntax error near `date'"
+  },
+  {
+    "Qid": "306",
+    "GQL": "MATCH (s:stock{name:'英唐智控'})-[:belong_to]->(t:trade)-[:belong_to]->(i1:industry)-[:affect]->(i2:industry)-[:affect]->(i3:industry)-[:affect]->(i4:industry) RETURN i4.industry.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "314",
+    "GQL": "MATCH (f:fund_manager{name:'陈玉'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "327",
+    "GQL": "MATCH (f:fund_manager{name:'俞文'})-[:manage]->(p:public_offering_fund{name:'国泰沪深300指数增强A'})-[:involve_public_offering_fund]->(i:information) WHERE i.information.tendency == 0 RETURN i.information.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "362",
+    "GQL": "MATCH (i1:industry{name: '建筑'})<-[:affect]-(i2:industry)<-[:associate]-(s:stock) WITH s, s.stock.registered_capital AS sort_v ORDER BY sort_v DESC LIMIT 1 RETURN i2.industry.scale",
+    "Error": "SemanticError: Alias used but not defined: `i2'"
+  },
+  {
+    "Qid": "364",
+    "GQL": "MATCH (h:stockholder{name:'高彬'})-[:is_stockholder_of]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information)-[:inventory_turnover]->(sfi2:stock_financial_information) WITH s, sfi2.stock_financial_information.registered_capital AS rc ORDER BY rc DESC LIMIT 1 MATCH (s)-[:involve_stock]->(i:information) RETURN i.information.name",
+    "Error": "SemanticError: `inventory_turnover': Unknown edge type"
+  },
+  {
+    "Qid": "379",
+    "GQL": "MATCH (s:stock{name:'安道麦A'})-[:HAS]->(d:daystock) WHERE d.daystock.'2023-11-17'.lowest_price > 9 RETURN count(*) > 0",
+    "Error": "SyntaxError: syntax error near `'.lowest'"
+  },
+  {
+    "Qid": "381",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.subscription_start_time < datetime('2023-11-30') RETURN p.public_offering_fund.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "400",
+    "GQL": "MATCH (t:trade{name: '电视和广播'})<-[:belong_to]-(s:stock)<-[:is_chairman_of]-(c:chairman) RETURN c.chairman.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "411",
+    "GQL": "MATCH (c:chairman)-[:is_chairman_of]->(s:stock{name:'易成新能'})-[:belong_to]->(t:trade) WITH  t.stock AS s2 MATCH (c:chairman)-[:is_chairman_of]->(s2) RETURN c.chairman.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "422",
+    "GQL": "MATCH (s:stock) WHERE (s.stock.name == '中国宝安' OR s.stock.name == '*ST宋都') RETURN s.stock.name, s.stock.establishment_date ORDER BY s.stock.establishment_date ASC LIMIT 1",
+    "Error": "SemanticError: Only column name can be used as sort item"
+  },
+  {
+    "Qid": "426",
+    "GQL": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.subscription_start_time < datetime('2023-11-23') RETURN p.public_offering_fund.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "428",
+    "GQL": "MATCH (s:stock{name:'深振业Ａ'})-[:belong_to]->(t:trade) RETURN t.trade.high_price{as_of:'2023-11-21'}",
+    "Error": "SyntaxError: syntax error near `{as_of:''"
+  },
+  {
+    "Qid": "430",
+    "GQL": "MATCH (i1:industry{name: '能源'})-[:affect]->(i2:industry) WHERE i2.industry.name CONTAINS '能源' RETURN i2.industry.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "451",
+    "GQL": "MATCH (f:fund_manager{name:'李云'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data) WHERE td.trade_data.volume > 9 RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "456",
+    "GQL": "MATCH (s:stock{name: '中国通号'})-[:involve_stock]->(i:information{name: '红三兵', date: date('2023-11-12')}) RETURN count(*) > 0",
+    "Error": "SyntaxError: syntax error near `date'"
+  },
+  {
+    "Qid": "470",
+    "GQL": "MATCH (t:industry{name:'娱乐设备'})<-[:associate]-(s:stock) WHERE s.stock.name CONTAINS '能源' RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "483",
+    "GQL": "MATCH (c:chairman{name:'吴玉华'})-[:is_chairman_of]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information{`date`: 2023-12-31}) RETURN fi.stock_financial_information.net_profit",
+    "Error": "{}"
+  },
+  {
+    "Qid": "492",
+    "GQL": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-30')}) WHERE s.stock.province == '深圳' RETURN sd.stock_data.opening_price",
+    "Error": "{}"
+  },
+  {
+    "Qid": "509",
+    "GQL": "MATCH (f:fund_manager{name:'米芳'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "550",
+    "GQL": "MATCH (f:fund_manager{name:'孙晨'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade{name:'航空航天'}) RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "563",
+    "GQL": "MATCH (i1:industry{name:'原材料'})-[:affect]->(i2:industry) WHERE i2.industry.name CONTAINS '银行' RETURN i2.industry.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "580",
+    "GQL": "MATCH (h:stockholder{name:'褚海燕'})-[r:is_stockholder_of]->(s:stock)-[:associate]->(i:industry{name:'金融服务'})-[:influence]->(i2:industry) RETURN i2.industry.name, r.shareholding_ratio",
+    "Error": "SemanticError: `influence': Unknown edge type"
+  },
+  {
+    "Qid": "655",
+    "GQL": "MATCH (s:stock{name: '泰坦'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-29')}) RETURN sd.stock_data.minimum_price > 10",
+    "Error": "{}"
+  },
+  {
+    "Qid": "669",
+    "GQL": "MATCH (i:industry{name:'农业机械'})<-[:affect]-(i2:industry)<-[:associate]-(s:stock) WITH s, s.stock.registered_capital AS rc ORDER BY rc DESC LIMIT 1 RETURN i.industry.scale",
+    "Error": "SemanticError: Alias used but not defined: `i'"
+  },
+  {
+    "Qid": "726",
+    "GQL": "MATCH (p:public_offering_fund{name: '广发新动力混合'})-[:hold]->(s:stock)-[:belong_to]->(t:trade{name: '能源'}) RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "766",
+    "GQL": "MATCH (s:stock{name:'大地熊'}) WITH s.stock.code AS stock_code MATCH (s:stock)-[:TRADED_ON]->(d:trade_date{`date`: date('2023-11-16')}) WHERE d.trade.close_price == d.trade.high_price AND d.trade.low_price == d.trade.high_price * 0.9  RETURN True",
+    "Error": "SemanticError: `trade_date': Unknown tag"
+  },
+  {
+    "Qid": "785",
+    "GQL": "MATCH (p:public_offering_fund{name:'中银多策略混合A'})-[:hold]->(s:stock)-[:associate]->(i1:industry)-[:parent]->(i2:industry)-[:parent]->(i3:industry) RETURN i3.industry.name",
+    "Error": "SemanticError: `parent': Unknown edge type"
+  },
+  {
+    "Qid": "789",
+    "GQL": "MATCH (f:fund_manager{name:'全涛'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock) WHERE s.stock.volume > 5 RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "803",
+    "GQL": "MATCH (f:fund_manager{name:'陈冬梅'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[r:involve_stock]->(i:information) RETURN r.tendency LIMIT 5",
+    "Error": "{}"
+  },
+  {
+    "Qid": "804",
+    "GQL": "MATCH (f:fund_manager{name:'宋丽丽'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "828",
+    "GQL": "MATCH (i1:industry{name: '*银行'})<-[:affect]-(i2:industry{name: '消费品'}) RETURN i1.industry.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "829",
+    "GQL": "MATCH (s:stock)-[:associate]->(i:industry{name:'汽车制造'}) WHERE s.stock.name CONTAINS '银行' RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "831",
+    "GQL": "MATCH (s:stock) WHERE (s.stock.name == '山东路桥' OR s.stock.name == '安恒信息') RETURN s.stock.name, s.stock.establishment_date ORDER BY s.stock.establishment_date DESC LIMIT 1",
+    "Error": "SemanticError: Only column name can be used as sort item"
+  },
+  {
+    "Qid": "833",
+    "GQL": "MATCH (t:trade{name:'航空'})<-[:belong_to]-(s:stock)<-[r:hold]-(p:public_offering_fund) RETURN p.public_offering_fund.name, r.position_ratio",
+    "Error": "{}"
+  },
+  {
+    "Qid": "837",
+    "GQL": "MATCH (c:chairman{name:'施正荣'}) RETURN c.chairman.appointment_date, c.chairman.departure_date",
+    "Error": "{}"
+  },
+  {
+    "Qid": "850",
+    "GQL": "MATCH (h:stockholder{name:'王雪'})-[:is_stockholder_of]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information)-[:associate]->(i:industry) WITH s, i, s.stock.registered_capital AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN i.industry.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "855",
+    "GQL": "MATCH (i1:industry)-[:influence]->(i2:industry)-[:influence]->(i3:industry)-[:influence]->(i4:industry)-[:influence]->(i5:industry{name:'医疗保健设施'}) RETURN i1.industry.name, i2.industry.name, i3.industry.name, i4.industry.name, i5.industry.name",
+    "Error": "SemanticError: `influence': Unknown edge type"
+  },
+  {
+    "Qid": "856",
+    "GQL": "MATCH (t:trade)-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-25')}), (s:stock)-[:belong_to]->(t), (s)-[:associate]->(i:industry{name: '制药'} ) WHERE td.trade_data.maximum_price == td.trade_data.closing_price RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "900",
+    "GQL": "MATCH (c:chairman{name:'李杰'})-[:is_chairman_of]->(s:stock)-[:originate_from]->(ns:new_stock) RETURN ns.new_stock.amount",
+    "Error": "{}"
+  },
+  {
+    "Qid": "919",
+    "GQL": "MATCH (t:trade{name:'医疗设备'})<-[:belong_to]-(s:stock)<-[:associate]-(i:industry)<-[:is_stockholder_of]-(h:stockholder) RETURN h.stockholder.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "920",
+    "GQL": "MATCH (c:chairman{name:'吴博且'})-[:is_chairman_of]->(s:stock)-[:has_stock_data]->(sd:stock_data) WITH sd, sd.stock_data.closing_price AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN sd.stock_data",
+    "Error": "{}"
+  },
+  {
+    "Qid": "938",
+    "GQL": "MATCH (p:public_offering_fund)-[:manage]->(fund_manager:fund_manager) WHERE (p.public_offering_fund.name == '汇添富年年利定期开放债券A' OR p.public_offering_fund.name == '广发聚鑫债券A') RETURN p.public_offering_fund.scale",
+    "Error": "{}"
+  },
+  {
+    "Qid": "964",
+    "GQL": "MATCH (c:chairman{name:'吴峰'})-[:is_chairman_of]->(s:stock)-[:associate]->(i1:industry)-[:associate]->(i2:industry) RETURN i2.industry.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "990",
+    "GQL": "MATCH (c:chairman{name:'胡洋'})-[:is_chairman_of]->(s:stock)-[:associate]->(i1:industry)-[:affect]->(i2:industry{name:'酒店和度假村'}) RETURN i2.industry.scale",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1017",
+    "GQL": "MATCH (s:stock)-[:involve_stock]->(i:information{name: '红三兵'}) RETURN s.stock.name LIMIT 7",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1020",
+    "GQL": "MATCH (s:stock{name: '特变电工'})-[:has_stock_financial_information]->(sfi:stock_financial_information) WHERE sfi.stock_financial_information.year == date().year AND sfi.stock_financial_information.quarter == 4 RETURN sfi.stock_financial_information.inventory_turnover",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1028",
+    "GQL": "MATCH (f:fund_manager{name:'易方达新兴成长'})-[:manage]->(p:public_offering_fund)-[:involve_public_offering_fund]->(i:information) RETURN i.information.id",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1030",
+    "GQL": "MATCH (f:fund_manager{name:'蒋杰'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-21')}) RETURN td.trade_data.close - td.trade_data.open > 0 AS diff MATCH (t:trade)-[:has_trade_data]->(td2:trade_data{`date`: date('2023-11-20')}) WITH td2.trade_data.close - td2.trade_data.open > 0 AS diff2, diff CALL apoc.periodic.iterate('MATCH (t:trade)-[:has_trade_data]->(td2:trade_data) WHERE td2.trade_data.`date` < date(\"2023-11-21\") AND td2.trade_data.`date` >= date(\"2023-11-21\")-x RETURN td2', 'WITH $td2 AS td2, diff, diff2 WHERE td2.trade_data.close - td2.trade_data.open > 0 = diff AND diff2 RETURN count(*) AS streak', {batchSize:1000, parallel:FALSE, x:5}) YIELD value RETURN value.streak",
+    "Error": "SyntaxError: syntax error near `MATCH'"
+  },
+  {
+    "Qid": "1059",
+    "GQL": "MATCH (fm:fund_manager{name:'江宇'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data) WITH td, td.trade_data.opening_price AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN td.trade_data",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1068",
+    "GQL": "MATCH (f:fund_manager{name:'卢强'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1075",
+    "GQL": "MATCH (s:stock{name: '爱博医疗'})-[:associate]->(i1:industry)-[:influence]->(i2:industry{name: '银行'}) RETURN count(*) > 0",
+    "Error": "SemanticError: `influence': Unknown edge type"
+  },
+  {
+    "Qid": "1098",
+    "GQL": "MATCH (h:stockholder)-[:is_stockholder_of]->(s:stock), WHERE s.stock.name CONTAINS '中国' MATCH (s)-[:originate_from]->(n:new_stock) RETURN n.new_stock.code",
+    "Error": "SyntaxError: syntax error near `WHERE'"
+  },
+  {
+    "Qid": "1099",
+    "GQL": "MATCH (f:fund_manager{name:'张浩'})-[:manage]->(p:public_offering_fund)-[:involve_public_offering_fund]->(i:information) RETURN i.information.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1100",
+    "GQL": "MATCH (h:stockholder{name:'宋岩'})-[r:is_stockholder_of]->(s:stock) WITH r, s.industry.name AS iname MATCH (i:industry{name: iname})-[:affect]->(downstream:industry) RETURN r.shareholding_ratio, downstream.industry.name",
+    "Error": "SemanticError: Props must be evaluable: `iname'"
+  },
+  {
+    "Qid": "1109",
+    "GQL": "MATCH (h:stockholder)-[:is_stockholder_of]->(s:stock)-[:involve_stock]->(i:information)-[:originate_from]->(n:new_stock) WHERE s.stock.name CONTAINS '上海' RETURN n.new_stock.code",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1120",
+    "GQL": "MATCH (t:trade{name:'汽车'})<-[:belong_to]-(s:stock)<-[:hold]-(p:public_offering_fund) RETURN p.public_offering_fund.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1129",
+    "GQL": "MATCH (s:stock{name:'连云'})-[:involve_stock]->(i:information) RETURN i.information.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1143",
+    "GQL": "MATCH (s:stock{name:'日照港'})-[:belong_to]->(t:trade) RETURN t.trade.code MATCH (p:public_offering_fund{name:'华夏纯债债券C'})-[:hold]->(s:stock{name:'日照港'}) RETURN COUNT(*) > 0",
+    "Error": "SyntaxError: syntax error near `MATCH'"
+  },
+  {
+    "Qid": "1158",
+    "GQL": "MATCH (f:fund_manager{name: '中信保诚'})-[:manage]->(p:public_offering_fund{name: '幸福消费混合'})-[:hold]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1168",
+    "GQL": "MATCH (i:industry{name:'汽车零部件'})<-[:associate]-(s:stock) WHERE s.stock.name CONTAINS '科技' RETURN s.stock.name",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1174",
+    "GQL": "MATCH (p:person{name: '赵佳'}) RETURN p.person.gender, p.person.education",
+    "Error": "SemanticError: `person': Unknown tag"
+  },
+  {
+    "Qid": "1177",
+    "GQL": "MATCH (c:chairman{name:'张利'})-[:is_chairman_of]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information{`date`: date('2023-12-31')}) RETURN fi.stock_financial_information.net_profit",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1220",
+    "GQL": "MATCH (i1:industry{name:'酒精饮料'})-[:影响]->(i2:industry) RETURN count(*) > 0",
+    "Error": "SemanticError: `影响': Unknown edge type"
+  },
+  {
+    "Qid": "1227",
+    "GQL": "MATCH (ns:new_stock{name: '圣诺生物'}) RETURN ns.new_stock.code",
+    "Error": "{}"
+  },
+  {
+    "Qid": "1228",
+    "GQL": "MATCH (f:fund_manager{name: '罗丽'})-[:manage]->(p:public_offering_fund)-[:involve_public_offering_fund]->(i:information)<-[:involve_stock]-(s:stock) RETURN i.information.tendency LIMIT 5",
+    "Error": "{}"
+  }
+]

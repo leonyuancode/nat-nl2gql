@@ -1,0 +1,7 @@
+stock associate industry affect industry affect industry affect industry
+chairman is_chairman_of stock associate industry affect industry affect industry
+stockholder is_stockholder_of stock associate industry affect industry affect industry
+public_offering_fund hold stock associate industry affect industry affect industry
+fund_manager manage public_offering_fund hold stock belong_to trade has_trade_data trade_data
+fund_manager manage public_offering_fund hold stock associate industry affect industry
+industry affect industry affect industry affect industry affect industry

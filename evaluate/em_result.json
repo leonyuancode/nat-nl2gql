@@ -1,0 +1,877 @@
+[
+  {
+    "Qid": 3,
+    "label": "MATCH (s:stock{name: '长虹华意'}) WITH s.stock.listed_sector AS temp MATCH (s:stock) WHERE s.stock.listed_sector == temp RETURN s.stock.name",
+    "predict": "MATCH (s1:stock{name: '长虹华意'}) WITH s1.stock.listed_sector AS temp MATCH (s2:stock{name: '格力电器'}) WHERE s2.stock.listed_sector == temp RETURN count(*) > 0"
+  },
+  {
+    "Qid": 11,
+    "label": "MATCH (s:stock{name:'*ST紫晶'})-[r:originate_from]->(n:new_stock) RETURN r.marketing_time",
+    "predict": "MATCH (s:stock{name:'*ST紫晶'})-[:originate_from]->(ns:new_stock) RETURN ns.new_stock.online_release_date"
+  },
+  {
+    "Qid": 28,
+    "label": "MATCH (i:industry{name:'汽车'})<-[:associate]-(s:stock)<-[:hold]-(p:public_offering_fund) RETURN p.public_offering_fund.name",
+    "predict": "MATCH (t:trade{name:'汽车'})<-[:belong_to]-(s:stock)<-[:hold]-(p:public_offering_fund) RETURN p.public_offering_fund.name"
+  },
+  {
+    "Qid": 31,
+    "label": "MATCH (s:stock{name:'康芝药业'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-30')}) RETURN sd.stock_data.hong_san_bing",
+    "predict": "MATCH (s:stock{name:'康芝药业'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-30')}) WHERE sd.stock_data.hong_san_bing  RETURN sd.stock_data"
+  },
+  {
+    "Qid": 33,
+    "label": "MATCH (f:fund_manager{name: '乔伟'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.name",
+    "predict": "MATCH (fm:fund_manager{name:'乔伟'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name"
+  },
+  {
+    "Qid": 37,
+    "label": "MATCH (s:stock{name:'思林杰'})-[:associate]->(i2:industry)-[:affect]->(i3:industry) RETURN i3.industry.name",
+    "predict": "MATCH (c:chairman{name:'思林杰'})-[:is_chairman_of]->(s:stock)-[:associate]->(i:industry)-[:affect]->(downstream:industry) RETURN downstream.industry.name"
+  },
+  {
+    "Qid": 39,
+    "label": "MATCH (f:fund_manager{name: '郭东'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.name,i.industry.scale",
+    "predict": "MATCH (f:fund_manager{name: '郭东'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.scale"
+  },
+  {
+    "Qid": 62,
+    "label": "MATCH (c:chairman{name:'王小红'})-[:is_chairman_of]->(s:stock)-[:originate_from]->(n:new_stock) RETURN n.new_stock.online_release_date",
+    "predict": "MATCH (h:stockholder{name:'王小红'})-[:is_stockholder_of]->(s:stock)-[:originate_from]->(n:new_stock) RETURN n.new_stock.online_release_date"
+  },
+  {
+    "Qid": 68,
+    "label": "MATCH (h:stockholder{name:'顾建平'})-[:is_stockholder_of]->(s:stock)-[:associate]->(i:industry)-[:affect]->(i_downstream:industry) WITH i, i_downstream MATCH (i_upstream:industry)-[:affect]->(i) RETURN i_upstream.industry.name, i_downstream.industry.name",
+    "predict": "MATCH (h:stockholder{name:'顾建平'})-[:is_stockholder_of]->(s:stock)-[:associate]->(i:industry)-[:affect]->(i_up:industry)-[:affect]->(i_down:industry) RETURN i_up.industry.name, i_down.industry.name"
+  },
+  {
+    "Qid": 72,
+    "label": "MATCH (i:industry{name:'纸浆和造纸'})<-[:associate]-(s:stock)<-[:hold]-(p:public_offering_fund) RETURN p.public_offering_fund.name",
+    "predict": "MATCH (p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade{name: '纸浆和造纸'}) RETURN p.public_offering_fund.name"
+  },
+  {
+    "Qid": 84,
+    "label": "MATCH (h:stockholder{name:'刘帆'})-[:is_stockholder_of]->(s:stock)-[:originate_from]->(ns:new_stock) RETURN ns.new_stock.name",
+    "predict": "MATCH (c:chairman{name:'刘帆'})-[:is_chairman_of]->(s:stock)-[:originate_from]->(ns:new_stock) RETURN ns.new_stock.name"
+  },
+  {
+    "Qid": 86,
+    "label": "MATCH (pof:public_offering_fund{name:'民生加银高等级信用债债券E'}) WITH pof.public_offering_fund.scale AS temp1 MATCH (pof:public_offering_fund{name:'嘉实活期宝货币'}) WITH  temp1 - pof.public_offering_fund.scale as abs_diff RETURN abs_diff",
+    "predict": "MATCH (pof:public_offering_fund) WHERE pof.public_offering_fund.name == '民生加银高等级信用债债券E' OR pof.public_offering_fund.name == '嘉实活期宝货币' RETURN pof.public_offering_fund.scale - pof.public_offering_fund.scale LIMIT 1"
+  },
+  {
+    "Qid": 89,
+    "label": "MATCH (ind:industry{name: '食品和饮料'})<-[:associate]-(s:stock)<-[:hold]-(p:public_offering_fund{name: '中邮定期开放C'}) RETURN s.stock.name",
+    "predict": "MATCH (p:public_offering_fund{name:'中邮定期开放C'})-[:hold]->(s:stock)-[:belong_to]->(t:trade{name:'食品和饮料'}) RETURN s.stock.name"
+  },
+  {
+    "Qid": 90,
+    "label": "MATCH (f:fund_manager{name:'蒲明'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock) RETURN s.stock.code",
+    "predict": "MATCH (fm:fund_manager{name:'蒲明'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock) RETURN s.node.code"
+  },
+  {
+    "Qid": 94,
+    "label": "MATCH (p:public_offering_fund{name:'宏利宏达混合A'})-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-04')}) WITH td.trade_data.opening_price AS opening_price, td AS trade_data ORDER BY opening_price DESC LIMIT 1 RETURN trade_data.trade_data",
+    "predict": "MATCH (p:public_offering_fund{name:'宏利宏达混合A'})-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-04')}) WITH t, td.trade_data.opening_price AS opening_price ORDER BY opening_price DESC LIMIT 1 RETURN t.trade.name"
+  },
+  {
+    "Qid": 99,
+    "label": "MATCH (c:chairman{name: '孙亮'})-[:is_chairman_of]->(s:stock)-[:belong_to]->(t:trade{name: '航空航天'}) RETURN s.stock.name",
+    "predict": "MATCH (t:trade{name:'航空航天'})<-[:belong_to]-(s:stock)<-[:hold]-(p:public_offering_fund)<-[:manage]-(f:fund_manager{name:'孙亮'}) RETURN s.stock.name"
+  },
+  {
+    "Qid": 101,
+    "label": "MATCH (s:stock{name: '德林海'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-19')}) WITH sd.stock_data.volume AS temp MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-19')}) WHERE sd.stock_data.volume == temp RETURN s.stock.name",
+    "predict": "MATCH (c:chairman{name:'德林海'})-[:is_chairman_of]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-19')}) WHERE sd.stock_data.volume > 0 RETURN s.stock.name"
+  },
+  {
+    "Qid": 103,
+    "label": "MATCH (f:fund_manager{name:'曹欢'})-[:manage]->(p:public_offering_fund) WHERE p.public_offering_fund.scale > 5 RETURN COUNT(*) > 0",
+    "predict": "MATCH (f:fund_manager{name:'曹欢'})-[:manage]->(p:public_offering_fund) RETURN p.public_offering_fund.scale > 5"
+  },
+  {
+    "Qid": 125,
+    "label": "MATCH (c:chairman)-[:is_chairman_of]->(s:stock{name: '三五互联'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-14')}) RETURN sd.stock_data.minimum_price > 6",
+    "predict": "MATCH (s:stock{name:'三五互联'})-[:has_stock_data]->(sd:stock_data{`date`:date('2023-11-14')}) WHERE sd.stock_data.minimum_price > 6 RETURN count(*) > 0"
+  },
+  {
+    "Qid": 143,
+    "label": "MATCH (c:chairman{name:'戚玲'})-[:is_chairman_of]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name",
+    "predict": "MATCH (h:stockholder{name:'戚玲'})-[:is_stockholder_of]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name"
+  },
+  {
+    "Qid": 147,
+    "label": "MATCH (t:trade)<-[:belong_to]-(s:stock)<-[r:hold]-(p:public_offering_fund) WHERE r.position_ratio > 9 RETURN  t.trade.name",
+    "predict": "MATCH (h:stockholder)-[r:is_stockholder_of]->(s:stock)-[:associate]->(i:industry) WHERE r.shareholding_ratio > 9 RETURN i.industry.name"
+  },
+  {
+    "Qid": 154,
+    "label": "MATCH (s:stock{name:'中微公司'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-25')}) RETURN sd.stock_data.maximum_price - sd.stock_data.minimum_price as price_difference",
+    "predict": "MATCH (s:stock{name:'中微科技'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-25')}) RETURN sd.stock_data.maximum_price - sd.stock_data.minimum_price AS price_difference"
+  },
+  {
+    "Qid": 158,
+    "label": "MATCH (s:stock{name:'创世纪'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-30')}) WHERE sd.stock_data.raising_limit  return COUNT(*) >0",
+    "predict": "MATCH (s:stock{name:'创世纪'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-30')}) RETURN sd.stock_data.raising_limit "
+  },
+  {
+    "Qid": 160,
+    "label": "MATCH (s:stock{name:'宝德退'})-[r:originate_from]->(n:new_stock) RETURN r.marketing_time",
+    "predict": "MATCH (s:stock{name:'宝德退'})-[:originate_from]->(ns:new_stock) RETURN ns.new_stock.online_release_date"
+  },
+  {
+    "Qid": 170,
+    "label": "MATCH (c:chairman{name:'陈建平'})-[:is_chairman_of]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-12-01')}) RETURN td.trade_data.opening_price",
+    "predict": "MATCH (c:chairman{name:'陈建平'})-[:is_chairman_of]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-12-01')}) RETURN sd.stock_data.opening_price"
+  },
+  {
+    "Qid": 180,
+    "label": "MATCH (s:stock{name:'兴业银锡'})-[:has_stock_data]->(sd:stock_data) RETURN MAX(sd.stock_data.raising_limit_days)",
+    "predict": "MATCH (s:stock{name:'兴业银锡'})-[:has_stock_data]->(sd:stock_data) WITH sd, sd.stock_data.raising_limit_days AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN sd.stock_data.raising_limit_days"
+  },
+  {
+    "Qid": 183,
+    "label": "MATCH (c:chairman{name:'蒋佳'})-[:is_chairman_of]->(s:stock)-[r:involve_stock]->(i:information) RETURN r.tendency LIMIT 3",
+    "predict": "MATCH (c:chairman{name:'蒋佳'})-[:is_chairman_of]->(s:stock)-[r:involve_stock]->(i:information) RETURN i.information.name, r.tendency LIMIT 3"
+  },
+  {
+    "Qid": 187,
+    "label": "MATCH (i:industry) WITH i, i.industry.scale AS sort_v  ORDER BY sort_v DESC LIMIT 3 RETURN i.industry.name,i.industry.scale",
+    "predict": "MATCH (i:industry) WITH i, i.industry.scale AS s ORDER BY s DESC LIMIT 3 RETURN i.industry.name, s"
+  },
+  {
+    "Qid": 188,
+    "label": "MATCH (t:trade)<-[bt:belong_to]-(s:stock{name:'绿景退'})-[hsd:has_stock_data]->(sd:stock_data{`date`: date('2023-11-23')}) WITH sd.stock_data.range AS target_range, t.trade.name AS target_trade MATCH (t:trade)<-[bt:belong_to]-(s:stock{name:'绿景退'})-[hsd:has_stock_data]->(sd:stock_data{`date`: date('2023-11-23')}) WHERE sd.stock_data.range > target_range AND t.trade.name == target_trade WITH COUNT(*) + 1 AS temp RETURN temp",
+    "predict": "MATCH (t:trade{name:'绿景退'})-[htd:has_trade_data]->(td:trade_data{`date`: date('2023-11-23')}) WITH td.trade_data.range AS SSDR, t.trade.name AS TNAME ORDER BY SSDR DESC LIMIT 5 RETURN TNAME"
+  },
+  {
+    "Qid": 192,
+    "label": "MATCH (s:stock)-[hsd:has_stock_data]->(sd:stock_data{`date`: date('2023-11-02')}) WHERE sd.stock_data.closing_price >= 4 AND sd.stock_data.closing_price <= 5 RETURN s.stock.name",
+    "predict": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-02')}) WHERE sd.stock_data.opening_price >= 4 AND sd.stock_data.opening_price <= 5 RETURN s.stock.name"
+  },
+  {
+    "Qid": 194,
+    "label": "MATCH (s:stock{name:'思林杰'})-[:associate]->(i2:industry)-[:affect]->(i3:industry) RETURN i3.industry.name",
+    "predict": "MATCH (c:chairman{name:'思林杰'})-[:is_chairman_of]->(s:stock)-[:associate]->(i:industry)-[:affect]->(downstream:industry) RETURN downstream.industry.name"
+  },
+  {
+    "Qid": 195,
+    "label": "MATCH (s:stock{name:'创世纪'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-30')}) WHERE sd.stock_data.raising_limit  return COUNT(*) >0",
+    "predict": "MATCH (s:stock{name:'创世纪'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-30')}) RETURN sd.stock_data.raising_limit "
+  },
+  {
+    "Qid": 196,
+    "label": "MATCH (p:public_offering_fund{name: '汇添富安心中国债券C'})-[:hold]->(s:stock)-[:belong_to]->(t:trade) WITH t, s.stock.registered_capital AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN t.trade.name",
+    "predict": "MATCH (p:public_offering_fund{name:'汇添富安心中国债券C'})-[:hold]->(s:stock)-[:associate]->(i:industry) WITH i, s.stock.registered_capital AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN i.industry.name"
+  },
+  {
+    "Qid": 198,
+    "label": "MATCH (f:fund_manager{name:'项梅'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information) WITH s.stock.name AS stock_name, sfi.stock_financial_information.net_profit AS net_profit ORDER BY net_profit DESC LIMIT 1 RETURN stock_name",
+    "predict": "MATCH (c:chairman{name:'项梅'})-[:is_chairman_of]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information) WITH s.stock.name AS stock_name, sfi.stock_financial_information.net_profit AS net_profit ORDER BY net_profit DESC LIMIT 1 RETURN stock_name"
+  },
+  {
+    "Qid": 206,
+    "label": "MATCH (i:industry{name:'电力工具和设备'})<-[:associate]-(s:stock)<-[:is_chairman_of]-(c:chairman) RETURN c.chairman.name",
+    "predict": "MATCH (t:trade{name: '电力工具和设备'})<-[:belong_to]-(s:stock)<-[:is_chairman_of]-(c:chairman) RETURN c.chairman.name"
+  },
+  {
+    "Qid": 210,
+    "label": "MATCH (m:fund_manager{name:'项梅'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information) RETURN fi.stock_financial_information.id",
+    "predict": "MATCH (c:chairman{name:'项梅'})-[:is_chairman_of]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information) RETURN sfi.stock_financial_information.id"
+  },
+  {
+    "Qid": 227,
+    "label": "MATCH (t:trade{name: '电子设备'})-[:has_trade_data]->(td:trade_data) RETURN MAX(td.trade_data.maximum_price) - MIN(td.trade_data.minimum_price) AS price_difference",
+    "predict": "MATCH (t:trade{name:'电子设备'})-[:has_trade_data]->(td:trade_data) RETURN td.trade_data.maximum_price - td.trade_data.minimum_price AS price_difference"
+  },
+  {
+    "Qid": 229,
+    "label": "MATCH (t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-10')}) WHERE (t.trade.name == '运输和物流' OR t.trade.name == '金融技术') RETURN td.trade_data.minimum_price, td.trade_data.closing_price, td.trade_data.maximum_price",
+    "predict": "MATCH (t:trade{name: '运输和物流'})<-[bt:belong_to]-(s:stock)-[hsd:has_stock_data]->(sd:stock_data{`date`: date('2023-11-10')}) WITH sd.stock_data.minimum_price AS min_price, sd.stock_data.closing_price AS closing_price, sd.stock_data.maximum_price AS max_price MATCH (t:trade{name: '金融技术'})<-[bt:belong_to]-(s:stock)-[hsd:has_stock_data]->(sd:stock_data{`date`: date('2023-11-10')}) RETURN min_price, closing_price, max_price"
+  },
+  {
+    "Qid": 231,
+    "label": "MATCH (f:fund_manager{name:'陈玉珍'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information) WITH s.stock.name AS stock_name, sfi.stock_financial_information.net_profit AS net_profit ORDER BY net_profit DESC LIMIT 1 RETURN stock_name",
+    "predict": "MATCH (c:chairman{name:'陈玉珍'})-[:is_chairman_of]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information) WITH s, fi.stock_financial_information.net_profit AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN s.stock.name"
+  },
+  {
+    "Qid": 239,
+    "label": "MATCH (t:trade{name:'污水处理'})-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-23')}) WITH td.trade_data.minimum_price AS target MATCH (t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-23')}) WHERE td.trade_data.minimum_price >= target WITH COUNT(*) + 1 AS temp RETURN temp",
+    "predict": "MATCH (t:trade{name:'污水处理'})-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-23')}) WITH td.trade_data.minimum_price AS SSDR ORDER BY SSDR ASC LIMIT 5 RETURN SSDR"
+  },
+  {
+    "Qid": 246,
+    "label": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`:date('2023-11-05')}) WHERE sd.stock_data.hong_san_bing == false RETURN s.stock.name LIMIT 9",
+    "predict": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-05')}) WHERE NOT sd.stock_data.hong_san_bing RETURN s.stock.name LIMIT 9"
+  },
+  {
+    "Qid": 247,
+    "label": "MATCH (p:public_offering_fund{name:'工银产业债券B'})-[:involve_public_offering_fund]->(i:information) RETURN i.information.id",
+    "predict": "MATCH (p:public_offering_fund{name:'工银产业债券B'}) RETURN p.public_offering_fund.id"
+  },
+  {
+    "Qid": 250,
+    "label": "MATCH (s:stock{name:'*ST紫晶'})-[r:originate_from]->(n:new_stock) RETURN r.marketing_time",
+    "predict": "MATCH (s:stock{name:'*ST紫晶'})-[:originate_from]->(ns:new_stock) RETURN ns.new_stock.online_release_date"
+  },
+  {
+    "Qid": 256,
+    "label": "MATCH (s:stock{name: '华电国际'}) WITH s.stock.establishment_date AS temp1 MATCH (s:stock{name: '杭可科技'}) WITH  temp1 - s.stock.establishment_date as abs_diff RETURN abs_diff",
+    "predict": "MATCH (s:stock) WHERE (s.stock.name == '华电国际' OR s.stock.name == '杭可科技') RETURN s.stock.establishment_date AS sort_v  ORDER BY sort_v ASC LIMIT 1, 1 RETURN sort_v[1] - sort_v[0] AS day_diff"
+  },
+  {
+    "Qid": 259,
+    "label": "MATCH (h:stockholder{name: '向文'})-[:is_stockholder_of]->(s:stock)-[:originate_from]->(n:new_stock) RETURN n.new_stock.amount",
+    "predict": "MATCH (c:chairman{name:'向文'})-[:is_chairman_of]->(s:stock)-[:originate_from]->(n:new_stock) RETURN n.new_stock.amount"
+  },
+  {
+    "Qid": 284,
+    "label": "MATCH (p:public_offering_fund{name:'华安德国龙头(DAX)ETF联接(QDII)A'}) WITH p.public_offering_fund.scale AS temp1 MATCH (p:public_offering_fund{name:'德邦德利货币B'}) WITH  temp1 - p.public_offering_fund.scale AS abs_diff RETURN abs_diff",
+    "predict": "MATCH (pof1:public_offering_fund{name:'华安德国龙头(DAX)ETF联接(QDII)A'}), (pof2:public_offering_fund{name:'德邦德利货币B'}) RETURN (pof1.public_offering_fund.scale - pof2.public_offering_fund.scale)/pof2.public_offering_fund.scale AS scale_diff"
+  },
+  {
+    "Qid": 286,
+    "label": "MATCH (h:stockholder{name:'徐建平'})-[:is_stockholder_of]->(s:stock)-[:associate]->(i:industry)-[:affect]->(i_downstream:industry) WITH i, i_downstream MATCH (i_upstream:industry)-[:affect]->(i) RETURN i_upstream.industry.name, i_downstream.industry.name",
+    "predict": "MATCH (h:stockholder{name:'徐建平'})-[:is_stockholder_of]->(s:stock)-[:associate]->(i1:industry)-[:affect]->(i2:industry) RETURN i2.industry.name"
+  },
+  {
+    "Qid": 292,
+    "label": "MATCH (p:public_offering_fund{name:'华夏纯债债券A'})-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-21')}) WITH td.trade_data.opening_price AS opening_price, td AS trade_data ORDER BY opening_price DESC LIMIT 1 RETURN trade_data.trade_data",
+    "predict": "MATCH (p:public_offering_fund{name:'华夏纯债债券A'})-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-21')}) WITH t, td.trade_data.opening_price AS opening_price ORDER BY opening_price DESC LIMIT 1 RETURN t.trade.name"
+  },
+  {
+    "Qid": 293,
+    "label": "MATCH (s:stock{name:'中微公司'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-25')}) RETURN sd.stock_data.maximum_price - sd.stock_data.minimum_price as price_difference",
+    "predict": "MATCH (s:stock{name:'中微'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-25')}) RETURN sd.stock_data.maximum_price - sd.stock_data.minimum_price AS price_difference"
+  },
+  {
+    "Qid": 304,
+    "label": "MATCH (c:chairman{name: '戚玲'})-[:is_chairman_of]->(s:stock)-[r:involve_stock]->(i:information) WHERE r.tendency == 1 RETURN i.information.name",
+    "predict": "MATCH (h:stockholder{name:'戚玲'})-[:is_stockholder_of]->(s:stock)-[r:involve_stock]->(i:information) WHERE r.tendency == 1 RETURN i.information.name"
+  },
+  {
+    "Qid": 327,
+    "label": "MATCH (f:fund_manager{name:'俞文'})-[:manage]->(p:public_offering_fund{name:'国泰沪深300指数增强A'})-[r:involve_public_offering_fund]->(i:information) WHERE r.tendency == 0 RETURN i.information.name",
+    "predict": "MATCH (fm:fund_manager{name:'俞文'})-[:manage]->(p:public_offering_fund{name:'国泰沪深300指数增强A'})-[:involve_public_offering_fund]->(i:information) WHERE i.information.tendency == 0 RETURN i.information.name"
+  },
+  {
+    "Qid": 328,
+    "label": "MATCH (s:stock)-[hsd:has_stock_data]->(sd:stock_data{`date`: date('2023-12-01')}) WHERE sd.stock_data.closing_price >= 4 AND sd.stock_data.closing_price <= 5 RETURN s.stock.name",
+    "predict": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-12-01')}) WHERE sd.stock_data.opening_price >= 4 AND sd.stock_data.opening_price <= 5 RETURN s.stock.name"
+  },
+  {
+    "Qid": 379,
+    "label": "MATCH (c:chairman)-[:is_chairman_of]->(s:stock{name: '安道麦A'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-17')}) RETURN sd.stock_data.minimum_price > 9",
+    "predict": "MATCH (s:stock{name:'安道麦A'})-[:has_stock_data]->(sd:stock_data{`date`:date('2023-11-17')}) WHERE sd.stock_data.minimum_price > 9 RETURN count(*) > 0"
+  },
+  {
+    "Qid": 381,
+    "label": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.subscription_start_time < date('2023-11-30') RETURN p.public_offering_fund.name",
+    "predict": "MATCH (p:public_offering_fund) WHERE p.public_offering_fund.subscription_end_time < date('2023-11-30') RETURN p.public_offering_fund.name"
+  },
+  {
+    "Qid": 392,
+    "label": "MATCH (s:stock{name: '华仁药业'}) WITH s.stock.listed_sector AS temp MATCH (s:stock) WHERE s.stock.listed_sector == temp RETURN s.stock.name",
+    "predict": "MATCH (s:stock{name: '华仁药业'}) WITH s.stock.listed_sector MATCH (s:stock) WHERE s.stock.listed_sector == s.listed_sector RETURN s.stock.name"
+  },
+  {
+    "Qid": 393,
+    "label": "MATCH (i:industry) WITH i, i.industry.scale AS sort_v  ORDER BY sort_v DESC LIMIT 3 RETURN i.industry.name,i.industry.scale",
+    "predict": "MATCH (i:industry) WITH i, i.node.scale AS n2 ORDER BY n2 DESC LIMIT 3 RETURN i.industry.name, n2"
+  },
+  {
+    "Qid": 410,
+    "label": "MATCH (s:stock)-[:belong_to]->(t:trade{name:'运输和物流'}), (t)-[:has_trade_data]->(td:trade_data) WITH s, td.trade_data.opening_price AS opening_price  ORDER BY opening_price DESC LIMIT 1 RETURN s.stock.name,opening_price",
+    "predict": "MATCH (t:trade{name:'运输和物流'})<-[:belong_to]-(s:stock)-[:has_stock_data]->(sd:stock_data) WITH s.stock.name AS stock_name, sd.stock_data.opening_price AS opening_price ORDER BY opening_price DESC LIMIT 1 RETURN stock_name, opening_price"
+  },
+  {
+    "Qid": 414,
+    "label": "MATCH (s:stock{name:'国际实业'})-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-22')}) RETURN td.trade_data.minimum_price",
+    "predict": "MATCH (s:stock{name:'国际实业'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-22')}) RETURN sd.stock_data.minimum_price"
+  },
+  {
+    "Qid": 418,
+    "label": "MATCH (pof:public_offering_fund{name:'汇添富全额宝货币A'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-12')}) RETURN MAX(sd.stock_data.maximum_price)",
+    "predict": "MATCH (p:public_offering_fund{name:'汇添富全额宝货币A'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-12')}) RETURN s.stock.name, sd.stock_data.maximum_price"
+  },
+  {
+    "Qid": 422,
+    "label": "MATCH (s:stock) WHERE s.stock.name IN ['中国宝安', '*ST宋都'] WITH s, s.stock.establishment_date AS SSDR ORDER BY SSDR ASC LIMIT 1 RETURN s.stock.name",
+    "predict": "MATCH (s:stock) WHERE (s.stock.name == '中国宝安' OR s.stock.name == '*ST宋都') RETURN s.stock.establishment_date ORDER BY s.stock.establishment_date ASC LIMIT 1"
+  },
+  {
+    "Qid": 424,
+    "label": "MATCH (t:trade{name:'医疗保健'})-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-02')}) WITH td.trade_data.minimum_price AS target MATCH (t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-02')}) WHERE td.trade_data.minimum_price >= target WITH COUNT(*) + 1 AS temp RETURN temp",
+    "predict": "MATCH (t:trade{name:'医疗保健'})<-[bt:belong_to]-(s:stock)-[hsd:has_stock_data]->(sd:stock_data{`date`: date('2023-11-02')}) WITH s.stock.name AS stock_name, sd.stock_data.minimum_price AS minimum_price ORDER BY minimum_price ASC LIMIT 3 RETURN stock_name"
+  },
+  {
+    "Qid": 436,
+    "label": "MATCH (s:stock{name: '银之杰'})-[:originate_from]->(ns:new_stock) RETURN count(*) > 0",
+    "predict": "MATCH (c:chairman{name:'银之杰'})-[:is_chairman_of]->(s:stock)-[:originate_from]->(n:new_stock) RETURN count(*) > 0"
+  },
+  {
+    "Qid": 437,
+    "label": "MATCH (t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-15')}) WHERE (t.trade.name == '电信服务提供商' OR t.trade.name == '饭店和度假村') RETURN td.trade_data.maximum_price, td.trade_data.opening_price, td.trade_data.range, td.trade_data.minimum_price",
+    "predict": "MATCH (t:trade{name:'电信服务提供商和饭店和度假村'})-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-15')}) RETURN td.trade_data.maximum_price, td.trade_data.opening_price, td.trade_data.range, td.trade_data.minimum_price"
+  },
+  {
+    "Qid": 443,
+    "label": "MATCH (s:stock{name: '深科技'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-02')}) RETURN sd.stock_data.raising_limit_days > 8",
+    "predict": "MATCH (s:stock{name:'深在科技'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-02')}) RETURN sd.stock_data.raising_limit_days > 8"
+  },
+  {
+    "Qid": 446,
+    "label": "MATCH (i:industry{name:'娱乐设备'})<-[:associate]-(s:stock)<-[:hold]-(p:public_offering_fund) RETURN  p.public_offering_fund.name",
+    "predict": "MATCH (p:public_offering_fund)-[:hold]->(s:stock)-[:associate]->(i:industry{name:'娱乐设备'}) RETURN s.stock.name"
+  },
+  {
+    "Qid": 450,
+    "label": "MATCH (p:public_offering_fund{name: '大摩纯债稳定添利18个月定期A'})-[:hold]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.name",
+    "predict": "MATCH (p:public_offering_fund{name:'大摩纯债稳定添利18个月定期A'})-[:hold]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name"
+  },
+  {
+    "Qid": 453,
+    "label": "MATCH (c:chairman{name:'俞军'})-[:is_chairman_of]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-14')}) RETURN td.trade_data.opening_price",
+    "predict": "MATCH (c:chairman{name:'俞军'})-[:is_chairman_of]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-14')}) RETURN sd.stock_data.opening_price"
+  },
+  {
+    "Qid": 470,
+    "label": "MATCH (s:stock)-[:associate]->(industry1:industry)-[:affect]->(industry2:industry{name:'娱乐设备'}) WHERE s.stock.name CONTAINS '能源' RETURN s.stock.name",
+    "predict": "MATCH (t:industry{name:'娱乐设备'})<-[:associate]-(s:stock) WHERE s.stock.name CONTAINS '能源' RETURN s.stock.name"
+  },
+  {
+    "Qid": 477,
+    "label": "MATCH (p:public_offering_fund{name: '农银汇理研究精选灵活配置'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-15')}) WITH sd,s, sd.stock_data.volume AS sort_v  ORDER BY sort_v ASC LIMIT 1 RETURN s.stock.name, sd.stock_data.volume",
+    "predict": "MATCH (p:public_offering_fund{name:'农银汇理研究精选灵活配置'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-15')}) WITH sd, sd.stock_data.volume AS volume  ORDER BY volume ASC LIMIT 1 RETURN sd.stock_data.volume"
+  },
+  {
+    "Qid": 479,
+    "label": "MATCH (s:stock{name:'英唐智控'})-[:associate]->(i:industry)-[:affect]->(affected:industry) RETURN CASE WHEN count(affected) > 6 THEN True ELSE False END",
+    "predict": "MATCH (s:stock{name:'英唐智控'})-[:associate]->(i1:industry)-[:affect]->(i2:industry) RETURN COUNT(*) > 6"
+  },
+  {
+    "Qid": 492,
+    "label": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-30')}) WHERE s.stock.province == '深圳' RETURN sd.stock_data.opening_price",
+    "predict": "MATCH (s:stock)-[:belong_to]->(t:trade{name:'深圳市'})-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-30')}) RETURN td.trade_data.opening_price"
+  },
+  {
+    "Qid": 501,
+    "label": "MATCH (c:chairman{name:'王玉兰'})-[:is_chairman_of]->(s:stock) RETURN s.stock.name",
+    "predict": "MATCH (h:stockholder{name: '王玉兰'})-[:is_stockholder_of]->(s:stock) RETURN s.stock.name"
+  },
+  {
+    "Qid": 521,
+    "label": "MATCH (p:public_offering_fund{name: '广发钱袋子A'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data {`date`: date('2023-11-09')}) RETURN  sum(sd.stock_data.volume)",
+    "predict": "MATCH (p:public_offering_fund{name: '广发钱袋子A'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-09')}) RETURN sd.stock_data.volume"
+  },
+  {
+    "Qid": 522,
+    "label": "MATCH (s:stock{name:'宝德退'})-[r:originate_from]->(n:new_stock) RETURN r.marketing_time",
+    "predict": "MATCH (s:stock{name:'宝德退'})-[:originate_from]->(ns:new_stock) RETURN ns.new_stock.online_release_date"
+  },
+  {
+    "Qid": 527,
+    "label": "MATCH (p:public_offering_fund{name:'广发亚太中高收益债券美元(QDII)A'})-[:hold]->(s:stock{name:'沪硅产业'})-[:originate_from]->(n:new_stock) RETURN count(*) > 0",
+    "predict": "MATCH (p:public_offering_fund{name:'广发亚太中高收益债券美元(QDII)A'})-[:hold]->(s:stock{name:'沪硅产业'})-[:originate_from]->(n:new_stock) RETURN n.new_stock.name"
+  },
+  {
+    "Qid": 539,
+    "label": "MATCH (p:public_offering_fund{name: '汇添富添富通货币A'})-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data) WITH t, td.trade_data.closing_price AS closingPrice   ORDER BY closingPrice DESC LIMIT 1 RETURN t.trade.name",
+    "predict": "MATCH (p:public_offering_fund{name: '汇添富添富通货币A'})-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data) WITH td, td.trade_data.closing_price AS closing_price ORDER BY closing_price DESC LIMIT 1 RETURN td.trade_data"
+  },
+  {
+    "Qid": 545,
+    "label": "MATCH (s:stock)-[:associate]->(i1:industry)-[:affect]->(i2:industry) WHERE s.stock.registered_capital >5 RETURN i2.industry.name",
+    "predict": "MATCH (s:stock)-[:associate]->(i1:industry) WHERE s.stock.registered_capital > 5 MATCH (i1)-[:affect]->(i2:industry) RETURN i2.industry.name"
+  },
+  {
+    "Qid": 546,
+    "label": "MATCH (p:public_offering_fund{name: '华夏全球股票(QDII)'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data {`date`: date('2023-11-14')}) RETURN  sum(sd.stock_data.volume)",
+    "predict": "MATCH (p:public_offering_fund{name:'华夏全球股票(QDII)'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`:date('2023-11-14')}) RETURN sd.stock_data.volume"
+  },
+  {
+    "Qid": 551,
+    "label": "MATCH (h:stockholder{name:'陆婷婷'})-[:is_stockholder_of]->(s:stock)-[:associate]->(i:industry)-[:affect]->(i_downstream:industry) WITH i, i_downstream MATCH (i_upstream:industry)-[:affect]->(i) RETURN i_upstream.industry.name, i_downstream.industry.name",
+    "predict": "MATCH (h:stockholder{name:'陆婷婷'})-[:is_stockholder_of]->(s:stock)-[:associate]->(i1:industry)-[:affect]->(i2:industry)-[:affect]->(i3:industry) RETURN i2.industry.name, i3.industry.name"
+  },
+  {
+    "Qid": 559,
+    "label": "MATCH (s:stock)-[:belong_to]->(t:trade{name:'农产品'}), (t)-[:has_trade_data]->(td:trade_data) WITH s, td.trade_data.opening_price AS opening_price  ORDER BY opening_price DESC LIMIT 1 RETURN s.stock.name,opening_price",
+    "predict": "MATCH (t:trade{name:'农产品'})<-[bt:belong_to]-(s:stock)-[hsd:has_stock_data]->(sd:stock_data) WITH s.stock.name AS stock_name, sd.stock_data.opening_price AS opening_price ORDER BY opening_price DESC LIMIT 1 RETURN stock_name, opening_price"
+  },
+  {
+    "Qid": 561,
+    "label": "MATCH (f:fund_manager{name: '杨坤'})-[:manage]->(p:public_offering_fund{name: '中银优秀企业混合'})-[r:hold]->(s:stock) WHERE r.position_amount > 5 RETURN count(*) > 0",
+    "predict": "MATCH (f:fund_manager{name:'杨坤'})-[:manage]->(p:public_offering_fund{name:'中银优秀企业混合'})-[:hold]->(s:stock) WHERE p.public_offering_fund.position_amount > 5 RETURN count(*) > 0"
+  },
+  {
+    "Qid": 567,
+    "label": "MATCH (s:stock{name:'国际实业'})-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-22')}) RETURN td.trade_data.minimum_price",
+    "predict": "MATCH (s:stock{name:'国际实业'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-22')}) RETURN sd.stock_data.minimum_price"
+  },
+  {
+    "Qid": 569,
+    "label": "MATCH (i1:industry)-[:affect]->(i2:industry) WHERE i1.industry.scale > 10 RETURN i2.industry.name",
+    "predict": "MATCH (i1:industry) WHERE i1.industry.scale > 10 MATCH (i1)-[:affect]->(i2:industry) RETURN i2.industry.name"
+  },
+  {
+    "Qid": 571,
+    "label": "MATCH (s:stock{name:'中远海能'})-[:has_stock_data]->(sd:stock_data) WITH sd, sd.stock_data.closing_price AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN sd.stock_data.closing_price",
+    "predict": "MATCH (s:stock{name:'中远海能'})-[:has_stock_data]->(sd:stock_data) RETURN MAX(sd.stock_data.closing_price)"
+  },
+  {
+    "Qid": 572,
+    "label": "MATCH (s:stock)-[:originate_from]->(n:new_stock) WITH n, n.new_stock.amount AS sort_v ORDER BY sort_v DESC LIMIT 3 RETURN n.new_stock.online_release_date",
+    "predict": "MATCH (ns:new_stock) WITH ns.new_stock.online_release_date AS online_release_date, ns.new_stock.amount AS amount ORDER BY amount DESC LIMIT 3 RETURN online_release_date"
+  },
+  {
+    "Qid": 605,
+    "label": "MATCH (f:fund_manager{name:'曹欢'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-13')} ) RETURN t.trade.name",
+    "predict": "MATCH (fm:fund_manager{name: '曹欢'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-13')}) RETURN td.trade_data"
+  },
+  {
+    "Qid": 612,
+    "label": "MATCH (s:stock)-[hsd:has_stock_data]->(sd:stock_data{`date`: date('2023-11-01')}) WHERE sd.stock_data.closing_price >= 4 AND sd.stock_data.closing_price <= 5 RETURN s.stock.name",
+    "predict": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-01')}) WHERE sd.stock_data.opening_price >= 4 AND sd.stock_data.opening_price <= 5 RETURN s.stock.name"
+  },
+  {
+    "Qid": 624,
+    "label": "MATCH (s:stock{name: '香雪制药'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-02')}) RETURN sd.stock_data.raising_limit_days > 8",
+    "predict": "MATCH (s:stock{name:'香雪制药'})-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.`date` < date('2023-11-02') AND sd.stock_data.raising_limit AND sd.stock_data.raising_limit_days > 8 RETURN count(*) > 0"
+  },
+  {
+    "Qid": 637,
+    "label": "MATCH (c:chairman{name: '施雪'})-[:is_chairman_of]->(s:stock)-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.raising_limit_days > 7 RETURN count(*) > 0",
+    "predict": "MATCH (h:stockholder{name:'施雪'})-[:is_stockholder_of]->(s:stock)-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.raising_limit_days > 7 RETURN count(*) > 0"
+  },
+  {
+    "Qid": 643,
+    "label": "MATCH (c:chairman{name:'杨兵'})-[:is_chairman_of]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.name",
+    "predict": "MATCH (h:stockholder{name:'杨兵'})-[:is_stockholder_of]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.name"
+  },
+  {
+    "Qid": 645,
+    "label": "MATCH (s:stock)-[:involve_stock]->(i:information) WHERE s.stock.name CONTAINS '上海' RETURN i.information.name",
+    "predict": "MATCH (s:stock)-[:involve_stock]->(i:information) WHERE s.stock.province == '上海' RETURN i.information.name"
+  },
+  {
+    "Qid": 654,
+    "label": "MATCH (c:chairman{name:'马桂荣'})-[:is_chairman_of]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-13')}) RETURN td.trade_data.opening_price",
+    "predict": "MATCH (c:chairman{name:'马桂荣'})-[:is_chairman_of]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-13')}) RETURN sd.stock_data.opening_price"
+  },
+  {
+    "Qid": 655,
+    "label": "MATCH (c:chairman)-[:is_chairman_of]->(s:stock{name: '泰坦科技'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-29')}) WHERE sd.stock_data.minimum_price > 10 RETURN count(*) > 0",
+    "predict": "MATCH (s:stock{name:'泰坦科技'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-29')}) WHERE sd.stock_data.minimum_price > 10 RETURN count(*) > 0"
+  },
+  {
+    "Qid": 672,
+    "label": "MATCH (i:industry{name: '家庭和个人用品'})<-[:associate]-(s:stock) WITH s, s.stock.registered_capital AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN s.stock.name",
+    "predict": "MATCH (t:trade{name:'家庭和个人用品'})<-[:belong_to]-(s:stock) WITH s, s.stock.registered_capital AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN s.stock.name"
+  },
+  {
+    "Qid": 677,
+    "label": "MATCH (f:fund_manager{name: '邓利'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.name",
+    "predict": "MATCH (f:fund_manager{name: '邓利'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name"
+  },
+  {
+    "Qid": 682,
+    "label": "MATCH (s:stock{name:'威胜信息'})-[:originate_from]->(ns:new_stock) RETURN ns.new_stock.code",
+    "predict": "MATCH (s:stock{name:'威胜信息'})-[:hold]->(p:public_offering_fund) RETURN p.public_offering_fund.code"
+  },
+  {
+    "Qid": 688,
+    "label": "MATCH (s:stock{name: '机器人'}) RETURN s.stock.listed_sector",
+    "predict": "MATCH (s:stock{name:'机器人科技'}) RETURN s.stock.listed_sector"
+  },
+  {
+    "Qid": 689,
+    "label": "MATCH (p:public_offering_fund{name:'兴业货币市场B'})-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-17')}) RETURN td.trade_data.closing_price",
+    "predict": "MATCH (p:public_offering_fund{name:'兴业货币市场B'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-17')}) RETURN sd.stock_data.closing_price"
+  },
+  {
+    "Qid": 701,
+    "label": "MATCH (sh:stockholder{name:'郑阳'})-[:is_stockholder_of]->(s:stock)-[:originate_from]->(ns:new_stock) RETURN ns.new_stock.amount",
+    "predict": "MATCH (c:chairman{name: '郑阳'})-[:is_chairman_of]->(s:stock)-[:originate_from]->(n:new_stock) RETURN n.new_stock.amount"
+  },
+  {
+    "Qid": 702,
+    "label": "MATCH (t:trade)<-[:belong_to]-(s:stock)<-[r:hold]-(p:public_offering_fund) WHERE r.position_ratio > 9 RETURN  t.trade.name",
+    "predict": "MATCH (h:stockholder)-[r:is_stockholder_of]->(s:stock)-[:belong_to]->(t:trade) WHERE r.shareholding_ratio > 9 RETURN t.trade.name"
+  },
+  {
+    "Qid": 707,
+    "label": "MATCH (s:stock{name: '机器人'}) RETURN s.stock.listed_sector",
+    "predict": "MATCH (s:stock{name:'机器人科技'}) RETURN s.stock.listed_sector"
+  },
+  {
+    "Qid": 719,
+    "label": "MATCH (i:industry) WITH i, i.industry.scale AS sort_v  ORDER BY sort_v DESC LIMIT 3 RETURN i.industry.name,i.industry.scale",
+    "predict": "MATCH (i:industry) WITH i, i.industry.scale AS s ORDER BY s DESC LIMIT 3 RETURN i.industry"
+  },
+  {
+    "Qid": 720,
+    "label": "MATCH (p:public_offering_fund{name: '大成景旭纯债债券A'}) RETURN p.public_offering_fund.scale > 7",
+    "predict": "MATCH (p:public_offering_fund{name:'大成景旭纯债债券A'}) RETURN p.public_offering_fund.scale <= 7"
+  },
+  {
+    "Qid": 726,
+    "label": "MATCH (ind:industry{name: '能源'})<-[:associate]-(s:stock)<-[:hold]-(p:public_offering_fund{name: '广发新动力混合'}) RETURN s.stock.name",
+    "predict": "MATCH (p:public_offering_fund{name: '广发新动力混合'})-[:hold]->(s:stock)-[:belong_to]->(t:trade{name: '能源'}) RETURN s.stock.name"
+  },
+  {
+    "Qid": 732,
+    "label": "MATCH (c:chairman{name:'俞杰'})-[:is_chairman_of]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information) RETURN sfi.stock_financial_information LIMIT 3",
+    "predict": "MATCH (h:stockholder{name:'俞杰'})-[:is_stockholder_of]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information) RETURN sfi.stock_financial_information LIMIT 3"
+  },
+  {
+    "Qid": 734,
+    "label": "MATCH (p:public_offering_fund{name: '长城久鑫灵活配置混合A'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data {`date`: date('2023-11-02')}) RETURN  sum(sd.stock_data.volume)",
+    "predict": "MATCH (p:public_offering_fund{name:'长城久鑫灵活配置混合A'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-02')}) RETURN sd.stock_data.volume"
+  },
+  {
+    "Qid": 750,
+    "label": "MATCH (s:stock{name:'TCL科技'}) RETURN s.stock.code",
+    "predict": "MATCH (s:stock{name:'TCL'}) RETURN s.stock.code"
+  },
+  {
+    "Qid": 753,
+    "label": "MATCH (s:stock)-[hsd:has_stock_data]->(sd:stock_data{`date`: date('2023-11-25')}) WHERE sd.stock_data.volume < 50000000 RETURN s.stock.name",
+    "predict": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`:date('2023-11-25')}) WHERE sd.stock_data.volume < 500000000 RETURN s.stock.name"
+  },
+  {
+    "Qid": 776,
+    "label": "MATCH (pof:public_offering_fund{name:'英大领先回报'}) WITH pof.public_offering_fund.scale AS temp1 MATCH (pof:public_offering_fund{name:'建信嘉薪宝货币A'}) WITH  temp1 - pof.public_offering_fund.scale as abs_diff RETURN abs_diff",
+    "predict": "MATCH (pof1:public_offering_fund{name:'英大领先回报'}),(pof2:public_offering_fund{name:'建信嘉薪宝货币A'}) RETURN ABS(pof1.public_offering_fund.scale - pof2.public_offering_fund.scale) AS scale_diff"
+  },
+  {
+    "Qid": 787,
+    "label": "MATCH (i1:industry{name: '电信设备'})-[:affect]->(i2:industry)<-[:associate]-(s:stock) RETURN s.stock.scale",
+    "predict": "MATCH (i:industry{name:'电信设备'})-[:affect]->(ai:industry)<-[:associate]-(s:stock) RETURN ai.industry.scale"
+  },
+  {
+    "Qid": 789,
+    "label": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data), (s)<-[:hold]-(pof:public_offering_fund)<-[:manage]-(fm:fund_manager{name: '全涛'}) WHERE sd.stock_data.volume > 5 RETURN  s.stock.name",
+    "predict": "MATCH (c:chairman{name:'全涛'})-[:is_chairman_of]->(s:stock)-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.volume > 5 RETURN s.stock.name"
+  },
+  {
+    "Qid": 809,
+    "label": "MATCH (f:fund_manager{name:'李亮'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information) WHERE sfi.stock_financial_information.net_profit > 6 RETURN  s.stock.name",
+    "predict": "MATCH (f:fund_manager{name:'李亮'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information) WHERE fi.stock_financial_information.net_profit > 6 RETURN fi.stock_financial_information.net_profit"
+  },
+  {
+    "Qid": 815,
+    "label": "MATCH (s:stock{name: '数知退'}) WITH s.stock.establishment_date AS temp1 MATCH (s:stock{name: '渝开发'}) WITH  temp1 - s.stock.establishment_date as abs_diff RETURN abs_diff",
+    "predict": "MATCH (s:stock{name:'数知退'}),(s2:stock{name:'渝开发'}) RETURN s.stock.establishment_date - s2.stock.establishment_date as days"
+  },
+  {
+    "Qid": 820,
+    "label": "MATCH (f:fund_manager{name: '马峰'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.name",
+    "predict": "MATCH (f:fund_manager{name: '马峰'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name"
+  },
+  {
+    "Qid": 826,
+    "label": "MATCH (s:stock) WHERE s.stock.name IN ['DR沃尔德', '邦彦技术'] WITH s, s.stock.establishment_date AS SSDR ORDER BY SSDR ASC LIMIT 1 RETURN s.stock.name",
+    "predict": "MATCH (s:stock) WHERE (s.stock.name == 'DR沃尔德' OR s.stock.name == '邦彦技术') RETURN s.stock.establishment_date DESC LIMIT 1"
+  },
+  {
+    "Qid": 829,
+    "label": "MATCH (s:stock)-[:associate]->(industry1:industry)-[:affect]->(industry2:industry{name:'汽车制造'}) WHERE s.stock.name CONTAINS '银行' RETURN s.stock.name",
+    "predict": "MATCH (s:stock)-[:associate]->(i:industry{name:'汽车制造'}) WHERE s.stock.name CONTAINS '银行' RETURN s.stock.name"
+  },
+  {
+    "Qid": 831,
+    "label": "MATCH (s:stock) WHERE s.stock.name IN ['山东路桥', '安恒信息'] WITH s, s.stock.establishment_date AS SSDR ORDER BY SSDR ASC LIMIT 1 RETURN s.stock.name",
+    "predict": "MATCH (s:stock) WHERE (s.stock.name == '山东路桥' OR s.stock.name == '安恒信息') RETURN s.stock.establishment_date ASC LIMIT 1"
+  },
+  {
+    "Qid": 834,
+    "label": "MATCH (c:chairman)-[:is_chairman_of]->(s:stock{name: '安道麦A'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-17')}) RETURN sd.stock_data.minimum_price > 9",
+    "predict": "MATCH (s:stock{name: '安道麦A'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-17')}) WHERE sd.stock_data.minimum_price > 9 RETURN count(*) > 0"
+  },
+  {
+    "Qid": 835,
+    "label": "MATCH (s:stock)-[:belong_to]->(t:trade{name:'农产品'}), (t)-[:has_trade_data]->(td:trade_data) WITH s, td.trade_data.opening_price AS opening_price  ORDER BY opening_price DESC LIMIT 1 RETURN s.stock.name,opening_price",
+    "predict": "MATCH (t:trade{name:'农产品'})<-[bt:belong_to]-(s:stock)-[hsd:has_stock_data]->(sd:stock_data) WITH s.stock.name AS stock_name, sd.stock_data.opening_price AS opening_price ORDER BY opening_price DESC LIMIT 2 RETURN stock_name, opening_price"
+  },
+  {
+    "Qid": 836,
+    "label": "MATCH (p:public_offering_fund{name: '中银消费主题混合A'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-25')}) RETURN MIN(sd.stock_data.volume)",
+    "predict": "MATCH (p:public_offering_fund{name:'中银消费主题混合A'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`:date('2023-11-25')}) WITH sd, sd.stock_data.volume AS volume  ORDER BY volume ASC LIMIT 1 RETURN sd.stock_data.volume"
+  },
+  {
+    "Qid": 843,
+    "label": "MATCH (ind:industry{name: '金属和矿业'})<-[:associate]-(s:stock)<-[:hold]-(p:public_offering_fund{name: '国投瑞银策略精选混合'}) RETURN s.stock.name",
+    "predict": "MATCH (p:public_offering_fund{name:'国投瑞银策略精选混合'})-[:hold]->(s:stock)-[:belong_to]->(t:trade{name:'金属和矿业'}) RETURN s.stock.name"
+  },
+  {
+    "Qid": 847,
+    "label": "MATCH (t:trade) WITH t.trade.name AS n1, t.trade.code AS n2 ORDER BY n2 ASC LIMIT 1 RETURN n1",
+    "predict": "MATCH (t:trade) WITH t, t.trade.name AS sort_v  ORDER BY sort_v ASC LIMIT 1 RETURN t.trade.code"
+  },
+  {
+    "Qid": 848,
+    "label": "MATCH (pof:public_offering_fund{name:'英大领先回报'}) WITH pof.public_offering_fund.scale AS temp1 MATCH (pof:public_offering_fund{name:'广发钱袋子A'}) WITH  temp1 - pof.public_offering_fund.scale as abs_diff RETURN abs_diff",
+    "predict": "MATCH (pof1:public_offering_fund{name:'英大领先回报'}), (pof2:public_offering_fund{name:'广发钱袋子A'}) RETURN pof1.public_offering_fund.scale - pof2.public_offering_fund.scale AS scale_diff"
+  },
+  {
+    "Qid": 857,
+    "label": "MATCH (pof:public_offering_fund)-[:hold]->(s:stock{name: '中船科技'})-[:involve_stock]->(info:information) RETURN info.information.name",
+    "predict": "MATCH (p:public_offering_fund)-[:hold]->(s:stock{name: '中船公司'})-[:involve_stock]->(i:information) RETURN i.information.name"
+  },
+  {
+    "Qid": 859,
+    "label": "MATCH (c:chairman)-[:is_chairman_of]->(s:stock) WHERE s.stock.name CONTAINS '银行' RETURN c.chairman.name",
+    "predict": "MATCH (c:chairman)-[:is_chairman_of]->(s:stock) WHERE c.chairman.name CONTAINS '银行' RETURN s.stock.name"
+  },
+  {
+    "Qid": 871,
+    "label": "MATCH (s:stock)-[:originate_from]->(n:new_stock) WITH n, n.new_stock.amount AS sort_v ORDER BY sort_v DESC LIMIT 3 RETURN n.new_stock.online_release_date",
+    "predict": "MATCH (ns:new_stock) WITH ns.new_stock.online_release_date AS online_release_date, ns.new_stock.amount AS amount ORDER BY amount DESC RETURN online_release_date LIMIT 3"
+  },
+  {
+    "Qid": 876,
+    "label": "MATCH (p:public_offering_fund{name:'诺安天天宝B'})-[r:hold]->(s:stock) RETURN MAX(r.position_amount)",
+    "predict": "MATCH (p:public_offering_fund{name:'诺安天天宝B'})-[r:hold]->(s:stock) WITH r, r.position_amount AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN r.position_amount"
+  },
+  {
+    "Qid": 896,
+    "label": "MATCH (c:stockholder{name:'孙建'})-[:is_stockholder_of]->(s:stock)-[:involve_stock]->(i:information) RETURN count(*) > 0",
+    "predict": "MATCH (c:chairman{name:'孙建'})-[:is_chairman_of]->(s:stock)-[:involve_stock]->(i:information) RETURN count(*) > 0"
+  },
+  {
+    "Qid": 905,
+    "label": "MATCH (f:fund_manager{name:'刘峰'})-[:manage]->(p:public_offering_fund) WHERE p.public_offering_fund.scale > 10 RETURN COUNT(*) > 0",
+    "predict": "MATCH (f:fund_manager{name:'刘峰'})-[:manage]->(p:public_offering_fund) RETURN p.public_offering_fund.scale > 10"
+  },
+  {
+    "Qid": 906,
+    "label": "MATCH (s:stock{name: '美丽生态'})-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.`date` >= date('2023-11-27') AND sd.stock_data.`date` < date('2023-11-27')+6 RETURN avg(sd.stock_data.closing_price) AS avg_closing_price",
+    "predict": "MATCH (s:stock{name:'美丽生态'})-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.`date` > date('2023-11-27') RETURN avg(sd.stock_data.closing_price) OVER (ORDER BY sd.stock_data.`date` ROWS 6 PRECEDING)"
+  },
+  {
+    "Qid": 907,
+    "label": "MATCH (t:trade{name:'航天和国防'})-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-02')}) RETURN td.trade_data.closing_price, td.trade_data.range",
+    "predict": "MATCH (s:stock{name:'航天和国防'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-02')}) RETURN sd.stock_data.closing_price, sd.stock_data.range"
+  },
+  {
+    "Qid": 909,
+    "label": "MATCH (p:public_offering_fund{name:'中银新回报灵活配置混合A'})-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-09')}) RETURN td.trade_data.closing_price",
+    "predict": "MATCH (p:public_offering_fund{name:'中银新回报灵活配置混合A'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`:date('2023-11-09')}) RETURN sd.stock_data.closing_price"
+  },
+  {
+    "Qid": 920,
+    "label": "MATCH (c:chairman{name:'吴博'})-[:is_chairman_of]->(s:stock)-[:has_stock_data]->(sd:stock_data) WITH sd.stock_data.closing_price AS closing_price, sd ORDER BY closing_price DESC LIMIT 1 RETURN sd.stock_data",
+    "predict": "MATCH (c:chairman{name:'吴博且'})-[:is_chairman_of]->(s:stock)-[:has_stock_data]->(sd:stock_data) WITH sd, sd.stock_data.closing_price AS closing_price ORDER BY closing_price DESC LIMIT 1 RETURN sd.stock_data"
+  },
+  {
+    "Qid": 935,
+    "label": "MATCH (c:stockholder{name:'马桂荣'})-[:is_stockholder_of]->(s:stock)-[:involve_stock]->(i:information) RETURN count(*) > 0",
+    "predict": "MATCH (c:chairman{name:'马桂荣'})-[:is_chairman_of]->(s:stock)-[:involve_stock]->(i:information) RETURN count(*) > 0"
+  },
+  {
+    "Qid": 938,
+    "label": "MATCH (p:public_offering_fund{name:'汇添富年年利定期开放债券A'}) WITH p.public_offering_fund.scale AS temp1 MATCH (p:public_offering_fund{name:'广发聚鑫债券A'}) WITH  temp1 - p.public_offering_fund.scale AS abs_diff RETURN abs_diff",
+    "predict": "MATCH (pof1:public_offering_fund{name:'汇添富年年利定期开放债券A'}) (pof2:public_offering_fund{name:'广发聚鑫债券A'}) RETURN pof1.public_offering_fund.scale - pof2.public_offering_fund.scale AS scale_diff"
+  },
+  {
+    "Qid": 948,
+    "label": "MATCH (s:stock{name:'威胜信息'})-[:originate_from]->(ns:new_stock) RETURN ns.new_stock.code",
+    "predict": "MATCH (s:stock{name:'威胜信息'})-[:hold]->(p:public_offering_fund) RETURN p.public_offering_fund.code"
+  },
+  {
+    "Qid": 955,
+    "label": "MATCH (f:fund_manager{name: '何玉兰'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:associate]->(i:industry)-[:affect]->(i2:industry{name:'工业'}) RETURN count(*) > 0",
+    "predict": "MATCH (i:industry)-[:affect]->(ai:industry)<-[:associate]-(s:stock)<-[:hold]-(p:public_offering_fund)<-[:manage]-(fm:fund_manager{name: '何玉兰'}) RETURN i.industry.name"
+  },
+  {
+    "Qid": 963,
+    "label": "MATCH (c:chairman{name:'张红'})-[:is_chairman_of]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.name",
+    "predict": "MATCH (c:chairman{name:'张红'})-[:is_chairman_of]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name"
+  },
+  {
+    "Qid": 966,
+    "label": "MATCH (i1:industry)-[:affect]->(i2:industry) WHERE i1.industry.scale > 5 RETURN i2.industry.name",
+    "predict": "MATCH (i1:industry) WHERE i1.industry.scale > 5 MATCH (i1)-[:affect]->(i2:industry) RETURN i2.industry.name"
+  },
+  {
+    "Qid": 977,
+    "label": "MATCH (t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-15')}) WHERE (t.trade.name == '航天和国防' OR t.trade.name == '零售') RETURN td.trade_data.maximum_price, td.trade_data.opening_price, td.trade_data.range, td.trade_data.minimum_price",
+    "predict": "MATCH (t:trade{name:'航天和国防和零售'})-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-15')}) RETURN td.trade_data.maximum_price, td.trade_data.opening_price, td.trade_data.range, td.trade_data.minimum_price"
+  },
+  {
+    "Qid": 978,
+    "label": "MATCH (c:chairman{name:'马桂荣'})-[:is_chairman_of]->(s:stock) RETURN s.stock.name",
+    "predict": "MATCH (h:stockholder{name: '马桂荣'})-[:is_stockholder_of]->(s:stock) RETURN s.stock.name"
+  },
+  {
+    "Qid": 989,
+    "label": "MATCH (i1:industry)-[:affect]->(i2:industry{name:'酒店和度假村'}) WHERE i1.industry.name CONTAINS '中国' RETURN count(*) > 0",
+    "predict": "MATCH (i:industry{name:'酒店和度假村'})<-[:affect]-(ai:industry)<-[:associate]-(s:stock) WHERE s.stock.name CONTAINS '中国' RETURN count(*) > 0"
+  },
+  {
+    "Qid": 997,
+    "label": "MATCH (i:industry{name:'汽车制造'})<-[:associate]-(s:stock)<-[:is_chairman_of]-(c:chairman) RETURN c.chairman.name",
+    "predict": "MATCH (t:trade{name:'汽车制造'})<-[:belong_to]-(s:stock)<-[:is_chairman_of]-(c:chairman) RETURN c.chairman.name"
+  },
+  {
+    "Qid": 1002,
+    "label": "MATCH (s:stock{name: '星辉娱乐'})-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.`date` >= date('2023-11-11') AND sd.stock_data.`date` < date('2023-11-11')+5 RETURN avg(sd.stock_data.closing_price) AS avg_closing_price",
+    "predict": "MATCH (s:stock{name:'星辉娱乐'})-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.`date` > date('2023-11-11') RETURN avg(sd.stock_data.closing_price) OVER (ORDER BY sd.stock_data.`date` ROWS 5 PRECEDING)"
+  },
+  {
+    "Qid": 1009,
+    "label": "MATCH (h:stockholder{name:'颜玉'})-[:is_stockholder_of]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-27')}) RETURN MIN(td.trade_data.minimum_price)",
+    "predict": "MATCH (h:stockholder{name:'颜玉'})-[:is_stockholder_of]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-27')}) RETURN td.trade_data.minimum_price"
+  },
+  {
+    "Qid": 1010,
+    "label": "MATCH (c:chairman)-[:is_chairman_of]->(s:stock{name: '三五互联'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-14')}) RETURN sd.stock_data.minimum_price > 6",
+    "predict": "MATCH (s:stock{name: '三五互联'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-14')}) RETURN sd.stock_data.minimum_price > 6"
+  },
+  {
+    "Qid": 1017,
+    "label": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`:date('2023-11-07'),hong_san_bing:false}) RETURN s.stock.name LIMIT 7",
+    "predict": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-07')}) WHERE NOT sd.stock_data.hong_san_bing RETURN s.stock.name LIMIT 7"
+  },
+  {
+    "Qid": 1021,
+    "label": "MATCH (t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-27')}) WHERE (t.trade.name == '物流服务' OR t.trade.name == '化学') RETURN td.trade_data.maximum_price, td.trade_data.opening_price, td.trade_data.range, td.trade_data.minimum_price",
+    "predict": "MATCH (t:trade{name:'物流服务和化学'})-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-27')}) RETURN td.trade_data.maximum_price, td.trade_data.minimum_price, td.trade_data.opening_price, td.trade_data.range"
+  },
+  {
+    "Qid": 1031,
+    "label": "MATCH (s:stock{name:'退市保千'})  RETURN  s.stock.establishment_date, s.stock.listed_sector",
+    "predict": "MATCH (s:stock{name:'退市保千'})-[:originate_from]->(ns:new_stock) RETURN ns.new_stock.marketing_time, s.stock.listed_sector"
+  },
+  {
+    "Qid": 1034,
+    "label": "MATCH (m:fund_manager{name:'苏娜'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information) RETURN fi.stock_financial_information.id",
+    "predict": "MATCH (c:chairman{name:'苏娜'})-[:is_chairman_of]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information) RETURN sfi.stock_financial_information.id"
+  },
+  {
+    "Qid": 1040,
+    "label": "MATCH (c:chairman{name:'池荣'})-[:is_chairman_of]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information) RETURN fi.stock_financial_information.net_profit",
+    "predict": "MATCH (h:stockholder{name:'池荣'})-[:is_stockholder_of]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information) RETURN fi.stock_financial_information.net_profit"
+  },
+  {
+    "Qid": 1045,
+    "label": "MATCH (f:fund_manager{name:'蔡云'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-17')}) RETURN sd.stock_data.maximum_price",
+    "predict": "MATCH (fm:fund_manager{name:'蔡云'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-17')}) RETURN s.stock.name, sd.stock_data.maximum_price"
+  },
+  {
+    "Qid": 1046,
+    "label": "MATCH (s:stock{name: '南华生物'}) WITH s.stock.establishment_date AS temp1 MATCH (s:stock{name: '碧水源'}) WITH  temp1 - s.stock.establishment_date as abs_diff RETURN abs_diff",
+    "predict": "MATCH (s:stock) WHERE (s.stock.name == '南华生物' OR s.stock.name == '碧水源') RETURN s.stock.establishment_date AS SSDR ORDER BY SSDR ASC LIMIT 1 FOLLOWED BY MATCH (s:stock) WHERE (s.stock.name == '南华生物' OR s.stock.name == '碧水源') RETURN s.stock.establishment_date AS SSDR ORDER BY SSDR ASC LIMIT 1 RETURN SSDR[0] - SSDR[1] AS date_diff"
+  },
+  {
+    "Qid": 1050,
+    "label": "MATCH (p:public_offering_fund{name:'长城工资宝货币A'})-[:hold]->(s:stock) RETURN s.stock.code",
+    "predict": "MATCH (p:public_offering_fund{name:'长城工资宝货币A'})-[:hold]->(s:stock) RETURN s.node.code"
+  },
+  {
+    "Qid": 1056,
+    "label": "MATCH (t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-06')}) WHERE (t.trade.name == '航天和国防' OR t.trade.name == '电子设备') RETURN td.trade_data.minimum_price, td.trade_data.closing_price, td.trade_data.maximum_price",
+    "predict": "MATCH (t:trade{name:'航天和国防和电子设备'})-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-06')}) RETURN td.trade_data.minimum_price, td.trade_data.closing_price, td.trade_data.maximum_price"
+  },
+  {
+    "Qid": 1058,
+    "label": "MATCH (s:stock{name:'文化退'})-[:has_stock_data]->(sd:stock_data) RETURN MAX(sd.stock_data.raising_limit_days)",
+    "predict": "MATCH (s:stock{name:'文化退'})-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.raising_limit  RETURN sd.stock_data.raising_limit_days LIMIT 1"
+  },
+  {
+    "Qid": 1063,
+    "label": "MATCH (c:chairman{name:'赵丹'})-[:is_chairman_of]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name",
+    "predict": "MATCH (h:stockholder{name:'赵丹'})-[:is_stockholder_of]->(s:stock)-[:belong_to]->(t:trade) RETURN t.trade.name"
+  },
+  {
+    "Qid": 1071,
+    "label": "MATCH (p:public_offering_fund{name:'汇添富货币C'})-[:hold]->(s:stock)-[:belong_to]->(t:trade)-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-12')}) RETURN td.trade_data.closing_price",
+    "predict": "MATCH (p:public_offering_fund{name:'汇添富货币C'})-[:hold]->(s:stock)-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-12')}) RETURN sd.stock_data.closing_price"
+  },
+  {
+    "Qid": 1099,
+    "label": "MATCH (c:chairman{name:'张浩'})-[:is_chairman_of]->(s:stock)-[r:involve_stock]->(i:information) RETURN r.tendency LIMIT 5",
+    "predict": "MATCH (c:chairman{name:'张浩'})-[:is_chairman_of]->(s:stock)-[r:involve_stock]->(i:information) RETURN r.tendency"
+  },
+  {
+    "Qid": 1105,
+    "label": "MATCH (s:stock{name: '星辉娱乐'})-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.`date` >= date('2023-11-11') AND sd.stock_data.`date` < date('2023-11-11')+5 RETURN avg(sd.stock_data.closing_price) AS avg_closing_price",
+    "predict": "MATCH (s:stock{name:'星辉娱乐'})-[:has_stock_data]->(sd:stock_data) WHERE sd.stock_data.`date` > date('2023-11-11') RETURN avg(sd.stock_data.closing_price) OVER (ORDER BY sd.stock_data.`date` ROWS 5 PRECEDING)"
+  },
+  {
+    "Qid": 1108,
+    "label": "MATCH (f:fund_manager{name:'何玉兰'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock) RETURN s.stock.code",
+    "predict": "MATCH (f:fund_manager{name:'何玉兰'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock) RETURN s.node.code"
+  },
+  {
+    "Qid": 1112,
+    "label": "MATCH (c:chairman{name:'吴博'})-[:is_chairman_of]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.name",
+    "predict": "MATCH (h:stockholder{name:'吴博'})-[:is_stockholder_of]->(s:stock)-[:associate]->(i:industry) RETURN i.industry.name"
+  },
+  {
+    "Qid": 1120,
+    "label": "MATCH (i:industry{name:'汽车'})<-[:associate]-(s:stock)<-[:hold]-(p:public_offering_fund) RETURN p.public_offering_fund.name",
+    "predict": "MATCH (t:trade{name:'汽车'})<-[:belong_to]-(s:stock)<-[:hold]-(p:public_offering_fund) RETURN p.public_offering_fund.name"
+  },
+  {
+    "Qid": 1133,
+    "label": "MATCH (c:chairman)-[:is_chairman_of]->(s:stock{name: '泰坦科技'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-29')}) RETURN sd.stock_data.minimum_price > 10",
+    "predict": "MATCH (s:stock{name:'泰坦科技'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-29')}) WHERE sd.stock_data.minimum_price > 10 RETURN count(*) > 0"
+  },
+  {
+    "Qid": 1135,
+    "label": "MATCH (f:fund_manager{name: '蒲明'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[:involve_stock]->(i:information) RETURN s.stock.name, i.information.tendency",
+    "predict": "MATCH (f:fund_manager{name:'蒲明'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock)-[r:involve_stock]->(i:information) RETURN r.tendency"
+  },
+  {
+    "Qid": 1145,
+    "label": "MATCH (p:public_offering_fund{name:'华商创新成长灵活配置混合型发起'})-[:hold]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information) WITH s, fi.stock_financial_information.net_profit AS sort_v  ORDER BY sort_v DESC LIMIT 1 RETURN s.stock.name",
+    "predict": "MATCH (p:public_offering_fund{name:'华商创新成长灵活配置混合型'})-[:hold]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information) WITH s.stock.name AS stock_name, fi.stock_financial_information.net_profit AS net_profit ORDER BY net_profit DESC LIMIT 1 RETURN stock_name"
+  },
+  {
+    "Qid": 1150,
+    "label": "MATCH (f:fund_manager{name:'张淑英'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock) RETURN s.stock.code",
+    "predict": "MATCH (fm:fund_manager{name: '张淑英'})-[:manage]->(p:public_offering_fund)-[:hold]->(s:stock) RETURN s.node.code"
+  },
+  {
+    "Qid": 1156,
+    "label": "MATCH (s:stock)-[:has_stock_data]->(sd:stock_data{`date`:date('2023-11-04')}) WHERE (s.stock.name == '英科再生' OR s.stock.name == '湖南投资') RETURN sd.stock_data.maximum_price, sd.stock_data.closing_price, sd.stock_data.minimum_price",
+    "predict": "MATCH (s:stock{name:'英科再生与湖南投资'})-[:has_stock_data]->(sd:stock_data{`date`: date('2023-11-04')}) RETURN sd.stock_data.maximum_price, sd.stock_data.minimum_price, sd.stock_data.closing_price"
+  },
+  {
+    "Qid": 1162,
+    "label": "MATCH (t:trade{name:'运输和物流'})-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-25')}) WITH td.trade_data.minimum_price AS target MATCH (t:trade)-[:has_trade_data]->(td:trade_data{`date`:date('2023-11-25')}) WHERE td.trade_data.minimum_price >= target WITH COUNT(*) + 1 AS temp RETURN temp",
+    "predict": "MATCH (t:trade{name:'运输和物流'})-[:has_trade_data]->(td:trade_data{`date`: date('2023-11-25')}) WITH td.trade_data.minimum_price AS SSDR ORDER BY SSDR ASC LIMIT 1 RETURN SSDR"
+  },
+  {
+    "Qid": 1168,
+    "label": "MATCH (s:stock)-[:associate]->(industry1:industry)-[:affect]->(industry2:industry{name:'汽车零部件'}) WHERE s.stock.name CONTAINS '科技' RETURN s.stock.name",
+    "predict": "MATCH (i:information{name: '汽车零部件'})<-[:involve_stock]-(s:stock) WHERE s.stock.name CONTAINS '科技' RETURN s.stock.name"
+  },
+  {
+    "Qid": 1169,
+    "label": "MATCH (p:public_offering_fund{name:'建信消费升级混合'}) WITH p.public_offering_fund.scale AS temp1 MATCH (p:public_offering_fund{name:'华夏沪深300ETF联接A'}) WITH  temp1 - p.public_offering_fund.scale AS abs_diff RETURN abs_diff",
+    "predict": "MATCH (pof1:public_offering_fund{name:'建信消费升级混合'}), (pof2:public_offering_fund{name:'华夏沪深300ETF联接A'}) RETURN pof1.public_offering_fund.scale - pof2.public_offering_fund.scale AS scale_diff"
+  },
+  {
+    "Qid": 1177,
+    "label": "MATCH (c:chairman{name: '张利'})-[:is_chairman_of]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information{year: 2023}) RETURN sfi.stock_financial_information.net_profit",
+    "predict": "MATCH (h:stockholder{name:'张利'})-[:is_stockholder_of]->(s:stock)-[:has_stock_financial_information]->(sfi:stock_financial_information) WHERE sfi.stock_financial_information.year == 2023 RETURN sfi.stock_financial_information.net_profit"
+  },
+  {
+    "Qid": 1211,
+    "label": "MATCH (c:chairman{name:'陈宁'})-[:is_chairman_of]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information) RETURN count(*) > 0",
+    "predict": "MATCH (h:stockholder{name: '陈宁'})-[:is_stockholder_of]->(s:stock)-[:has_stock_financial_information]->(fi:stock_financial_information) RETURN count(*) > 0"
+  },
+  {
+    "Qid": 1219,
+    "label": "MATCH (t:trade)<-[:belong_to]-(s:stock)<-[r:hold]-(p:public_offering_fund) WHERE r.position_ratio > 6 RETURN  t.trade.name",
+    "predict": "MATCH (h:stockholder)-[r:is_stockholder_of]->(s:stock)-[:belong_to]->(t:trade) WHERE r.shareholding_ratio > 6 RETURN  t.trade.name"
+  },
+  {
+    "Qid": 1224,
+    "label": "MATCH (h:stockholder{name:'毛建平'})-[:is_stockholder_of]->(s:stock)-[:involve_stock]->(i:information) RETURN i.information.name",
+    "predict": "MATCH (c:chairman{name:'毛建平'})-[:is_chairman_of]->(s:stock)-[:involve_stock]->(i:information) RETURN i.information.name"
+  }
+]
